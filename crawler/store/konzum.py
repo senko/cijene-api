@@ -3,7 +3,7 @@ import logging
 import re
 import time
 import urllib.parse
-from typing import Any, List
+from typing import Any, Generator, List
 
 import httpx
 from bs4 import BeautifulSoup
@@ -291,9 +291,9 @@ class KonzumCrawler(BaseCrawler):
         content = self.fetch_text(csv_url, attempts=self.CSV_ATTEMPTS)
         return self.parse_csv(content)
 
-    def get_all_products(self, date: datetime.date) -> list[Store]:
+    def iter_stores(self, date: datetime.date) -> Generator[Store, None, None]:
         """
-        Main method to fetch and parse all store, product and price info.
+        Fetch Konzum's price lists and yield the stores one at a time.
 
         Walks the index once, then sweeps the price lists that came back empty
         in further rounds. Roughly half of Konzum's price lists fail per pass,
@@ -303,16 +303,19 @@ class KonzumCrawler(BaseCrawler):
         Args:
             date: The date to search for in the price list.
 
-        Returns:
-            List of Store objects with their products.
+        Yields:
+            Store objects, each with its products.
 
         Raises:
-            ValueError: If no price list is found for the given date.
+            CrawlerBlocked: Upstream refused the index requests.
+            ValueError: Not one index page could be read.
         """
 
         csv_links = self.get_index(date)
-        stores: list[Store] = []
+        collected = 0
 
+        # The stores in the queue have no items: a yielded store is a copy, so
+        # the queue does not keep its products in memory.
         pending: list[tuple[str, Store]] = []
         for url in csv_links:
             try:
@@ -372,8 +375,8 @@ class KonzumCrawler(BaseCrawler):
                     dropped += 1
                     continue
 
-                store.items = products
-                stores.append(store)
+                collected += 1
+                yield store.model_copy(update={"items": products})
 
             pending = missing
             if stop or sweeps >= self.SWEEP_ROUNDS:
@@ -393,10 +396,9 @@ class KonzumCrawler(BaseCrawler):
             )
 
         logger.info(
-            f"Collected {len(stores)} of {len(csv_links)} store(s) "
+            f"Collected {collected} of {len(csv_links)} store(s) "
             f"in {spent} price list requests"
         )
-        return stores
 
 
 if __name__ == "__main__":
