@@ -19,23 +19,42 @@ class KtcCrawler(BaseCrawler):
     BASE_URL = "https://www.ktc.hr"
     INDEX_URL = f"{BASE_URL}/cjenici"
 
+    # Since 2026-12-02 the files have the columns of rulebook NN 132/2026-1584:
+    # "Šifra robe", "Marka robe" and "Bazna cijena" replace the code, brand and
+    # anchor price columns of the same values, "EAN Barkod" repeats "Barkod",
+    # and the category, special price and 30-day low columns are gone. Each
+    # pair below is (column until 2026-12-01, column since 2026-12-02).
+    PRODUCT_ID_COLUMNS = ("Šifra proizvoda", "Šifra robe")
+    BRAND_COLUMNS = ("Marka proizvoda", "Marka robe")
+    ANCHOR_PRICE_COLUMNS = (
+        "Dodatna cijena na referentni datum sidrenja",
+        "Bazna cijena",
+    )
+
+    PRICE_COLUMN = "Maloprodajna cijena"
+
+    # Rulebook 1584 puts the DA/NE flag of the special form of sale next to
+    # the MPC. Since 2026-12-02 KTC writes it into the MPC cell as text, such
+    # as "10.99 Posebni oblik prodaje". parse_csv_row compares it in lower case.
+    SALE_MARKER = "posebni oblik prodaje"
+
     # CSV fields mapping
     PRICE_MAP = {
         # field: (column, is_required)
-        "price": ("Maloprodajna cijena", True),
+        "price": (PRICE_COLUMN, True),
         "unit_price": ("Cijena za jedinicu mjere", True),
         "special_price": ("MPC za vrijeme posebnog oblika prodaje", False),
         "best_price_30": ("Najniža cijena u posljednjih 30 dana", False),
         # Added 2026-11-17. The header gives no date, and the values mix the
         # 2.5.2025 and 10.9.2026 reference dates, so ANCHOR_PRICE_DATE stays None.
-        "anchor_price": ("Dodatna cijena na referentni datum sidrenja", False),
+        "anchor_price": (ANCHOR_PRICE_COLUMNS, False),
     }
 
     # Mapping for other fields
     FIELD_MAP = {
         "product": ("Naziv proizvoda", True),
-        "product_id": ("Šifra proizvoda", True),
-        "brand": ("Marka proizvoda", False),
+        "product_id": (PRODUCT_ID_COLUMNS, True),
+        "brand": (BRAND_COLUMNS, False),
         "quantity": ("Neto količina", False),
         "unit": ("Jedinica mjere", False),
         "barcode": ("Barkod", False),
@@ -43,23 +62,24 @@ class KtcCrawler(BaseCrawler):
     }
 
     REQUIRED_COLUMNS = [
-        "Maloprodajna cijena",
+        PRICE_COLUMN,
         "Cijena za jedinicu mjere",
         "Naziv proizvoda",
-        "Šifra proizvoda",
-        "Marka proizvoda",
+        PRODUCT_ID_COLUMNS,
+        BRAND_COLUMNS,
         "Jedinica mjere",
         "Barkod",
     ]
 
     # The first four aren't required by NN 101/2026, so the chain may drop
-    # them. The anchor price was added on 2026-11-17; older files don't have it.
+    # them; the 2026-12-02 files have only the first. The anchor price was
+    # added on 2026-11-17; older files don't have it.
     OPTIONAL_COLUMNS = [
         "Neto količina",
         "Kategorija",
         "MPC za vrijeme posebnog oblika prodaje",
         "Najniža cijena u posljednjih 30 dana",
-        "Dodatna cijena na referentni datum sidrenja",
+        ANCHOR_PRICE_COLUMNS,
     ]
 
     # Store type is the first part of the CSV file name.
@@ -248,8 +268,8 @@ class KtcCrawler(BaseCrawler):
             List of Product objects
         """
         try:
-            # KTC CSVs are encoded in Windows-1250
-            content = self.fetch_text(csv_url, encodings=["windows-1250"])
+            # Windows-1250 so far; rulebook 1584 asks for UTF-8
+            content = self.fetch_text(csv_url, encodings=["utf-8-sig", "windows-1250"])
             return self.parse_csv(content, delimiter=";")
         except Exception as e:
             logger.error(
@@ -257,6 +277,21 @@ class KtcCrawler(BaseCrawler):
                 exc_info=True,
             )
             return []
+
+    def parse_csv_row(self, row: dict) -> Product:
+        price = (row.get(self.PRICE_COLUMN) or "").strip()
+        on_special = price.lower().endswith(self.SALE_MARKER)
+        if on_special:
+            row[self.PRICE_COLUMN] = price[: -len(self.SALE_MARKER)]
+
+        product = super().parse_csv_row(row)
+
+        # Until 2026-12-01 a sale row had MPC 0 and the sale price in the
+        # special price column, so price and special_price were both the sale
+        # price; this keeps that.
+        if on_special and product.special_price is None:
+            product.special_price = product.price
+        return product
 
     def get_all_products(self, date: datetime.date) -> list[Store]:
         """
