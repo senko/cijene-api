@@ -2,7 +2,7 @@ import datetime
 import logging
 import re
 from json import loads
-from typing import Optional
+from typing import Any, Optional
 
 from crawler.store.models import Store
 
@@ -104,6 +104,10 @@ class SparCrawler(BaseCrawler):
         "unit": ("jedinica mjere", False),
         "category": ("kategorija proizvoda", False),
         "special_sale_type": ("Naziv posebnog oblika prodaje", False),
+        # Raw text of the special price column, which holds a DA/NE flag since
+        # 2026-11-25. Not in BOOL_MAP: the prices in older files would each be
+        # logged as an unknown boolean value. See fix_product_data.
+        "special_flag": ("MPC za vrijeme posebnog oblika prodaje (EUR)", False),
     }
 
     REQUIRED_COLUMNS = [
@@ -128,6 +132,23 @@ class SparCrawler(BaseCrawler):
 
     # Required to detect text encoding
     CSV_PREFIX = "naziv;šifra;marka;neto količina;jedinica mjere;"
+
+    def fix_product_data(self, data: dict[str, Any]) -> dict[str, Any]:
+        special_flag = data.pop("special_flag", "")
+        data = super().fix_product_data(data)
+
+        # Since 2026-11-25 the files have the column order of rulebook
+        # NN 132/2026-1584, but keep the old header: the special price column
+        # holds the DA/NE flag of the special form of sale, and the sale name
+        # and 30-day low are gone. On sale rows the published price is the sale
+        # price: in the file of store 8701, 2017 of the 2056 products that were
+        # on sale on 2026-11-24 and flagged on 2026-11-25 have the 11-24
+        # special price. The regular price of a product on sale was not
+        # published before either: those rows left MPC empty.
+        if data.get("special_price") is None and self.parse_bool(special_flag):
+            data["special_price"] = data["price"]
+
+        return data
 
     def fetch_price_list_index(self, date: datetime.date) -> dict[str, str]:
         """
