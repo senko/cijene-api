@@ -26,8 +26,9 @@ class PetCentarCrawler(BaseCrawler):
     as a store.
 
     The CSVs are Windows-1250 and semicolon-separated, with text quoted
-    with '. There is no sale price and no sale flag. The anchor price has a
-    date per row.
+    with '. There is no separate sale price; since 2026-12-01 there is a
+    DA/NE sale flag and the name of the sale. The anchor price has a date
+    per row.
     """
 
     CHAIN = "petcentar"
@@ -54,6 +55,11 @@ class PetCentarCrawler(BaseCrawler):
         "barcode": ("sifra", False),
         "category": ("naziv", False),  # category name; the product name is kratki_naziv
         "anchor_price_date": ("sidreni_datum", False),
+        "special_sale_type": ("NAZIV POSEBNOG OBLIKA PRODAJE", False),
+    }
+
+    BOOL_MAP = {
+        "on_special": ("POSEBAN OBLIK PRODAJE", False),
     }
 
     REQUIRED_COLUMNS = [
@@ -66,11 +72,14 @@ class PetCentarCrawler(BaseCrawler):
         "sifra",
     ]
 
-    # The unit price is required only "ako je primjenjivo" (rulebook 1584)
+    # The unit price is required only "ako je primjenjivo" (rulebook 1584).
+    # The sale columns were added on 2026-12-01; older files don't have them.
     OPTIONAL_COLUMNS = [
         "mpcJed",
         "naziv",
         "sidreni_datum",
+        "POSEBAN OBLIK PRODAJE",
+        "NAZIV POSEBNOG OBLIKA PRODAJE",
     ]
 
     # "sidrena_cijena" states no date; each row has one in sidreni_datum
@@ -155,6 +164,19 @@ class PetCentarCrawler(BaseCrawler):
             return False
 
         return True
+
+    def fix_product_data(self, data: dict) -> dict:
+        on_special = data.pop("on_special", None)
+        data = super().fix_product_data(data)
+
+        # One price column plus a DA/NE flag: on sale rows the published price
+        # is the sale price, and the regular price is not published. In the
+        # 2026-12-01 file of PJ1, 3875 of the 3884 flagged rows are below the
+        # anchor price, and 230 of them dropped from the 11-30 price.
+        if on_special:
+            data["special_price"] = data["price"]
+
+        return data
 
     def get_all_products(self, date: datetime.date) -> list[Store]:
         price_lists = self.get_price_lists(date)
