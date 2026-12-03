@@ -2,6 +2,7 @@ import datetime
 import logging
 import os
 from typing import List
+from urllib.parse import urljoin
 
 from bs4 import BeautifulSoup
 
@@ -16,8 +17,9 @@ class EurospinCrawler(BaseCrawler):
     """Crawler for Eurospin store prices."""
 
     CHAIN = "eurospin"
-    BASE_URL = "https://www.eurospin.hr"
-    INDEX_URL = f"{BASE_URL}/cjenik/"
+    # Since 2026-12-03 www.eurospin.hr redirects to www.eurospin.com/hr-hr/
+    BASE_URL = "https://www.eurospin.com"
+    INDEX_URL = f"{BASE_URL}/hr-hr/cjenik/"
 
     # Mapping for price fields
     PRICE_MAP = {
@@ -104,25 +106,19 @@ class EurospinCrawler(BaseCrawler):
             List of ZIP urls on the page
         """
         soup = BeautifulSoup(content, "html.parser")
-        urls = []
-
-        csv_options = soup.select("option[value$='.zip']")
-        for option in csv_options:
-            href = str(option.get("value"))
-            if href.startswith(("http://", "https://")):
-                urls.append(href)
-            else:
-                urls.append(f"{self.BASE_URL}{href}")
-
-        return list(set(urls))
+        urls = {
+            urljoin(self.INDEX_URL, str(link["href"]))
+            for link in soup.select("a[href$='.zip']")
+        }
+        return list(urls)
 
     def parse_store_info(self, url: str) -> Store:
         """
         Extracts store information from a CSV download URL.
 
-        Example filename:
-            supermarket-Zvonarska_ulica_63-Vinkovci-32100-23.05.2025-7.30.csv:
-        https://www.eurospin.hr/wp-content/themes/eurospin/documenti-prezzi/supermarket-310037-Ljudevita_Šestica_7-Karlovac-123456-21.05.2025-7.30.csv
+        Example filenames:
+            supermarket-Zvonarska_ulica_63-Vinkovci-32100-23.05.2025-7.30.csv
+            supermarket-310037-Ljudevita_Šestica_7-Karlovac-123456-21.05.2025-7.30.csv
 
         Args:
             url: CSV download URL with store information in the filename
