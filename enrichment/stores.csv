@@ -1070,7 +1070,9 @@ id,chain_code,code,type,address,city,zipcode,lat,lon,phone
 ,pivac,T421,market_mesnica,Zagrebačka ulica 4,Dubrava,10342,45.8388936,16.5349346,+385914644607
 ,pivac,T422,market_mesnica,Ulica Mile Blaževića Čađe 6,Dvor,44440,45.069101,16.377134,+385914644548
 ,pivac,T423,market_mesnica,Ogulinska ulica 1,Josipdol,47303,45.1889335,15.2816124,+385914644086
+,pivac,T424,market_mesnica,Ul. dr. Franje Tuđmana 4,Cetingrad,47222,,,
 ,pivac,T425,market_mesnica,Trg sv. Ivana 9,Kloštar Ivanić,10312,45.7385447,16.4151925,+385914644623
+,pivac,T427,market_mesnica,Dr. Franje Tuđmana 26,Ilok,32236,45.2147265,19.3572187,+385914644538
 ,pivac,T428,market_mesnica,Ulica hrvatskog časnika Ivana Čanića Baje 1,Lički Osik,53201,44.6039118,15.4222935,+385914644813
 ,bipa,P-7102,prodavaonica,Dubrava 47,Zagreb,10000,45.8285421,16.0507463,
 ,bipa,P-7104,prodavaonica,Draškovićeva ulica 10,Zagreb,10000,45.8129944,15.9832775,
@@ -1215,6 +1217,7 @@ id,chain_code,code,type,address,city,zipcode,lat,lon,phone
 ,bipa,P-7503,prodavaonica,Ulica grada Lipika 15,Donji Kneginec,42204,46.2636888,16.3753342,
 ,bipa,P-7504,prodavaonica,Ulica kralja Tomislava 2,Čakovec,40000,46.390008037558,16.436170488596,
 ,bipa,P-7505,prodavaonica,Ulica Petra Preradovića 7,Bjelovar,43000,45.896499425831,16.841631716533,
+,bipa,P-7509,prodavaonica,Varaždinska ulica 4,Zlatar,49250,,,
 ,bipa,P-7511,prodavaonica,Trg 1. hrvatskog sveučilišta 4,Lepoglava,42250,46.210110390537,16.038145422935,
 ,bipa,P-7512,prodavaonica,Ulica Rudolfa Fizira 3,Ludbreg,42230,46.24824053779,16.626460677785,
 ,bipa,P-7513,prodavaonica,Ulica Tadije Smičiklasa 5a,Križevci,48260,46.0276406,16.542107,
