@@ -21,6 +21,9 @@ class LidlCrawler(BaseCrawler):
     www.lidl.hr, keeping roughly the last 30 days. The date and the store
     information are both encoded in the CSV filename, e.g.
     "Supermarket 104_Ulica Dr. Franje Tuđmana_30_10450_Jastrebarsko_1_24.09.2026_7.15h.csv".
+    Since 2026-12-02 the filename starts with the company OIB and ends with
+    the date and time as digits, e.g.
+    "66089976432_Supermarket_274_Ulica benkovačke bojne_1A_23420_Benkovac_cjenik robe_1_20261203_0715.csv".
 
     Until August 2026 the lists were published as daily ZIPs on
     tvrtka.lidl.hr/cijene; that page is no longer updated.
@@ -30,8 +33,12 @@ class LidlCrawler(BaseCrawler):
     BASE_URL = "https://www.lidl.hr"
     INDEX_URL = f"{BASE_URL}/c/cijene/s10073252"
 
-    # Matches the date embedded in CSV filenames, e.g. "..._16.07.2026_7.15h.csv"
-    CSV_DATE_PATTERN = re.compile(r"_(\d{1,2})\.(\d{1,2})\.(\d{4})_")
+    # The date embedded in CSV filenames: "..._16.07.2026_7.15h.csv" until
+    # 2026-12-01, "..._20261203_0715.csv" since 2026-12-02.
+    CSV_DATE_PATTERNS = (
+        re.compile(r"_(?P<day>\d{1,2})\.(?P<month>\d{1,2})\.(?P<year>\d{4})_"),
+        re.compile(r"_(?P<year>\d{4})(?P<month>\d{2})(?P<day>\d{2})_\d{4}\.csv$"),
+    )
 
     ANCHOR_PRICE_COLUMN = "Sidrena_cijena_na_02.05.2025"
     ANCHOR_PRICE_DATE = datetime.date(2025, 5, 2)
@@ -106,7 +113,8 @@ class LidlCrawler(BaseCrawler):
     ]
 
     ADDRESS_PATTERN = re.compile(
-        r"^(Supermarket)\s+"  # 'Supermarket'
+        r"^(?:\d{11}_)?"  # company OIB, since 2026-12-02
+        r"(Supermarket)[\s_]+"  # 'Supermarket'
         r"(\d+)_+"  # store number (digits)
         r"([\w._\s-]+?)_+"  # address (lazy match, allows spaces, underscores, dots)
         r"(\d{5})_+"  # ZIP code (5 digits)
@@ -207,14 +215,15 @@ class LidlCrawler(BaseCrawler):
 
     def date_from_csv_filename(self, filename: str) -> Optional[datetime.date]:
         """Extract the date embedded in a CSV filename, if present."""
-        m = self.CSV_DATE_PATTERN.search(filename)
-        if not m:
-            return None
-        day, month, year = (int(g) for g in m.groups())
-        try:
-            return datetime.date(year, month, day)
-        except ValueError:
-            return None
+        for pattern in self.CSV_DATE_PATTERNS:
+            m = pattern.search(filename)
+            if not m:
+                continue
+            try:
+                return datetime.date(int(m["year"]), int(m["month"]), int(m["day"]))
+            except ValueError:
+                continue
+        return None
 
     def get_index(self, date: datetime.date) -> list[str]:
         """
@@ -229,6 +238,7 @@ class LidlCrawler(BaseCrawler):
         urls: list[str] = []
         available: set[datetime.date] = set()
         seen: set[str] = set()
+        undated: list[str] = []
 
         for link in soup.select('a[href$=".csv"]'):
             # Hrefs contain raw spaces and diacritics; normalize the encoding
@@ -241,6 +251,7 @@ class LidlCrawler(BaseCrawler):
             csv_date = self.date_from_csv_filename(unquote(href))
             if csv_date is None:
                 logger.debug(f"No date found in CSV link, skipping: {url}")
+                undated.append(unquote(href).rsplit("/", 1)[-1])
                 continue
 
             available.add(csv_date)
@@ -248,9 +259,16 @@ class LidlCrawler(BaseCrawler):
                 urls.append(url)
 
         if not urls:
+            # Many undated links mean the filename format changed again
+            undated_info = (
+                f", {len(undated)} link(s) without a date, e.g. {undated[0]!r}"
+                if undated
+                else ""
+            )
             raise ValueError(
                 f"No price list found for {date} "
-                f"(available: {[d.isoformat() for d in sorted(available)]})"
+                f"(available: {[d.isoformat() for d in sorted(available)]}"
+                f"{undated_info})"
             )
 
         logger.info(f"Found {len(urls)} store price lists for {date}")
