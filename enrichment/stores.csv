@@ -1072,6 +1072,7 @@ id,chain_code,code,type,address,city,zipcode,lat,lon,phone
 ,pivac,T423,market_mesnica,Ogulinska ulica 1,Josipdol,47303,45.1889335,15.2816124,+385914644086
 ,pivac,T424,market_mesnica,Ul. dr. Franje Tuđmana 4,Cetingrad,47222,,,
 ,pivac,T425,market_mesnica,Trg sv. Ivana 9,Kloštar Ivanić,10312,45.7385447,16.4151925,+385914644623
+,pivac,T426,market_mesnica,Stjepana Radića 14,Bedekovčina,49221,,,
 ,pivac,T427,market_mesnica,Dr. Franje Tuđmana 26,Ilok,32236,45.2147265,19.3572187,+385914644538
 ,pivac,T428,market_mesnica,Ulica hrvatskog časnika Ivana Čanića Baje 1,Lički Osik,53201,44.6039118,15.4222935,+385914644813
 ,bipa,P-7102,prodavaonica,Dubrava 47,Zagreb,10000,45.8285421,16.0507463,
