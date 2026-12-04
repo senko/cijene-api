@@ -100,11 +100,11 @@ def test_count_rows(tmp_path: Path):
     "counts, complete",
     [
         (Counts(10, 100, 1000), True),
-        (Counts(9, 90, 900), True),
+        (Counts(10, 95, 950), True),
         (Counts(20, 200, 2000), True),
-        (Counts(8, 100, 1000), False),
-        (Counts(10, 89, 1000), False),
-        (Counts(10, 100, 899), False),
+        (Counts(9, 100, 1000), False),
+        (Counts(10, 94, 1000), False),
+        (Counts(10, 100, 949), False),
         (None, False),
     ],
 )

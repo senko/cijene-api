@@ -38,8 +38,9 @@ from crawler.store.output import copy_archive_info, create_archive
 logger = logging.getLogger("crawler.daily")
 
 # A chain is complete when each of its counts is at least this share of the
-# expected count.
-THRESHOLD = 0.9
+# expected count. At 90%, NTL was complete on 2026-12-04 with 309/343 stores,
+# so the later runs did not fetch the 34 files published after 09:00.
+THRESHOLD = 0.95
 
 # A crawler process that runs longer than this (in seconds) is killed and its
 # attempt discarded, so one stuck chain does not hold back the ZIP of the other
