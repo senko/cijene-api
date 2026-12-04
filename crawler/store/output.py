@@ -128,7 +128,7 @@ def save_csv(path: Path, data: list[dict], columns: list[str]):
         )
         return
 
-    with open(path, "w", newline="") as f:
+    with open(path, "w", newline="", encoding="utf-8") as f:
         writer = DictWriter(f, fieldnames=columns)
         writer.writeheader()
         for row in data:
@@ -240,7 +240,7 @@ class ChainWriter:
             logger.warning(f"No data to save at {path}, skipping")
             return
 
-        with open(path, "w", newline="") as f:
+        with open(path, "w", newline="", encoding="utf-8") as f:
             writer = csv.writer(f)
             writer.writerow(PRICE_COLUMNS)
             for store_id in sorted(self._parts):
@@ -261,9 +261,9 @@ class ChainWriter:
 
 
 def copy_archive_info(path: Path):
-    archive_info = open(Path(__file__).parent / "archive-info.txt", "r").read()
-    with open(path / "archive-info.txt", "w") as f:
-        f.write(archive_info)
+    shutil.copyfile(
+        Path(__file__).parent / "archive-info.txt", path / "archive-info.txt"
+    )
 
 
 def create_archive(path: Path, output: Path):
