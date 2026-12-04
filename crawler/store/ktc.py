@@ -105,7 +105,8 @@ class KtcCrawler(BaseCrawler):
 
     # Since 2026-11-27 a store lists goods ("roba") and services ("usluge")
     # files, some exported twice a day. The earlier export can be header-only.
-    FILE_DATE_PATTERN = re.compile(r"-(?P<date>\d{8})-(?P<time>\d{6})\.csv$")
+    # The time is HHMMSS until 2026-12-03 and HHMM since 2026-12-04.
+    FILE_DATE_PATTERN = re.compile(r"-(?P<date>\d{8})-(?P<time>\d{4}(?:\d{2})?)\.csv$")
 
     CITIES = [
         "KRIZEVCI",
