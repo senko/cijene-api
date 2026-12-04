@@ -4,6 +4,7 @@ import os
 from typing import List
 from urllib.parse import urljoin
 
+import httpx
 from bs4 import BeautifulSoup
 
 from crawler.store.models import Product, Store
@@ -20,6 +21,14 @@ class EurospinCrawler(BaseCrawler):
     # Since 2026-12-03 www.eurospin.hr redirects to www.eurospin.com/hr-hr/
     BASE_URL = "https://www.eurospin.com"
     INDEX_URL = f"{BASE_URL}/hr-hr/cjenik/"
+
+    # The index can lag behind the upload: on 2026-12-04 the ZIP was on the
+    # server from 08:00, but the index still ended at the day before. Every
+    # ZIP on the index has this name, so a date the index lacks is tried here.
+    ZIP_URL = (
+        f"{BASE_URL}/content/dam/eurospin/croatia/price-lists/"
+        "cjenik_{date:%d.%m.%Y}-7.30.zip"
+    )
 
     # Mapping for price fields
     PRICE_MAP = {
@@ -205,9 +214,9 @@ class EurospinCrawler(BaseCrawler):
             filename = os.path.basename(url)
             if date_str in filename:
                 return url
-        else:
-            logger.warning(f"No URLs found matching date {date_str}")
-            return None
+
+        logger.info(f"No URLs found matching date {date_str}")
+        return None
 
     def get_all_products(self, date: datetime.date) -> list[Store]:
         """
@@ -217,35 +226,42 @@ class EurospinCrawler(BaseCrawler):
             date: The date to search for in the price list.
 
         Returns:
-            List of Store objects with their products.
+            List of Store objects with their products; empty if the ZIP for
+            the date is not listed and not published.
 
         Raises:
-            ValueError: If no price list is found for the given date.
+            httpx.HTTPStatusError: The download of a listed ZIP failed.
         """
         zip_url = self.get_index(date)
-
-        if not zip_url:
-            logger.warning(f"ZIP archive URL not found for date {date}")
-            return []
+        listed = zip_url is not None
+        if zip_url is None:
+            zip_url = self.ZIP_URL.format(date=date)
+            logger.info(f"Trying the unlisted ZIP {zip_url}")
 
         stores = []
 
-        for filename, content in self.get_zip_contents(zip_url, ".csv"):
-            try:
-                store = self.parse_store_info(filename)
-                products = self.get_store_prices(content)
-            except Exception as e:
-                logger.error(
-                    f"Error processing store from {filename}: {e}", exc_info=True
-                )
-                continue
+        try:
+            for filename, content in self.get_zip_contents(zip_url, ".csv"):
+                try:
+                    store = self.parse_store_info(filename)
+                    products = self.get_store_prices(content)
+                except Exception as e:
+                    logger.error(
+                        f"Error processing store from {filename}: {e}", exc_info=True
+                    )
+                    continue
 
-            if not products:
-                logger.warning(f"No products found in {filename}, skipping")
-                continue
+                if not products:
+                    logger.warning(f"No products found in {filename}, skipping")
+                    continue
 
-            store.items = products
-            stores.append(store)
+                store.items = products
+                stores.append(store)
+        except httpx.HTTPStatusError as e:
+            if listed or e.response.status_code != 404:
+                raise
+            logger.warning(f"ZIP for {date} not published yet: {zip_url}")
+            return []
 
         return stores
 
