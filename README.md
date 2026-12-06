@@ -3,12 +3,9 @@
 Servis za preuzimanje javnih podataka o cijenama proizvoda u trgovačkim lancima u Republici Hrvatskoj.
 
 Preuzimanje podataka o cijenama proizvoda u trgovačkim lancima u Republici Hrvatskoj
-temeljeno je na Odluci o objavi cjenika proizvoda i usluga kao mjera izravne kontrole
-cijena i Odluci o isticanju dodatne cijene kao mjera izravne kontrole cijena
-(NN 101/2026, 110/2026), koje se primjenjuju od 17.11.2026. Do tada se primjenjivala
-Odluka o objavi cjenika i isticanju dodatne cijene kao mjeri izravne kontrole cijena
-u trgovini na malo, NN 75/2025 od 2.5.2025. Baznu (sidrenu) cijenu od 17.11.2026.
-uređuje i Pravilnik o isticanju bazne cijene proizvoda (NN 132/2026).
+temeljeno je na propisima o objavi cjenika proizvoda i isticanju bazne cijene
+(NN 132/2026), koji se primjenjuju od 17.11.2026. Do tada su se primjenjivali propisi
+iz NN 75/2025.
 
 Trenutno podržani trgovački lanci:
 
@@ -41,6 +38,15 @@ Trenutno podržani trgovački lanci:
 * Dukat
 * Diskont Stanić (zahtjeva Google API ključ za pristup javnom Google Driveu)
 * Stridon
+* Pivac
+* Bipa
+* ZooCity
+* Pet Centar
+* iNovine
+* Tisak
+* INA
+* Petrol
+* Mueller
 
 Popis trgovačkih lanaca preuzet sa [IamMusavaRibica/cijene.org](https://github.com/IamMusavaRibica/cijene.org) repozitorija
 pod AGPL licencom, od kojeg smo i posudili podršku za neke od podržanih trgovačkih lanaca. Hvala!
@@ -107,8 +113,10 @@ python -m crawler.cli.crawl /path/to/output-folder/
 ```
 
 Crawler prima opcije `-l` za listanje podržanih trgovačkih lanaca, `-d` za
-odabir datuma (default: trenutni dan), `-c` za odabir lanaca (default: svi) te
-`-h` za ispis pomoći.
+odabir datuma (default: trenutni dan), `-c` za odabir lanaca (default: svi),
+`-z false` ako ne treba izraditi ZIP arhivu, `-v` za razinu logiranja (default:
+`warning`; `-v info` prikazuje broj trgovina i cijena po lancu) te `-h` za ispis
+pomoći.
 
 ### Dnevno preuzimanje
 
@@ -197,7 +205,12 @@ uv run -m service.db.import /path/to/csv-folder/
 CSV folder treba biti imenovan u `YYYY-MM-DD` formatu, gdje `YYYY-MM-DD`
 predstavlja datum za koji se podaci uvoze, i sadržavati CSV datoteke u
 istom formatu kakve generira crawler (*ne* CSV datoteke skinute sa stranica
-nekog trgovačkog lanca!).
+nekog trgovačkog lanca!). Umjesto foldera može se navesti i ZIP arhiva
+`YYYY-MM-DD.zip` istog sadržaja (npr. dnevna arhiva s cijene.dev), a može se
+navesti i više foldera ili arhiva odjednom.
+
+Ako uvoz jednog lanca ne uspije, greška se logira i uvoz nastavlja s ostalim
+lancima i statistikama, a naredba završava s kodom 1.
 
 ##### Opcije za uvoz
 
@@ -304,6 +317,12 @@ komandu:
 uv run -m service.db.enrich -s enrichment/stores.csv
 ```
 
+Crawleri za Pivac, Bipa, ZooCity, Pet Centar, INA, Petrol i Mueller čitaju
+tip, adresu, grad i poštanski broj trgovine iz `enrichment/stores.csv`, jer
+cjenici tih lanaca nemaju upotrebljivu adresu. Kad takav lanac otvori novu
+trgovinu, treba je dodati u tu datoteku. Do tada crawler zapisuje njezine
+cijene, ali s praznom adresom, i logira upozorenje `Unknown <lanac> store`.
+
 #### Kreiranje korisnika
 
 Neki API endpointovi zahtijevaju autentifikaciju. Korisnike možete kreirati
@@ -325,11 +344,8 @@ upotrebu.
 Ovaj projekt je licenciran pod [AGPL-3 licencom](LICENSE).
 
 Podaci prikupljeni putem ovog projekta su javni i dostupni svima, temeljem
-Odluke o objavi cjenika proizvoda i usluga kao mjera izravne kontrole cijena
-i Odluke o isticanju dodatne cijene kao mjera izravne kontrole cijena
-(NN 101/2026, 110/2026), odnosno za podatke do 16.11.2026. temeljem Odluke o
-objavi cjenika i isticanju dodatne cijene kao mjeri izravne kontrole cijena u
-trgovini na malo, NN 75/2025 od 2.5.2025.
+propisa o objavi cjenika proizvoda i isticanju bazne cijene (NN 132/2026),
+odnosno za podatke do 16.11.2026. temeljem NN 75/2025.
 
 Pročišćeni CSV podaci o proizvodima
 ([`enrichment/products.csv`](enrichment/products.csv))

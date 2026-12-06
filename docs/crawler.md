@@ -25,7 +25,7 @@ crawler/
     └── [chain_name].py      # Individual store implementations
 ```
 
-The output code also uses `common/barcodes.py` (barcode normalization) and `enrichment/cities.csv` (city name map).
+The output code also uses `common/barcodes.py` (barcode normalization) and `enrichment/cities.csv` (city name map). Crawlers whose files carry no usable store address read the store details from `enrichment/stores.csv` (see "Store Details from enrichment/stores.csv").
 
 ### Data Flow
 
@@ -116,8 +116,10 @@ class MyCrawler(BaseCrawler):
 - `fetch_text(url, encodings=None, prefix=None, attempts=None)`: Download text content. With `encodings`, try each encoding in order. With `prefix`, use the first encoding whose decoded text starts with `prefix`.
 - `fetch_binary(url, fp, attempts=None)`: Stream binary content into an open file (for example a `NamedTemporaryFile`). The file is truncated before each attempt.
 - `post_form(url, data, headers=None, attempts=None)`: POST a form, with the same pacing and retries as a download (used by Boso).
+- `post_json(url, payload, attempts=None)`: POST a JSON body and return the decoded JSON response, with the same pacing and retries as a download (used by Petrol for its GraphQL archive requests).
 - `read_csv(text, delimiter=",")`: Return a `DictReader` for the text.
-- `parse_csv(content, delimiter=",")`: Check the header with `check_columns()`, then parse each row with `parse_csv_row()`. Rows that fail are logged and skipped. Raises `ValueError` if the header row is missing or a required column is absent.
+- `parse_csv(content, delimiter=",")`: Check the header with `check_columns()`, then parse each row with `parse_csv_row()`, skipping the rows for which `keep_row()` returns `False`. Rows that fail are logged and skipped. Raises `ValueError` if the header row is missing or a required column is absent.
+- `keep_row(row)`: Return whether `parse_csv()` parses a row. The base method returns `True`. Override it to skip rows that are not products for sale (testers, coupons, rows without a price) without an error per row in the log (see `BipaCrawler.keep_row()`, `InaCrawler.keep_row()`). `keep_row()` runs outside the per-row error handling of `parse_csv()`, so an exception in it abandons the file.
 - `parse_csv_row(row)`: Apply `PRICE_MAP`, `FIELD_MAP` and `BOOL_MAP` to one row, call `fix_product_data()` and return a `Product`.
 - `parse_xml_product(elem)`: The same for one XML element. The map values are tag names.
 - `check_columns(available, fold_case=True)`: Validate column names against `REQUIRED_COLUMNS` and `OPTIONAL_COLUMNS`.
@@ -125,14 +127,15 @@ class MyCrawler(BaseCrawler):
 - `fix_product_data(data)`: Common clean-up before the `Product` is created (see "Data Conventions"). Override it for chain-specific fixes and call `super().fix_product_data(data)`.
 - `parse_price(price_str, required=True)`: Parse a price string to a `Decimal` with 2 decimal places.
 - `parse_bool(value)`: Parse values such as `dostupno`/`nedostupno` (see `TRUE_VALUES` and `FALSE_VALUES`). Unknown values return `None` and are logged once per value.
-- `parse_anchor_date(value)`: Parse an anchor price date such as `2.5.2025`, `02.05.2025.` or `02052025` to an ISO date, or return `""`.
+- `parse_anchor_date(value)`: Parse an anchor price date such as `2.5.2025`, `02.05.2025.`, `02052025` or `2025-05-02` to an ISO date, or return `""`.
 - `strip_diacritics(text)`: Remove diacritics from a string.
 - `get_zip_contents(url, suffix)`: Download a ZIP and yield `(filename, bytes)` for each file whose name ends with `suffix`.
 - `open_zip(url)`: Context manager. Download a ZIP to a temporary file and give the open `ZipFile`, for crawlers that select the files by name first (Plodine).
 - `parse_index_for_zip(html_content)`: Return `{date: zip_url}` for the ZIP links that match `ZIP_DATE_PATTERN`.
+- `get_mapped_store(store_id, name)`: Return a `Store` (without items) with the type and address from the chain's row in `enrichment/stores.csv` (see "Store Details from enrichment/stores.csv").
 - `is_retryable(err)`: Return whether another attempt at a failed request can succeed.
 - `iter_stores(date)`: Main entry point; a generator that yields each `Store` when it is complete. `crawl_chain()` writes each store and drops it, so only about one store is in memory. After a store is yielded, the crawler must not refer to it or to its items. An override must be a generator function (`yield`), because `crawl_chain()` calls `close()` on it. The base method yields from `get_all_products()`.
-- `get_all_products(date)`: Return all stores as a `list[Store]`, for tests and the `__main__` blocks. The base method collects `iter_stores()`. Each crawler overrides one of the two methods: `iter_stores()` (Plodine, Bipa, Studenac), or `get_all_products()` for crawlers not converted yet, which keep all stores in memory.
+- `get_all_products(date)`: Return all stores as a `list[Store]`, for tests and the `__main__` blocks. The base method collects `iter_stores()`. Each crawler overrides one of the two methods: `iter_stores()` (Plodine, Bipa, Studenac, Konzum, Trgovina Krk, Tisak, INA, Petrol, Mueller), or `get_all_products()` for crawlers not converted yet, which keep all stores in memory. New crawlers override `iter_stores()`.
 - `crawl(date)`: Call `get_all_products()`, log the store and price counts and the elapsed time, and log and re-raise errors. The `__main__` blocks use it; `crawl_chain()` calls `iter_stores()`.
 
 Instance attributes: `self.client` (the `httpx.Client`), `self.blocked` (see `CrawlerBlocked` below) and `self.requests_made` (number of attempts sent, retries included).
@@ -145,7 +148,7 @@ The `is_required` value in the maps and `REQUIRED_COLUMNS` answer different ques
 
 - **`is_required` (row level)**: may an individual row leave the value empty? If a required price is empty or invalid, a required field is empty, or a required boolean is empty or unknown, the row raises `ValueError`. `parse_csv()` logs the row and skips it.
 - **`REQUIRED_COLUMNS` (file level)**: must the file contain the column? A missing required column is a breaking format change: `check_columns()` raises `ValueError` and the file is abandoned. The caller logs the error.
-- **`OPTIONAL_COLUMNS`**: columns the crawler expects but can work without, such as the ones that NN 101/2026 does not require. A missing optional column is logged as a warning and parsing continues.
+- **`OPTIONAL_COLUMNS`**: columns the crawler expects but can work without, such as the ones that the price-list rules since 17.11.2026 (NN 132/2026) do not require: availability, the name of the special form of sale, category. A missing optional column is logged as a warning and parsing continues.
 
 `REQUIRED_COLUMNS` repeats column names from the maps on purpose. Fields such as `price` and `barcode` are row-optional in most crawlers, because `fix_product_data()` fills in a fallback. If the whole column disappears, the result would be wrong prices and synthetic barcodes, so the column is still required at file level. In `REQUIRED_COLUMNS` and `OPTIONAL_COLUMNS`, a tuple or list of names means that any one of the names is sufficient.
 
@@ -186,7 +189,7 @@ Since November 2026 several chains name the anchor price column "bazna cijena" (
 - **What is retried**: transport errors (timeouts, connection resets), every 5xx status, and the statuses in `RETRY_STATUS` (408, 425, 429). Errors in `PERMANENT_ERRORS` (`httpx.UnsupportedProtocol`, `httpx.LocalProtocolError`, `httpx.TooManyRedirects`) and other 4xx statuses are not retried. 404 is not retried by default, because for most chains it means the file is not published yet. `KonzumCrawler` adds 404 to `RETRY_STATUS`.
 - **Backoff**: the wait before the 2nd attempt is `RETRY_BACKOFF_BASE` seconds. It doubles per attempt, is capped at `RETRY_BACKOFF_MAX`, and is jittered by +/-50%.
 - **429 and Retry-After**: the crawler waits at least the `Retry-After` time (in seconds or as an HTTP date) and holds off that host for that time. If `Retry-After` is longer than `RETRY_AFTER_MAX`, the crawler raises `CrawlerBlocked`.
-- **Pacing**: `REQUEST_DELAY` is the minimum time between two requests to the same host. The default is 0. Chains that throttle or ban the crawler set it (`KonzumCrawler`: 1.0 s, `BosoCrawler`: 7.0 s). Pacing is per host. The wait before a retry is the larger of `REQUEST_DELAY` and the backoff; the two are not added.
+- **Pacing**: `REQUEST_DELAY` is the minimum time between two requests to the same host. The default is 0. Chains that throttle or ban the crawler set it (`KonzumCrawler`: 1.0 s, `BosoCrawler`: 7.0 s, `PetrolCrawler`: 0.5 s). Crawlers that send several hundred requests per run set a short delay as a precaution (`TisakCrawler`: 0.25 s, `InaCrawler`: 0.2 s). Pacing is per host. The wait before a retry is the larger of `REQUEST_DELAY` and the backoff; the two are not added.
 - **Blocking**: a status in `BLOCKED_STATUS` (403) raises `CrawlerBlocked` at once, without a retry, and sets `self.blocked = True`. After that, every request raises `CrawlerBlocked` without contacting the server.
 
 Crawlers that run their own retry passes call `is_retryable(err)` before they queue a URL again (see `KonzumCrawler.get_all_products()`).
@@ -281,7 +284,12 @@ def get_all_products(self, date: datetime.date) -> list[Store]:
     return stores
 ```
 
-**Examples**: Konzum, KTC, Metro, NTL, Lidl, Žabac, Brodokomerc, Trgovina Krk, Roto, Branka, Dukat, Lorenco, Jadranka Trgovina, Boso (Boso gets the per-store links from an AJAX endpoint with `post_form()`)
+**Examples**: Konzum, KTC, Metro, NTL, Lidl, Žabac, Brodokomerc, Trgovina Krk, Roto, Branka, Dukat, Lorenco, Jadranka Trgovina, Bipa, Mueller, Tisak, Boso (Boso gets the per-store links from an AJAX endpoint with `post_form()`). Variants:
+
+- One page per store: ZooCity (a store dropdown, then one page per store), iNovine (the latest files on the price-list page, earlier ones on an archive page per store).
+- JSON in the page: Pet Centar (a JSON block in the price-list page lists every store and its files).
+- Paged index: Tisak (300 files per page, newest first).
+- Signed links: Mueller (the links expire after 24 hours, so the crawler reads the index page on every run).
 
 ### 2. ZIP Archive Crawlers
 
@@ -315,7 +323,7 @@ A daily ZIP can contain more than one file per store. `PlodineCrawler.iter_store
 
 **Note**: `StudenacCrawler` (`studenac.py`) overrides `get_zip_contents()`. It extracts the ZIP with the `unzip` command-line tool, because the file names in older archives use an encoding that `zipfile` does not convert. Since 17.11.2026 the Studenac ZIP contains inner ZIPs, which it reads with `zipfile`. Studenac's ZIP contains XML files rather than CSVs.
 
-**Examples**: Plodine, Eurospin, Studenac, Bure, Trgocentar (since 17.11.2026)
+**Examples**: Plodine, Eurospin, Studenac, Bure, Trgocentar (since 17.11.2026), Pivac (one page per day, which links the ZIP)
 
 ### 3. API-Based Crawlers
 
@@ -346,7 +354,7 @@ def get_all_products(self, date: datetime.date) -> list[Store]:
     return stores
 ```
 
-**Examples**: Spar, Tommy, Kaufland (JSON file list linked from the index page), Diskont Stanić (Google Drive API; needs the `GOOGLE_API_KEY` environment variable)
+**Examples**: Spar, Tommy, Kaufland (JSON file list linked from the index page), Diskont Stanić (Google Drive API; needs the `GOOGLE_API_KEY` environment variable), INA (JSON API with the files of one day, 20 per page, for the last 15 days), Petrol (current files from the price-list page, earlier files from a GraphQL request per station with `post_json()`)
 
 ### 4. Single-File Crawlers
 
@@ -471,6 +479,22 @@ def parse_store_info(self, filename: str) -> Store:
 
 The output code normalizes the city name (see "City Names"), so the crawler can pass the city as the source spells it.
 
+#### Store Details from enrichment/stores.csv
+
+Some chains publish no usable store address, for example when the file name joins street and city without a separator. Their crawlers take the store code from the file name, URL or API, and call `get_mapped_store(store_id, name)`:
+
+```python
+products = self.parse_csv(content.decode("utf-8"), delimiter=";")
+store = self.get_mapped_store(store_id, f"Pivac {store_id}")
+store.items = products
+```
+
+`get_mapped_store()` reads the rows of the chain (`chain_code` = `CHAIN`) from `enrichment/stores.csv` with `load_store_map()` (`utils.py`, cached per chain), and fills in `store_type`, `street_address`, `city` and `zipcode` from the row whose `code` is the store code. An unknown store logs the warning `Unknown <chain> store <code>, add it to enrichment/stores.csv` and is kept with empty details, so its prices are not lost.
+
+When such a chain opens a store, add a row to `enrichment/stores.csv`. The same file is the input of `service.db.enrich -s`.
+
+**Examples**: Pivac, Bipa, ZooCity, Pet Centar, INA, Petrol, Mueller
+
 ### 2. Price Data Parsing
 
 For CSV files, call `parse_csv(content, delimiter)`. It does these steps:
@@ -539,7 +563,7 @@ The `BaseCrawler` class provides a helper method, `parse_index_for_zip()`, which
 - If the crawler yielded no stores, it logs `No stores imported for <chain> on <date>` and writes no files.
 - If the writer fails (for example a disk error), `crawl_chain()` removes the part files and re-raises. No CSV files are written for the chain, and `crawler.cli.crawl` exits with code 1.
 
-`crawl()` continues with the next chain in the first three cases. Because of this, `crawler.cli.crawl` exits with code 0 when a crawler fails. Check the error messages in the log, or the row counts (see "Daily Runner"). The daily runner tries a chain again in its next run while a count is below 90% of `EXPECTED`.
+`crawl()` continues with the next chain in the first three cases. Because of this, `crawler.cli.crawl` exits with code 0 when a crawler fails. Check the error messages in the log, or the row counts (see "Daily Runner"). The daily runner tries a chain again in its next run while a count is below 95% of `EXPECTED`.
 
 ## Data Conventions
 
@@ -551,7 +575,7 @@ These rules apply to all crawlers. Most of them are implemented in `BaseCrawler.
 - If `price` is missing or 0, `fix_product_data()` uses `special_price`, else `unit_price`. If all three are missing, the row fails.
 - `special_price`, `best_price_30` and `anchor_price` with the value 0 become `None`.
 - If `unit_price` is missing, it becomes `price`.
-- Since 17.11.2026 some chains publish one price column and the name of the special form of sale. On sale rows, the published price is the sale price, so the crawler copies it to `special_price` (see `KonzumCrawler.fix_product_data()`, `PlodineCrawler.fix_product_data()`, `DmCrawler.parse_rows()`).
+- Since 17.11.2026 most chains publish one price column with a DA/NE sale flag, the name of the special form of sale, or both. On sale rows, the published price is the sale price, so the crawler copies it to `special_price`. The DA/NE flag is usually mapped to the helper field `on_special` in `BOOL_MAP`. Each crawler handles the flag or the sale name in its own `fix_product_data()` (see `KonzumCrawler.fix_product_data()` for the flag and the name, `TisakCrawler.fix_product_data()` for the flag, `PlodineCrawler.fix_product_data()` for the name, and `DmCrawler.parse_rows()`).
 - `special_sale_type` is stripped. An empty value becomes `None`.
 
 ### Barcodes
@@ -795,7 +819,7 @@ The chains run one after another in one process. A failed chain does not stop th
 `crawler.cli.daily` crawls one date with one `crawler.cli.crawl` process per chain, all at the same time. It has three commands: `run`, `status` and `cleanup`.
 
 - The data for a date stays in `<root>/data/<DATE>/` between runs. Each `run` crawls only the chains whose data is missing or incomplete, plus the chains given with `--force`.
-- A chain is complete when its store, product and price counts are each at least 90% (`THRESHOLD`) of its entry in `EXPECTED`.
+- A chain is complete when its store, product and price counts are each at least 95% (`THRESHOLD`) of its entry in `EXPECTED`.
 - A new attempt replaces the chain's data only if it has more data (prices first, then stores, then products). An attempt with a non-zero exit code is discarded. A process that runs longer than `CHAIN_TIMEOUT` (3 hours) is killed.
 - When the data changed, `run` publishes `<DATE>.zip` (in `<root>` or in `--archive-dir`). It exits with code 1 if no ZIP exists after the run.
 
@@ -863,6 +887,8 @@ def parse_address(self, address_str):
 ```python
 import datetime
 import logging
+from typing import Generator
+
 from crawler.store.base import BaseCrawler, CrawlerBlocked
 from crawler.store.models import Product, Store
 
@@ -904,9 +930,21 @@ class NewChainCrawler(BaseCrawler):
         # ... columns the crawler can work without
     ]
 
-    def get_all_products(self, date: datetime.date) -> list[Store]:
-        # Select the files for `date`; return [] if there are none
-        pass
+    def iter_stores(self, date: datetime.date) -> Generator[Store, None, None]:
+        # Select the files for `date`; yield nothing if there are none
+        for url in self.get_index(date):
+            try:
+                store = self.parse_store_info(url)
+                store.items = self.get_store_prices(url)
+            except CrawlerBlocked:
+                raise  # ends the chain; the stores yielded so far are kept
+            except Exception as e:
+                logger.error(f"Error processing {url}: {e}", exc_info=True)
+                continue
+
+            if store.items:
+                # Yield the store when it is complete; keep no reference to it
+                yield store
 ```
 
 3. **Implement required methods** based on the chain's data structure. Follow the "Data Conventions" section, in particular the rule for dates.
@@ -935,7 +973,7 @@ CRAWLERS = {
 
 6. **Add an `EXPECTED` entry** in `crawler/cli/daily.py`, with the (stores, products, prices) counts from a good run. `tests/crawler/test_daily.py` fails without it.
 
-7. **List the chain** in `crawler/store/archive-info.txt` (the list of chains in the archive) and in the list of supported chains in `README.md`.
+7. **List the chain** in `crawler/store/archive-info.txt` (the list of chains in the archive) and in the list of supported chains in `README.md`. If the crawler uses `get_mapped_store()`, add the chain's stores to `enrichment/stores.csv` and the chain to the list of such chains in `README.md`.
 
 8. **Run the tests**: `uv run pytest tests/crawler`
 
@@ -948,7 +986,8 @@ CRAWLERS = {
 - [ ] Decide which columns are required (`REQUIRED_COLUMNS`) and which are optional (`OPTIONAL_COLUMNS`)
 - [ ] Check if the anchor price header states a date (`ANCHOR_PRICE_DATE`), or if the file gives a date per product
 - [ ] Check if the file has an availability column (`BOOL_MAP`) and a special sale type column
-- [ ] Identify store information location (filename, URL, API)
+- [ ] Identify store information location (filename, URL, API); if the source has no usable address, use `enrichment/stores.csv` (`get_mapped_store()`)
+- [ ] Check for rows that are not products for sale (testers, coupons, rows without a price) and skip them in `keep_row()`
 - [ ] Check character encoding requirements
 - [ ] Test with different dates to ensure robustness
 - [ ] Determine if the site provides historical data or only current prices

@@ -77,12 +77,12 @@ Napomena: retci s `available` = 0 su proizvodi koji su na cjeniku, ali nisu dost
 poslovnici.
 
 Napomena: sidrena cijena od 17.11.2026. naziva se bazna cijena. Dan na koji se odnosi
-propisuje i Pravilnik o isticanju bazne cijene proizvoda (NN 132/2026): za hranu, piće,
-kozmetiku, sredstva za čišćenje, toaletne potrepštine i proizvode za kućanstvo to je
-2.5.2025., a za ostalu robu i usluge 10.9.2026. Za proizvode stavljene u ponudu nakon tog
-dana to je dan kad su stavljeni u ponudu. Stupac `anchor_price_date` sadrži datum za
-pojedini proizvod ako ga trgovački lanac objavljuje, inače datum iz naziva stupca u
-cjeniku, ili je prazan ako datum nije poznat.
+propisan je u NN 132/2026: za hranu, piće, kozmetiku, sredstva za čišćenje, toaletne
+potrepštine i proizvode za kućanstvo to je 2.5.2025., a za ostalu robu i usluge
+10.9.2026. Za proizvode stavljene u ponudu nakon tog dana to je dan kad su stavljeni u
+ponudu. Stupac `anchor_price_date` sadrži datum za pojedini proizvod ako ga trgovački
+lanac objavljuje, inače datum iz naziva stupca u cjeniku, ili je prazan ako datum nije
+poznat.
 
 Napomena: stupci `available`, `special_sale_type` i `anchor_price_date` dodani su
 naknadno, pa ih starije arhive nemaju.
@@ -90,9 +90,7 @@ naknadno, pa ih starije arhive nemaju.
 ## Izvor i obrada podataka
 
 Podaci su prikupljeni putem web scrapinga s web stranica trgovačkih lanaca,
-temeljem Odluke o objavi cjenika proizvoda i usluga kao mjera izravne kontrole
-cijena i Odluke o isticanju dodatne cijene kao mjera izravne kontrole cijena
-(NN 101/2026, 110/2026). Baznu (sidrenu) cijenu uređuje i Pravilnik o isticanju
-bazne cijene proizvoda (NN 132/2026).
+temeljem propisa o objavi cjenika proizvoda i isticanju bazne cijene
+(NN 132/2026), odnosno za podatke do 16.11.2026. temeljem NN 75/2025.
 
 Obrada podataka: https://cijene.dev

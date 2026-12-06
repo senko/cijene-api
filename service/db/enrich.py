@@ -277,7 +277,7 @@ async def main():
         "-s",
         "--stores",
         action="store_true",
-        help="Enrich store information (not yet implemented)",
+        help="Enrich store information",
     )
 
     parser.add_argument(
