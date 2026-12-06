@@ -37,6 +37,7 @@ from crawler.store.stanic import StanicCrawler
 from crawler.store.stridon import StridonCrawler
 from crawler.store.studenac import StudenacCrawler
 from crawler.store.tisak import TisakCrawler
+from crawler.store.ina import InaCrawler
 from crawler.store.tommy import TommyCrawler
 from crawler.store.trgocentar import TrgocentarCrawler
 from crawler.store.trgovina_krk import TrgovinaKrkCrawler
@@ -82,6 +83,7 @@ CRAWLERS = {
     PetCentarCrawler.CHAIN: PetCentarCrawler,
     INovineCrawler.CHAIN: INovineCrawler,
     TisakCrawler.CHAIN: TisakCrawler,
+    InaCrawler.CHAIN: InaCrawler,
 }
 
 

@@ -2060,3 +2060,395 @@ id,chain_code,code,type,address,city,zipcode,lat,lon,phone
 ,tisak,930970,,,,,45.817263,15.86955,
 ,tisak,930980,,,,,45.794475,15.996175,
 ,tisak,931000,,,,,46.252024,16.379907,
+,ina,S001,benzinska_postaja,Đurđevačka cesta 146A,Bjelovar,43000,45.918349,16.872707,+385914971008
+,ina,S002,benzinska_postaja,Stjepana Radića 96,Virovitica,33000,45.826276,17.398518,+385914971011
+,ina,S003,benzinska_postaja,Sajmišna ulica 2/a,Nova Rača,43272,45.8015828657,16.9587041114,+385914971003
+,ina,S004,benzinska_postaja,Vukovarska 8,Suhopolje,33410,45.799761,17.498713,+385914971006
+,ina,S005,benzinska_postaja,Trg Hrvatskih branitelja 28,Bjelovar,43000,45.900773,16.838569,+385914970987
+,ina,S006,benzinska_postaja,Kolodvorska 33,Koprivnica,48000,46.16309,16.816136,+385914971410
+,ina,S007,benzinska_postaja,Stjepana Radića 110b,Đurđevac,48350,46.030221,17.066672,+385914970991
+,ina,S008,benzinska_postaja,Tomislavova 130,Križevci,48260,46.012194,16.544938,+385914971001
+,ina,S009,benzinska_postaja,Ul. Stjepana Radića 2/a,Predavac,43000,45.911671,16.80343,+385914970988
+,ina,S010,benzinska_postaja,Franje Vidovića 59,Čazma,43240,45.74843,16.601841,+385914970989
+,ina,S011,benzinska_postaja,Mihovila P. Miškine 87,Đelekovec,48316,46.241736,16.87462,+385914970990
+,ina,S012,benzinska_postaja,Bjelovarska cesta 18,Koprivnica,48000,46.15031,16.83718,+385914970995
+,ina,S013,benzinska_postaja,Ivana Mažuranića 50,Ivanska,43231,45.779935,16.808397,+385914970992
+,ina,S014,benzinska_postaja,Zagrebačka 35,Križevci,48260,46.0227416813,16.5367341942,+385914971002
+,ina,S015,benzinska_postaja,Trg Matije Gupca 6,Virje,48326,46.066303,16.987501,+385914971010
+,ina,S016,benzinska_postaja,Trg Matije Gupca 5/a,Novigrad Podravski,48325,46.077016,16.950056,+385914971004
+,ina,S017,benzinska_postaja,Ljudevita Gaja 134,Pitomača,33405,45.94226,17.242609,+385914971005
+,ina,S018,benzinska_postaja,Ulica braće Radića 2,Sveti Ivan Žabno,48214,45.945419,16.606488,+385914971007
+,ina,S020,benzinska_postaja,Ulica Josipa Jurja Strossmayera 246,Virovitica,33000,45.841611,17.355199,+385914971012
+,ina,S021,benzinska_postaja,Kolodvorska 159,Kalinovac,48361,46.012131,17.097559,+385914970994
+,ina,S023,benzinska_postaja,Stjepana Radića 78,Daruvar,43500,45.584096,17.222082,+385914971014
+,ina,S024,benzinska_postaja,Graničarska 2b,Garešnica,43280,45.57351,16.942504,+385914971018
+,ina,S025,benzinska_postaja,Trg kralja Tomislava 2,Veliki Zdenci,43293,45.674327,17.109875,+385914971028
+,ina,S026,benzinska_postaja,Šetalište Julija Burgera 2a,Slatina,33520,45.701255,17.703423,+385914971024
+,ina,S027,benzinska_postaja,Braće Radić 44,Grubišno Polje,43290,45.700113,17.166731,+385914971019
+,ina,S029,benzinska_postaja,Bjelovarska 102,Daruvar,43500,45.6139888385,17.2328450299,+385914971017
+,ina,S030,benzinska_postaja,Trg Mate Lovraka 13,Veliki Grđevac,43270,45.751381,17.049912,+385914971027
+,ina,S031,benzinska_postaja,Nikole Šubića Zrinskog 59,Mikleuš,33517,45.616638,17.804021,+385914971021
+,ina,S032,benzinska_postaja,Zagrebačka 12/a,Čađavica,33523,45.742903,17.855167,+385914971013
+,ina,S033,benzinska_postaja,Ulica Roberta Žilija 4,Donji Čaglić,34551,45.402779,17.167223,+385914971016
+,ina,S034,benzinska_postaja,Aleja kestenova 7,Pakrac,34550,45.443957,17.193114,+385914971022
+,ina,S035,benzinska_postaja,Ulica Ljudevita Gaja 13/a,Poljana,34543,45.465808,16.971908,+385914971023
+,ina,S037,benzinska_postaja,"Komolac, Na Skali 5",Dubrovnik,20236,42.671048,18.12581,+385914971034
+,ina,S038,benzinska_postaja,Splitska ulica 57,Krvavac II,20350,43.026467,17.602404,+385914971041
+,ina,S039,benzinska_postaja,Obala Lastovskih ribara 5,Uble,20289,42.744409,16.824747,+385914971039
+,ina,S040,benzinska_postaja,Potomje 49,Potomje,20244,42.9416046532,17.335385723,+385914971046
+,ina,S041,benzinska_postaja,Obala 3 20/a,Vela Luka,20270,42.9616485435,16.7149940776,+385914971049
+,ina,S042,benzinska_postaja,Jasenska 6,Opuzen,20355,43.024783,17.551686,+385914971043
+,ina,S044,benzinska_postaja,Dobrota 25,Čilipi,20213,42.558771,18.26345,+385914971030
+,ina,S045,benzinska_postaja,Lapadska obala 31,Dubrovnik,20000,42.658784,18.079459,+385914971036
+,ina,S047,benzinska_postaja,Vladimira Nazora 2/c,Dubrovnik,20000,42.648892,18.095116,+385914971032
+,ina,S048,benzinska_postaja,Donji zaton 24,Zaton Doli,20231,42.833454,17.747856,+385914971047
+,ina,S049,benzinska_postaja,"Komolac, Ogarići 10",Dubrovnik,20236,42.668239,18.129792,+385914971033
+,ina,S051,benzinska_postaja,Dubrovačka cesta 21,Korčula,20260,42.9540114023,17.1484372502,+385914971037
+,ina,S056,benzinska_postaja,Kupari 40,Kupari,20207,42.6234891829,18.1889186087,+385914971038
+,ina,S057,benzinska_postaja,Stojana Matića 29,Donji Lapac,53250,44.556987,15.963842,+385914971053
+,ina,S058,benzinska_postaja,Frankopanska 133,Brinje,53260,44.994624,15.1185,+385914971050
+,ina,S060,benzinska_postaja,Budačka 76,Gospić,53000,44.5546086712,15.3799088981,+385914971055
+,ina,S061,benzinska_postaja,Senjska 70,Vrhovine,53223,44.849337,15.432727,+385914971061
+,ina,S062,benzinska_postaja,Ulica kralja Zvonimira 111,Otočac,53220,44.8678226512,15.2500169147,+385914971059
+,ina,S063,benzinska_postaja,Vladimira Nazora 36,Karlobag,53288,44.529695,15.069895,+385914971057
+,ina,S064,benzinska_postaja,Pod vrbom 5,Udbina,53234,44.5246046029,15.7621748029,+385914971060
+,ina,S065,benzinska_postaja,Zagrebačka 32,Korenica,53230,44.751982,15.702349,+385914971058
+,ina,S066,benzinska_postaja,Zagrebačka ul. 15,Gračac,23440,44.2957237186,15.8473595911,+385914971056
+,ina,S067,benzinska_postaja,Lovačka 7B,Brinje,53260,45.006016,15.127416,+385914971051
+,ina,S068,benzinska_postaja,Lovačka 28A,Brinje,53260,45.007005,15.128788,+385914971052
+,ina,S069,benzinska_postaja,Mogorić 251,Mogorić,53000,44.4620146502,15.603575858,+385914971062
+,ina,S070,benzinska_postaja,Mogorić 250,Mogorić,53000,44.4624858106,15.6012416507,+385914971063
+,ina,S071,benzinska_postaja,Karlovačka 6,Josipdol,47303,45.189283,15.28546,+385914971067
+,ina,S072,benzinska_postaja,Zagrebačka 17/a,Karlovac,47000,45.520852,15.547404,+385914971069
+,ina,S073,benzinska_postaja,Ulica Plitvička 56/b,Slunj,47240,45.107733,15.585657,+385914971076
+,ina,S075,benzinska_postaja,Stara cesta 40,Ogulin,47300,45.268172,15.21727,+385914971073
+,ina,S076,benzinska_postaja,Rakovac 60/a,Karlovac,47000,45.480133,15.557115,+385914971071
+,ina,S077,benzinska_postaja,Tadije Smičiklasa 17,Karlovac,47000,45.486367,15.551829,+385914971072
+,ina,S078,benzinska_postaja,Karlovačka 8a,Vojnić,47220,45.326407,15.695725,+385914971079
+,ina,S079,benzinska_postaja,Trg N. Š. Zrinskog 23,Duga Resa,47250,45.457094,15.49095,+385914971064
+,ina,S080,benzinska_postaja,Marmontova aleja 30/b,Karlovac,47000,45.495315,15.534017,+385914971068
+,ina,S082,benzinska_postaja,Plitvička cesta 22,Plaški,47304,45.075157,15.370659,+385914971074
+,ina,S087,benzinska_postaja,Glavna 2,Magadenovac,31542,45.656113,18.186399,+385914971094
+,ina,S088,benzinska_postaja,Bele Bartoka 26,Beli Manastir,31300,45.767864,18.586059,+385914971082
+,ina,S089,benzinska_postaja,Vinkovačka cesta 59/a,Osijek,31000,45.544222,18.677176,+385914971105
+,ina,S091,benzinska_postaja,Hinka Juhna 20,Podgorač,31433,45.458899,18.216933,+385914971107
+,ina,S092,benzinska_postaja,Osječka 2d,Markovac Našički,31500,45.504229,18.109014,+385914971096
+,ina,S094,benzinska_postaja,Vukovarska cesta 207/a,Osijek,31000,45.551269,18.732287,+385914971106
+,ina,S095,benzinska_postaja,Vukovarska 97/a,Donji Miholjac,31540,45.760112,18.183308,+385914971088
+,ina,S096,benzinska_postaja,Ul. kralja Tomislava 116,Našice,31500,45.486235,18.078023,+385914971095
+,ina,S097,benzinska_postaja,Ive Lole Ribara 61,Valpovo,31550,45.650511,18.418209,+385914971109
+,ina,S098,benzinska_postaja,Osječka 1f,Beli Manastir,31300,45.767565,18.617206,+385914971083
+,ina,S099,benzinska_postaja,Vladimira Nazora bb,Đakovo,31400,45.322567,18.41725,+385914971089
+,ina,S100,benzinska_postaja,Leopolda Mandića 50,Osijek,31000,45.546208,18.658237,+385914971097
+,ina,S101,benzinska_postaja,Ulica Kneza Trpimira 1/d,Osijek,31000,45.555343,18.69586,+385914971103
+,ina,S102,benzinska_postaja,Ulica Kneza Trpimira 2/c,Osijek,31000,45.555971,18.695658,+385914971104
+,ina,S103,benzinska_postaja,Ulica Antuna Kanižlića 13/a,Osijek,31000,45.561462,18.661815,+385914971100
+,ina,S104,benzinska_postaja,Kralja Zvonimira 1/c,Bilje,31327,45.603652,18.74402,+385914971084
+,ina,S107,benzinska_postaja,Darija Dujmovića 17,Dalj,31226,45.494342,18.979339,+385914971085
+,ina,S108,benzinska_postaja,Trg Matije Gupca 10,Feričanci,31512,45.5238522611,17.9767322196,+385914971091
+,ina,S109,benzinska_postaja,Glavna 4,Kneževi Vinogradi,31309,45.741586,18.726292,+385914971092
+,ina,S110,benzinska_postaja,Svetog Ivana Krstitelja 2e,Darda,31326,45.638006,18.685507,+385914971086
+,ina,S111,benzinska_postaja,P. Preradovića 186,Đakovo,31400,45.289697,18.409052,+385914971090
+,ina,S112,benzinska_postaja,Bana Jelačića 30,Valpovo,31550,45.652541,18.431549,+385914971108
+,ina,S113,benzinska_postaja,Vukovarska 138,Donji Miholjac,31540,45.759903341,18.1832504816,+385914971087
+,ina,S114,benzinska_postaja,Aleja Ruđera Boškovića 9,Rovinj,52210,45.090623,13.658805,+385914971133
+,ina,S115,benzinska_postaja,Barban 106/D,Barban,52207,45.061416,14.014244,+385914971113
+,ina,S116,benzinska_postaja,Gospodarska 3,Buje,52460,45.410626,13.664844,+385914971114
+,ina,S119,benzinska_postaja,Brajde 13,Tar,52465,45.299455,13.622204,+385914971136
+,ina,S120,benzinska_postaja,Šetalište V. Gortana 5/a,Umag,52470,45.439948,13.519202,+385914971138
+,ina,S121,benzinska_postaja,Zelenice 43,Labin,52220,45.101309,14.114282,+385914971118
+,ina,S122,benzinska_postaja,Vozilići 35 A,Vozilići,52234,45.15636,14.161327,+385914971140
+,ina,S124,benzinska_postaja,43. Istarske divizije 4,Pula,52100,44.87671,13.853497,+385914971128
+,ina,S126,benzinska_postaja,Vukovarska 2,Poreč,52440,45.2258194369,13.6017140881,+385914971124
+,ina,S127,benzinska_postaja,Braće Božić 2/B,Rovinj,52210,45.079799,13.653673,+385914971134
+,ina,S128,benzinska_postaja,Miroslava Bulešića 1a,Pazin,52000,45.238844,13.943484,+385914971121
+,ina,S129,benzinska_postaja,Riječka 4,Buzet,52420,45.40886,13.967568,+385914971115
+,ina,S130,benzinska_postaja,Baderna 1c,Baderna,52445,45.213793,13.748572,+385914971112
+,ina,S131,benzinska_postaja,Vodnjanska 10,Pula,52100,44.892942,13.846123,+385914971129
+,ina,S132,benzinska_postaja,Portoroška ulica 2,Plovanija,52460,45.451705,13.636745,+385914971117
+,ina,S134,benzinska_postaja,Obala palih boraca NOR 2,Rovinj,52210,45.084411,13.635031,+385914971135
+,ina,S136,benzinska_postaja,Vladimir Gortan 12,Fažana,52212,44.925644,13.803995,+385914971116
+,ina,S139,benzinska_postaja,Ulica 1. maja 51,Vodnjan,52215,44.9548265898,13.8493441007,+385914971139
+,ina,S140,benzinska_postaja,Riva 3,Pula,52100,44.8732650371,13.8474952237,+385914971126
+,ina,S141,benzinska_postaja,Krležina 11,Pula,52100,44.8555,13.842949,+385914971130
+,ina,S142,benzinska_postaja,Brajdine 101,Medulin,52203,44.820642,13.931223,+385914971119
+,ina,S143,benzinska_postaja,Kanal 46,Motovun,52424,45.33106,13.824425,+385914971120
+,ina,S144,benzinska_postaja,Osječka 67/3,Rijeka,51000,45.3484068399,14.4199082454,+385914971172
+,ina,S145,benzinska_postaja,Obala sv. Benedikta 2/a,Cres,51557,44.9509102514,14.4146582795,+385914971143
+,ina,S146,benzinska_postaja,Petak 12/a,Crikvenica,51260,45.171263,14.692325,+385914971145
+,ina,S148,benzinska_postaja,Vrelska 1,Fužine,51322,45.305121,14.71342,+385914971150
+,ina,S149,benzinska_postaja,Banjol 801,Rab,51280,44.747954,14.789156,+385914971162
+,ina,S150,benzinska_postaja,Narodnog preporoda 73,Krk,51500,45.030153,14.587636,+385914971153
+,ina,S151,benzinska_postaja,Lujzinska cesta 4,Delnice,51300,45.39538,14.80463,+385914971149
+,ina,S152,benzinska_postaja,Čavja 15,Čavle,51219,45.356487,14.487633,+385914971148
+,ina,S153,benzinska_postaja,Zvonimirova 8,Rijeka,51000,45.334244,14.421898,+385914971169
+,ina,S154,benzinska_postaja,Trg Vladimira Gortana 5,Opatija,51410,45.332949,14.302866,+385914971160
+,ina,S155,benzinska_postaja,Šetalište Maršala Tita 13/a,Lovran,51415,45.296462,14.275735,+385914971155
+,ina,S156,benzinska_postaja,Kralja Tomislava 138/E,Crikvenica,51260,45.185746,14.683645,+385914971144
+,ina,S157,benzinska_postaja,KraljaTomislava 33/B,Novi Vinodolski,51250,45.125388,14.792778,+385914971159
+,ina,S158,benzinska_postaja,Filipa Vukasovića 1,Senj,53270,44.99331,14.900295,+385914971176
+,ina,S159,benzinska_postaja,Školjić 1/B,Rijeka,51000,45.328173,14.448035,+385914971171
+,ina,S160,benzinska_postaja,Šetalište Svetog Bernardina 8,Krk,51500,45.02443,14.57047,+385914971154
+,ina,S161,benzinska_postaja,Priko 63/a,Mali Lošinj,51550,44.53391,14.463354,+385914971157
+,ina,S162,benzinska_postaja,Šodići 2,Kostrena,51221,45.309785,14.48785,+385914971174
+,ina,S163,benzinska_postaja,Fara 9,Kraljevica,51262,45.276698,14.570942,+385914971152
+,ina,S164,benzinska_postaja,Stinica 199,Jablanac,53287,44.712211,14.919193,+385914971151
+,ina,S165,benzinska_postaja,Franje Ožbolta Velikog 7,Čabar,51306,45.592824,14.650554,+385914971147
+,ina,S166,benzinska_postaja,Istarska 56,Rijeka,51000,45.342058,14.371391,+385914971167
+,ina,S167,benzinska_postaja,Istarska 35,Rijeka,51000,45.3416893144,14.3718310278,+385914971166
+,ina,S169,benzinska_postaja,Banjol 103,Rab,51280,44.757722,14.763417,+385914971163
+,ina,S170,benzinska_postaja,Rupa 76,Šapjane,51214,45.474352,14.283998,+385914971175
+,ina,S171,benzinska_postaja,Radnička 2/B,Rijeka,51000,45.323172,14.467549,+385914971168
+,ina,S172,benzinska_postaja,Zert 6,Opatija,51410,45.335409,14.310822,+385914971161
+,ina,S173,benzinska_postaja,Severin na Kupi 10a,Severin na Kupi,51329,45.419094,15.171351,+385914971177
+,ina,S174,benzinska_postaja,Franje Čandeka 10/A,Rijeka,51000,45.340021,14.413163,+385914971165
+,ina,S175,benzinska_postaja,Peškera 10,Cres,51557,44.95857,14.410308,+385914971142
+,ina,S176,benzinska_postaja,Lujzijana 6,Čavle,51219,45.360203,14.493598,+385914971141
+,ina,S177,benzinska_postaja,Hrvatskih branitelja 2,Vrbovsko,51326,45.372971,15.076301,+385914971180
+,ina,S178,benzinska_postaja,Riječka 15,Ravna Gora,51314,45.376063,14.917883,+385914971164
+,ina,S179,benzinska_postaja,Kvarnerska cesta 4,Matulji,51211,45.363471,14.326566,+385914971158
+,ina,S180,benzinska_postaja,Veloselska cesta 27,Mali Lošinj,51550,44.534211,14.471971,+385914971156
+,ina,S181,benzinska_postaja,Franje Belulovića 13,Rijeka,51000,45.325514,14.47763,+385914971173
+,ina,S182,benzinska_postaja,Benkovac Fužinski 50,Benkovac Fužinski,51322,45.326471,14.65661,+385914971179
+,ina,S183,benzinska_postaja,Stjepana Radića 20,Banova Jaruga,44321,45.444569,16.878706,+385914971181
+,ina,S184,benzinska_postaja,Ulica kralja Tomislava 42/a,Novska,44330,45.334448,16.972905,+385914971195
+,ina,S185,benzinska_postaja,Gređani 4/i,Gređani,44415,45.300901,15.968052,+385914971204
+,ina,S186,benzinska_postaja,Karlovačka 52,Vrginmost,44410,45.350476,15.863419,+385914971185
+,ina,S187,benzinska_postaja,Kneza Ljudevita Posavskog 41,Kutina,44320,45.475406,16.778163,+385914971189
+,ina,S188,benzinska_postaja,Ulica Kralja Petra Krešimira IV 22,Kutina,44320,45.477599,16.779447,+385914971188
+,ina,S189,benzinska_postaja,Zagrebačka cesta 44,Sisak,44000,45.4989,16.352874,+385914971202
+,ina,S190,benzinska_postaja,Paklenica 150,Paklenica,44330,45.308142,17.014815,+385914971194
+,ina,S191,benzinska_postaja,Paklenica 154,Paklenica,44330,45.307634,17.010436,+385914971193
+,ina,S193,benzinska_postaja,Sisačka 2/a,Petrinja,44250,45.441035,16.294251,+385914971196
+,ina,S194,benzinska_postaja,Rimska ulica 27/a,Sisak,44000,45.491215,16.37096,+385914971201
+,ina,S196,benzinska_postaja,Ulica branitelja Sunje 12,Sunja,44210,45.35612,16.551715,+385914971203
+,ina,S197,benzinska_postaja,Ulica Marijana Cvetkovića 10,Sisak,44000,45.458626,16.387828,+385914971200
+,ina,S198,benzinska_postaja,Ulica Hrvatskog proljeća 6/a,Dvor,44440,45.067732,16.372011,+385914971182
+,ina,S199,benzinska_postaja,Zagrebačka ulica 18/a,Lekenik,44272,45.589171,16.203287,+385914971190
+,ina,S200,benzinska_postaja,Galdovačka ulica 6/d,Sisak,44000,45.47828,16.392212,+385914971183
+,ina,S201,benzinska_postaja,Kutinska 3,Popovača,44317,45.568135,16.632297,+385914971199
+,ina,S207,benzinska_postaja,Vinogorčeva ulica 34/a,Slavonski Brod,35000,45.181216,18.006713,+385914971209
+,ina,S208,benzinska_postaja,Ante Starčevića 57,Okučani,35430,45.264629,17.204455,+385914971212
+,ina,S209,benzinska_postaja,Ulica kralja Tomislava 81,Čaglin,34350,45.349097,17.98826,+385914971206
+,ina,S210,benzinska_postaja,Sjeverna vezna cesta 25/a,Slavonski Brod,35000,45.179698,18.005577,+385914971208
+,ina,S213,benzinska_postaja,Matije Antuna Relkovića 13/a,Nova Gradiška,35400,45.254493,17.380265,+385914971211
+,ina,S215,benzinska_postaja,Industrijska 15,Požega,34000,45.3388183897,17.6876085892,+385914971215
+,ina,S216,benzinska_postaja,Trg Bana Josipa Jelačića 36/a,Velika,34330,45.44345,17.665162,+385914971223
+,ina,S217,benzinska_postaja,Zagrebačka 181,Požega,34000,45.329499,17.645903,+385914971216
+,ina,S218,benzinska_postaja,Mlinska 18,Pleternica,34310,45.28614,17.803575,+385914971214
+,ina,S219,benzinska_postaja,Pilareva ulica 10/a,Slavonski Brod,35000,45.159609,18.012214,+385914971218
+,ina,S220,benzinska_postaja,Republike Hrvatske 1/a,Kutjevo,34340,45.414868,17.877264,+385914971207
+,ina,S221,benzinska_postaja,Osječka ulica 278/h,Slavonski Brod,35000,45.173775,18.047364,+385914971217
+,ina,S222,benzinska_postaja,Frankopanska 9/a,Oriovac,35250,45.165268,17.756243,+385914971213
+,ina,S224,benzinska_postaja,Josip Juraj Strossmayer 57/a,Slavonski Brod,35000,45.153268,18.028045,+385914971219
+,ina,S225,benzinska_postaja,Ulica Petra Svačića 4,Slavonski Brod,35000,45.16308,18.006139,+385914971220
+,ina,S226,benzinska_postaja,Hercegovačka 10,Split,21000,43.521299,16.454507,+385914971243
+,ina,S227,benzinska_postaja,Hercegovačka 21,Split,21000,43.521628,16.454131,+385914971244
+,ina,S228,benzinska_postaja,Jadranska cesta 15,Vrlika,21236,43.910756,16.403377,+385914971257
+,ina,S229,benzinska_postaja,Vladimira Nazora 3,Bol,21420,43.260436,16.654488,+385914971224
+,ina,S231,benzinska_postaja,Ulica Zbora narodne garde 8,Split,21000,43.523104,16.487022,+385914971247
+,ina,S232,benzinska_postaja,Vrboska 515,Vrboska,21463,43.179415,16.674045,+385914971472
+,ina,S233,benzinska_postaja,Put Ćumbrijana 26,Trogir,21220,43.513164,16.24628,+385914971471
+,ina,S234,benzinska_postaja,Obala Sv. Tereze 2,Rogač,21430,43.3962870835,16.3001411396,+385914971252
+,ina,S235,benzinska_postaja,Brdo II 46,Milna,21405,43.327145,16.443256,+385914971237
+,ina,S236,benzinska_postaja,Pojišanska 27,Split,21000,43.505094,16.453339,+385914971246
+,ina,S237,benzinska_postaja,Obala kneza Branimira 7,Split,21000,43.505585,16.431548,+385914971245
+,ina,S238,benzinska_postaja,Vukovarska 2,Sinj,21230,43.704,16.642235,+385914971239
+,ina,S240,benzinska_postaja,Janka Zazjala 16,Hvar,21450,43.166225,16.445057,+385914971226
+,ina,S241,benzinska_postaja,Bleiburška ulica 4,Imotski,21260,43.444928,17.217465,+385914971227
+,ina,S242,benzinska_postaja,Vukovarska 135,Makarska,21300,43.306819,17.007086,+385914971236
+,ina,S244,benzinska_postaja,Vukovarska 5,Omiš,21310,43.44272,16.683192,+385914971238
+,ina,S246,benzinska_postaja,Šetalište stare Isse 24,Vis,21480,43.063371,16.185699,+385914971255
+,ina,S247,benzinska_postaja,Hercegovačka 2,Vrgorac,21276,43.207859,17.372226,+385914971256
+,ina,S249,benzinska_postaja,Domovinskog rata 80,Split,21000,43.519786,16.454545,+385914971241
+,ina,S250,benzinska_postaja,I. Pavla II. 232,Kaštel Lukšić,21215,43.558671,16.356523,+385914971231
+,ina,S251,benzinska_postaja,Hrvatskih branitelja 29 A,Zadvarje,21255,43.433189,16.892622,+385914971258
+,ina,S252,benzinska_postaja,Vinkovačka 15,Split,21000,43.512416,16.45725,+385914971248
+,ina,S253,benzinska_postaja,Dubrovačka 63,Makarska,21300,43.2839680691,17.0328879048,+385914971234
+,ina,S254,benzinska_postaja,Svetog Mihovila 88,Trilj,21240,43.623498,16.7155,+385914971253
+,ina,S255,benzinska_postaja,Matoševa 48 A,Split,21000,43.514073,16.427235,+385914971249
+,ina,S256,benzinska_postaja,Kralja Stjepana Držislava 5 A,Split,21000,43.510679,16.488696,+385914971250
+,ina,S257,benzinska_postaja,I. Pavla II. 183,Kaštel Lukšić,21215,43.558226,16.356067,+385914971230
+,ina,S258,benzinska_postaja,Obala kralja Tomislava 22,Makarska,21300,43.294866,17.015763,+385914971235
+,ina,S259,benzinska_postaja,Domovinskog rata 71,Split,21000,43.520335,16.454608,+385914971242
+,ina,S260,benzinska_postaja,Splitska cesta 5,Solin,21210,43.531983,16.486708,+385914971240
+,ina,S261,benzinska_postaja,Kneza Trpimira 40,Trogir,21220,43.521818,16.263194,+385914971254
+,ina,S262,benzinska_postaja,Ispod osoja 30,Blaca,21210,43.587643,16.460512,+385914971233
+,ina,S263,benzinska_postaja,Ispod Osoja 35,Blaca,21210,43.586278,16.457421,+385914971232
+,ina,S264,benzinska_postaja,Franje Tuđmana 103,Kistanje,22305,43.984621,15.97171,+385914971260
+,ina,S266,benzinska_postaja,Artina 13A,Vodice,22211,43.757314196,15.7805303403,+385914971478
+,ina,S267,benzinska_postaja,Obala sv. Ivana 47e,Jezera,22242,43.7843315482,15.6433358371,+385914971473
+,ina,S268,benzinska_postaja,Put Gradine 3/a,Murter,22243,43.8245037784,15.5939976884,+385914971263
+,ina,S271,benzinska_postaja,Južna magistrala 2,Šibenik,22020,43.711067,15.912469,+385914971271
+,ina,S272,benzinska_postaja,Magistrala 21,Vodice,22211,43.7609488731,15.7841295086,+385914971272
+,ina,S273,benzinska_postaja,IV gardijske brigade 15,Knin,22300,44.0401358713,16.2032312978,+385914971261
+,ina,S274,benzinska_postaja,Put Ivana Meštrovića 10,Drniš,22320,43.860711,16.163856,+385914971259
+,ina,S275,benzinska_postaja,Splitska 1,Primošten,22202,43.588251,15.927441,+385914971264
+,ina,S276,benzinska_postaja,Obala Franje Tuđmana 1/a,Šibenik,22000,43.733142,15.891416,+385914971269
+,ina,S277,benzinska_postaja,Šibenski most 2,Šibenik,22000,43.7603440219,15.8645490571,+385914971268
+,ina,S278,benzinska_postaja,Put Sonkovića 2,Skradin,22222,43.856069,15.845194,+385914971265
+,ina,S279,benzinska_postaja,Put Sonkovića 1,Skradin,22222,43.8563572767,15.8468319235,+385914971266
+,ina,S280,benzinska_postaja,Ludbreška ulica 1,Varaždinske Toplice,42223,46.211242,16.429023,+385914971289
+,ina,S281,benzinska_postaja,Trakošćanska 5,Lepoglava,42250,46.206941,16.031031,+385914971278
+,ina,S282,benzinska_postaja,Koprivnička 2,Donja Dubrava,40328,46.3117707238,16.8120226604,+385914971275
+,ina,S283,benzinska_postaja,Varaždinska ulica 71,Donje Vratno,42207,46.356822,16.169703,+385914971291
+,ina,S284,benzinska_postaja,Ulica Miroslava Krleže 8,Varaždin,42000,46.298532,16.337728,+385914971287
+,ina,S285,benzinska_postaja,Dr. I. Novaka 34,Čakovec,40000,46.3847614366,16.4278537477,+385914971273
+,ina,S286,benzinska_postaja,Ulica Mihovila Pavleka Miškine 2,Ludbreg,42230,46.2445169053,16.6240727165,+385914971279
+,ina,S287,benzinska_postaja,Varaždinska ulica 92,Ivanec,42240,46.230101,16.138149,+385914971277
+,ina,S288,benzinska_postaja,Zagrebačka ulica 2a,Tomaševec Biškupečki,42204,46.247907,16.356585,+385914971286
+,ina,S289,benzinska_postaja,Komparija 6/b,Goričan,40332,46.415223,16.688644,+385914971276
+,ina,S290,benzinska_postaja,Grana 150,Novi Marof,42220,46.154263,16.333658,+385914971281
+,ina,S291,benzinska_postaja,Trg Svetog Florijana 13,Prelog,40323,46.337198,16.621005,+385914971284
+,ina,S292,benzinska_postaja,Ulica Zrinsko-Frankopanska 18,Čakovec,40000,46.387849,16.41593,+385914971274
+,ina,S293,benzinska_postaja,Ulica Stjepana Radića 7,Vidovec,42205,46.287107,16.253405,+385914971290
+,ina,S294,benzinska_postaja,Štrigova 8/b,Štrigova,40312,46.496673,16.293179,+385914971285
+,ina,S295,benzinska_postaja,Međimurska ulica 26/e,Varaždin,42000,46.31615,16.353609,+385914971288
+,ina,S296,benzinska_postaja,Ulica Josipa Broza-Tita 92,Mursko Središće,40315,46.503075,16.431011,+385914971280
+,ina,S297,benzinska_postaja,Zagrebačka 28/f,Ljubešćica,42222,46.168575,16.375651,+385914971282
+,ina,S298,benzinska_postaja,Zagrebačka 28/g,Ljubešćica,42222,46.1702123422,16.3743130924,+385914971283
+,ina,S299,benzinska_postaja,Blage Zadre 56,Vukovar,32010,45.37506,18.954085,+385914971293
+,ina,S300,benzinska_postaja,Braće Radić 2/a,Županja,32270,45.070595,18.699977,+385914971310
+,ina,S301,benzinska_postaja,J.J. Strossmayera 53/a,Bošnjaci,32275,45.050829,18.75409,+385914971294
+,ina,S302,benzinska_postaja,Josipa Blažekovića 2/a,Babina Greda,32276,45.11527,18.537337,+385914971292
+,ina,S303,benzinska_postaja,Vladimira Nazora 1,Drenovci,32257,44.919329,18.910607,+385914971295
+,ina,S304,benzinska_postaja,Priljevo 16,Vukovar,32000,45.36641,18.977941,+385914971309
+,ina,S305,benzinska_postaja,Bana Josipa Jelačića 73,Vukovar,32000,45.340081,19.019478,+385914971308
+,ina,S306,benzinska_postaja,Kralja Zvonimira 126,Vinkovci,32100,45.303011,18.812291,+385914971306
+,ina,S307,benzinska_postaja,Stanovi auto-put 77,Županja,32270,45.109345,18.685543,+385914971312
+,ina,S308,benzinska_postaja,Vladimira Nazora 341,Gunja,32260,44.888478,18.827899,+385914971296
+,ina,S309,benzinska_postaja,Genscherova 24,Vinkovci,32100,45.27852,18.797877,+385914971305
+,ina,S310,benzinska_postaja,Rudina Kunjevci 5,Vinkovci,32100,45.232108,18.800982,+385914971307
+,ina,S311,benzinska_postaja,Autoput 5,Lipovac,32246,45.0451293144,19.0005064992,+385914971302
+,ina,S312,benzinska_postaja,Josipa Jurja Strossmayera 84,Županja,32270,45.102919,18.700555,+385914971311
+,ina,S313,benzinska_postaja,Bana Jelačića 3,Tovarnik,32249,45.1645770782,19.1527351211,+385914971303
+,ina,S314,benzinska_postaja,Bana Jelačića 102,Otok,32252,45.152667,18.886915,+385914971301
+,ina,S315,benzinska_postaja,Trg kralja Tomislava 17,Nijemci,32245,45.140033,19.035827,+385914971300
+,ina,S316,benzinska_postaja,Ruđera Boškovića 1/c,Vinkovci,32100,45.286195,18.816236,+385914971304
+,ina,S317,benzinska_postaja,Pere Cara 43/a,Markušica,32213,45.377032,18.70063,+385914971298
+,ina,S318,benzinska_postaja,Gorjani 7,Ivankovo,32281,45.289667,18.686064,+385914971297
+,ina,S319,benzinska_postaja,Trg žrtava domovinskog rata 1,Mikluševci,32238,45.251568,19.085061,+385914971299
+,ina,S320,benzinska_postaja,Artić 4,Preko,23273,44.07648,15.193947,+385914971321
+,ina,S321,benzinska_postaja,Stankovci 290,Stankovci,23422,43.898519,15.707163,+385914971322
+,ina,S322,benzinska_postaja,Obala kralja Krešimira IV 36a,Biograd na Moru,23210,43.938762,15.43982,+385914971315
+,ina,S323,benzinska_postaja,Obilaznica 4,Novalja,53291,44.547253,14.893886,+385914971318
+,ina,S324,benzinska_postaja,Marka Marulića 1a,Zadar,23000,44.110471,15.234159,+385914971326
+,ina,S325,benzinska_postaja,Obala Kneza Branimira 20a,Zadar,23000,44.118043,15.228679,+385914971329
+,ina,S326,benzinska_postaja,Franka Lisice 83,Zadar,23000,44.1052147302,15.260047151,+385914971325
+,ina,S327,benzinska_postaja,A. G. Matoša 4,Zadar,23000,44.132009,15.211612,+385914971324
+,ina,S328,benzinska_postaja,Franje Tuđmana 16,Starigrad,23244,44.287615,15.448693,+385914971323
+,ina,S329,benzinska_postaja,Magistralna ul. 2,Biograd na Moru,23210,43.943758,15.455802,+385914971314
+,ina,S330,benzinska_postaja,Franje Tuđmana 45,Biograd na Moru,23210,43.940431,15.448116,+385914971316
+,ina,S331,benzinska_postaja,Trg dr. Franje Tuđmana 4,Obrovac,23450,44.201091,15.68525,+385914971319
+,ina,S332,benzinska_postaja,Zadarska 3,Pag,23250,44.4413414122,15.0619237833,+385914971320
+,ina,S333,benzinska_postaja,Zagrebačka 38,Zadar,23000,44.11603,15.260641,+385914971328
+,ina,S335,benzinska_postaja,Zagrebačka 35,Zadar,23000,44.115439,15.259277,+385914971327
+,ina,S337,benzinska_postaja,Ulica SR Njemačke 1a,Zagreb,10020,45.76947,15.991169,+385914971340
+,ina,S338,benzinska_postaja,Ulica SR Njemačke 12,Zagreb,10020,45.769547,15.990592,+385914971341
+,ina,S339,benzinska_postaja,Zagrebačka avenija 102,Zagreb,10090,45.797142,15.897138,+385914971362
+,ina,S340,benzinska_postaja,Maksimirska cesta 131,Zagreb,10000,45.823085,16.030188,+385914971355
+,ina,S341,benzinska_postaja,Ulica Marjana Čavića 2,Zagreb,10000,45.804345,16.034886,+385914971369
+,ina,S342,benzinska_postaja,Zagrebačka avenija 5c,Zagreb,10000,45.7944803465,15.9255575374,+385914971352
+,ina,S343,benzinska_postaja,Zagrebačka avenija 90,Zagreb,10000,45.795659,15.917309,+385914971353
+,ina,S344,benzinska_postaja,Planinska ulica 2d,Zagreb,10000,45.808391,16.011159,+385914971357
+,ina,S345,benzinska_postaja,Jadranska avenija 3,Zagreb,10020,45.770535,15.936376,+385914971360
+,ina,S346,benzinska_postaja,Dankovečka 2,Zagreb,10040,45.830179,16.056371,+385914971339
+,ina,S348,benzinska_postaja,Ulica Vatroslava Jagića 33,Zagreb,10000,45.808413,15.960608,+385914971348
+,ina,S349,benzinska_postaja,Trg Josipa Langa 13,Zagreb,10000,45.814559,15.9817,+385914971351
+,ina,S350,benzinska_postaja,Slavonska avenija 54,Zagreb,10000,45.801168,16.058524,+385914971358
+,ina,S351,benzinska_postaja,Bukovačka cesta 2,Zagreb,10000,45.819261,16.013093,+385914971334
+,ina,S352,benzinska_postaja,Avenija Marina Držića 1b,Zagreb,10000,45.805362,15.993311,+385914971336
+,ina,S353,benzinska_postaja,Miramarska cesta 25,Zagreb,10000,45.801646,15.974539,+385914971356
+,ina,S354,benzinska_postaja,Nova cesta 102,Zagreb,10000,45.799907,15.95556,+385914971363
+,ina,S355,benzinska_postaja,Ilica 278,Zagreb,10000,45.8145968441,15.9319234361,+385914971335
+,ina,S356,benzinska_postaja,Ulica Vjekoslava Heinzela 63,Zagreb,10000,45.803331,16.010424,+385914971344
+,ina,S357,benzinska_postaja,Ulica Silvija Strahimira Kranjčevića 6a,Zagreb,10000,45.803755,15.959228,+385914971349
+,ina,S358,benzinska_postaja,Ulica grada Vukovara 45,Zagreb,10000,45.80063,15.983797,+385914971332
+,ina,S359,benzinska_postaja,Ksaverska cesta 2f,Zagreb,10000,45.833359,15.978234,+385914971350
+,ina,S361,benzinska_postaja,Selska cesta 131,Zagreb,10000,45.799642,15.943052,+385914971359
+,ina,S362,benzinska_postaja,Siget 2,Zagreb,10020,45.776793,15.97138,+385914971331
+,ina,S363,benzinska_postaja,Aleja grada Bologne 68,Zagreb,10090,45.813732,15.875311,+385914971330
+,ina,S364,benzinska_postaja,Slavonska avenija 6b,Zagreb,10000,45.79593,16.007975,+385914971342
+,ina,S367,benzinska_postaja,Maksimirska cesta 150,Zagreb,10000,45.822304,16.030045,+385914971354
+,ina,S368,benzinska_postaja,Ilica 419,Zagreb,10000,45.812248,15.908678,+385914971365
+,ina,S369,benzinska_postaja,Avenija Marina Držića 91,Zagreb,10000,45.788838347,16.0049240566,+385914971337
+,ina,S370,benzinska_postaja,Avenija Marina Držića 100,Zagreb,10000,45.788472,16.003712,+385914971338
+,ina,S371,benzinska_postaja,Jadranska avenija 4,Zagreb,10020,45.771534,15.936342,+385914971361
+,ina,S372,benzinska_postaja,Zagrebačka cesta bb,Zagreb,10000,45.8006463914,15.9148894079,+385914971366
+,ina,S373,benzinska_postaja,Ježevečka ulica 3,Ježevo,10370,45.750404,16.298954,+385914971380
+,ina,S375,benzinska_postaja,Ulica Kralja Tomislava 18,Kloštar Ivanić,10312,45.735489,16.419638,+385914971383
+,ina,S376,benzinska_postaja,Ulica Stjepana Radića 35,Bedekovčina,49221,46.040294,15.99206,+385914971370
+,ina,S377,benzinska_postaja,Golubovečka ulica 55,Donja Stubica,49240,45.980345,15.982458,+385914971372
+,ina,S378,benzinska_postaja,Vrtnjakovec 95/a,Vrtnjakovec,49217,46.079886,15.851169,+385914971386
+,ina,S379,benzinska_postaja,Zagrebačka cesta 2/a,Velika Mlaka,10408,45.731243,16.022241,+385914971404
+,ina,S380,benzinska_postaja,Vezišće 2/h,Vezišće,10315,45.638837,16.509757,+385914971387
+,ina,S381,benzinska_postaja,Žutička ulica 34,Okešinec,10315,45.637383,16.513502,+385914971388
+,ina,S382,benzinska_postaja,Zagrebačka ulica 48,Zlatar,49250,46.085492,16.079104,+385914971409
+,ina,S386,benzinska_postaja,Zagorska ulica 41,Jakovlje,10297,45.92687,15.828235,+385914971377
+,ina,S387,benzinska_postaja,zagorska ulica 39,Jakovlje,10297,45.928559,15.827383,+385914971378
+,ina,S388,benzinska_postaja,Vladimira Nazora 1,Pisarovina,10451,45.584765,15.860263,+385914971396
+,ina,S389,benzinska_postaja,Cesta Lijepe naše 6/b,Kumrovec,49295,46.07581,15.682109,+385914971389
+,ina,S390,benzinska_postaja,Ulica Antuna Mihanovića 51,Krapina,49000,46.160439,15.876235,+385914971384
+,ina,S391,benzinska_postaja,Ulica kneza Ljudevita Posavskog 51/a,Velika Gorica,10410,45.719003,16.054222,+385914971402
+,ina,S392,benzinska_postaja,Zagrebačka ulica 2,Božjakovina,10370,45.815408,16.282025,+385914971371
+,ina,S393,benzinska_postaja,Zagrebačka ulica 121,Sveti Ivan Zelina,10380,45.948673,16.238956,+385914971401
+,ina,S394,benzinska_postaja,Zagrebačka ulica 1/b,Oroslavje,49243,45.987991,15.916686,+385914971395
+,ina,S396,benzinska_postaja,Dr. Franje Tuđmana 110,Jastrebarsko,10450,45.663837,15.643401,+385914971379
+,ina,S397,benzinska_postaja,Zagrebačka cesta 38,Sesvete,10360,45.828221,16.098949,+385914971399
+,ina,S398,benzinska_postaja,65. Bataljuna ZNG 7,Ivanić-Grad,10310,45.699989,16.401634,+385914971376
+,ina,S399,benzinska_postaja,Ulica Matije Gupca 1/a,Zabok,49210,46.028661,15.916532,+385914971407
+,ina,S400,benzinska_postaja,Ulica Dr.Živka Vukasovića 12/a,Krapina,49000,46.158758,15.878358,+385914971385
+,ina,S401,benzinska_postaja,Zagrebačka 2,Vrbovec,10340,45.889259,16.420755,+385914971405
+,ina,S402,benzinska_postaja,Zagrebačka cesta 25,Velika Mlaka,10408,45.731308,16.021947,+385914971403
+,ina,S403,benzinska_postaja,Ulica kardinala Alojzija Stepinca 83,Zaprešić,10290,45.848854,15.811561,+385914971408
+,ina,S404,benzinska_postaja,Zagrebačka ulica 160,Dugo Selo,10370,45.809935,16.205356,+385914971373
+,ina,S405,benzinska_postaja,Zagrebačka cesta 19,Sesvete,10360,45.827273,16.10579,+385914971398
+,ina,S406,benzinska_postaja,Radnička ulica 4,Dubrava,10342,45.838632,16.538582,+385914971406
+,ina,S407,benzinska_postaja,Nova cesta 19,Marija Bistrica,49246,46.004912,16.115432,+385914971393
+,ina,S409,benzinska_postaja,Celine Samoborske 54,Celine Samoborske,10430,45.8266293409,15.7396167058,+385914971375
+,ina,S410,benzinska_postaja,Gradna 96,Gradna,10430,45.8254880355,15.7377187946,+385914971374
+,ina,S415,benzinska_postaja,Selska 16,Sesvete,10360,45.825547,16.142849,+385914971400
+,ina,S422,benzinska_postaja,Pršurići 39,Višnjan,52463,45.239287,13.716248,+385914971110
+,ina,S423,benzinska_postaja,Pršurići 40,Višnjan,52463,45.238282,13.716266,+385914971111
+,ina,S428,benzinska_postaja,Matije Gupca 2,Koška,31224,45.545441,18.283567,+385914971093
+,ina,S430,benzinska_postaja,Straža 38,Straža,47250,45.455666,15.377646,+385914971080
+,ina,S434,benzinska_postaja,Donji Macelj 110/c,Donji Macelj,49225,46.238125,15.847242,+385914971390
+,ina,S435,benzinska_postaja,Avenija Dubrovnik 25,Zagreb,10020,45.778246,15.998486,+385914971367
+,ina,S436,benzinska_postaja,Monteci 47,Galižana,52216,44.93244,13.891365,+385914971738
+,ina,S437,benzinska_postaja,Monteci 45,Galižana,52216,44.93373,13.889404,+385914971953
+,ina,S438,benzinska_postaja,Ulica Prgometi - Đermo 10,Rašćane Gornje,21270,43.3211725078,17.1673170867,+385914972028
+,ina,S440,benzinska_postaja,Pulska 20,Labin,52220,45.0942574579,14.1137418293,+385914972066
+,ina,S442,benzinska_postaja,Komolac 13,Dubrovnik,20236,42.668335,18.135691,+385914972091
+,ina,S444,benzinska_postaja,Kudeljarska 3,Vukovar,32000,45.3709,18.956724,+385912133009
+,ina,S445,benzinska_postaja,Kralja Zvonimira 1a,Čepin,31431,45.52355,18.576628,+385912133002
+,ina,S446,benzinska_postaja,Jarak 4,Petrijevci,31208,45.585463,18.556064,+385912133005
+,ina,S447,benzinska_postaja,Svačićeva 65,Osijek,31000,45.5438853583,18.7087313519,+385912133045
+,ina,S448,benzinska_postaja,Ulica Tečine 6,Babina Greda,32276,45.108355,18.521842,+385912133021
+,ina,S449,benzinska_postaja,Kolodvorska 15,Đurđenovac,31511,45.538396,18.040201,+385912133008
+,ina,S450,benzinska_postaja,Dalmatinska 45,Orahovica,33515,45.548244,17.902455,+385912133004
+,ina,S451,benzinska_postaja,Žedno - Drage 6,Supetar,21400,43.3792613,16.5578412,+385914971251
+,ina,S452,benzinska_postaja,Pelinje 1018,Jelsa,21465,43.163991,16.679241,+385914971229
+,ina,S453,benzinska_postaja,Obala Kneza Branimira 1a,Novi Vinodolski,51250,45.125938,14.788325,+385914971846
+,ina,S454,benzinska_postaja,Dr. Franje Tuđmana 16,Sveta Nedelja,10431,45.796924,15.763031,+385914971771
+,ina,S455,benzinska_postaja,Donji Desinec 167/c,Jastrebarsko,10450,45.686186,15.707574,+385914972552
+,ina,S456,benzinska_postaja,Islam Latinski 2b,Posedarje,23242,44.191669,15.420907,
+,ina,S457,benzinska_postaja,Zaseok Grgurice 1b,Posedarje,23242,44.1913297,15.4206995,
+,ina,S458,benzinska_postaja,Šopotska 1,Benkovac,23420,44.030653,15.606397,+385914971313
+,ina,S459,benzinska_postaja,Crna Rika 9,Ploče,20340,43.049449,17.43872,+385914973571
+,ina,S460,benzinska_postaja,Jurdani 97a,Jurdani,51213,45.3862324034948,14.3137968154636,+385914970682
+,ina,S461,benzinska_postaja,Slavonska avenija 25,Zagreb,10000,45.7950862,15.9862767,
+,ina,S464,benzinska_postaja,Glavina Donja 339A,Imotski,21260,43.4373539231232,17.1998115611513,+385914971228
+,ina,S465,benzinska_postaja,Joakima Rakovca 9,Umag,52470,45.431152,13.526679,+385914971455
+,ina,S466,benzinska_postaja,Čatrnja 17/21,Rakovica,47245,44.957572,15.640365,+385914971075
+,ina,S473,benzinska_postaja,Ulica Frana Galovića 7,Krapina,49000,46.156988,15.874127,+385914957644
+,ina,S474,benzinska_postaja,Slavonska cesta 23A,Bjelovar,43000,45.89231506143833,16.854370230545488,+385914957762
+,ina,S475,benzinska_postaja,Ul. Alojzija Stepinca 1,Opuzen,20355,43.007465,17.550277,+385914957730
+,ina,S481,benzinska_postaja,Gamberi 34a,Lesišćina,52426,45.332397,14.075948,+385914957650
+,ina,S482,benzinska_postaja,Kralja Tomislava 4A,Klis,21231,43.576542,16.544717,+385914957805
+,ina,S485,benzinska_postaja,Ulica Dolac 1,Belišće,31551,45.6826061,18.3926814,
+,ina,S486,benzinska_postaja,Kolodvorska 148 B,Osijek,31000,45.5523535,18.6436000,+385914950127
+,ina,S487,benzinska_postaja,Prilaz dr. Franje Tuđmana 7/c,Zabok,49310,46.015309,15.88849,+385914950146
+,ina,S488,benzinska_postaja,Ježevečka ulica 3C,Ježevo,10370,45.7504120183,16.2989576751,
+,ina,S489,benzinska_postaja,Strmice 300,Opatija,51410,45.31403,14.24979,+385914950402
+,ina,S491,benzinska_postaja,Jurovski Brod 14,Jurovski Brod,47276,45.631413657944584,15.32228423504482,
+,ina,S492,benzinska_postaja,Ul. dr. Tome Bratkovića 1b,Čakovec,40000,46.37941,16.41050,
