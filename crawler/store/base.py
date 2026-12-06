@@ -549,6 +549,25 @@ class BaseCrawler:
 
         return self._with_retry(url, send, attempts)
 
+    def post_json(
+        self,
+        url: str,
+        payload: Any,
+        attempts: int | None = None,
+    ) -> Any:
+        """
+        POST a JSON body and return the decoded JSON response, paced and
+        retried like a download.
+        """
+
+        def send() -> Any:
+            logger.debug(f"Posting JSON to {url}")
+            response = self.client.post(url, json=payload)
+            response.raise_for_status()
+            return response.json()
+
+        return self._with_retry(url, send, attempts)
+
     def fetch_binary(self, url: str, fp: IO[bytes], attempts: int | None = None):
         """
         Download a binary file to a provided location.
