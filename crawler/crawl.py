@@ -25,6 +25,7 @@ from crawler.store.ktc import KtcCrawler
 from crawler.store.lidl import LidlCrawler
 from crawler.store.lorenco import LorencoCrawler
 from crawler.store.metro import MetroCrawler
+from crawler.store.mueller import MuellerCrawler
 from crawler.store.ntl import NtlCrawler
 from crawler.store.output import ChainWriter, copy_archive_info, create_archive
 from crawler.store.petcentar import PetCentarCrawler
@@ -86,6 +87,7 @@ CRAWLERS = {
     TisakCrawler.CHAIN: TisakCrawler,
     InaCrawler.CHAIN: InaCrawler,
     PetrolCrawler.CHAIN: PetrolCrawler,
+    MuellerCrawler.CHAIN: MuellerCrawler,
 }
 
 
