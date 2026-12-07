@@ -453,7 +453,7 @@ def format_attempt(attempt: Attempt | None) -> str:
 def format_table(
     day: date, status: dict[str, dict], attempts: dict[str, Attempt]
 ) -> str:
-    widths = {"stores": 16, "products": 18, "prices": 22}
+    widths = {"stores": 16, "products": 20, "prices": 22}
     header = f"{'chain':<18}" + "".join(f"{f:>{w}}" for f, w in widths.items())
     lines = [
         f"Status for {day:%Y-%m-%d} (complete: each count >= {THRESHOLD:.0%})",
