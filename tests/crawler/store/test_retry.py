@@ -480,6 +480,74 @@ class TestKonzumIndex:
         assert (store.store_type, store.store_id) == ("super", "0204")
         assert (store.street_address, store.zipcode) == ("Žitna 1A", "10310")
 
+    @pytest.mark.parametrize(
+        ("title", "store_type", "store_id", "address", "city"),
+        [
+            (
+                "62226620908,HIPERMARKET,GRADA WIRGESA 2C 10430 SAMOBOR,SUPER-0202,"
+                "ROBA,120685,20261209_0522.CSV",
+                "super",
+                "0202",
+                "Grada Wirgesa 2C",
+                "Samobor",
+            ),
+            (
+                "62226620908,SUPERMARKET,PUŠKARIĆEVA 15,LUČKO 10250 ZAGREB,"
+                "MALI-1271,ROBA,120991,20261209_0526.CSV",
+                "mali",
+                "1271",
+                "Puškarićeva 15 Lučko",
+                "Zagreb",
+            ),
+            (
+                "62226620908,INTERNET,OSJEČKA 71 51000 RIJEKA,INTERNET-0429,"
+                "ROBA,120755,20261209_0523.CSV",
+                "webshop",
+                "0429",
+                "Osječka 71",
+                "Rijeka",
+            ),
+            (
+                "MALI,CARLOTTA GRISI 5, SVETI ANTON 52466 NOVIGRAD,3274,1332,"
+                "08.12.2026, 05-52.CSV",
+                "mali",
+                "3274",
+                "Carlotta Grisi 5 Sveti Anton",
+                "Novigrad",
+            ),
+        ],
+    )
+    def test_store_info(self, title, store_type, store_id, address, city):
+        """
+        Since 2026-12-09 the file names start with the OIB, and the type the
+        store rows in the database use is a prefix of the store code.
+        """
+        url = f"https://d2depcln7eup0h.cloudfront.net/20261209-{quote(title)}"
+
+        store = KonzumCrawler().parse_store_info(url)
+
+        assert (store.store_type, store.store_id) == (store_type, store_id)
+        assert (store.street_address, store.city) == (address, city)
+
+    @pytest.mark.parametrize(
+        "title",
+        [
+            # No type prefix in the store code
+            "62226620908,SUPERMARKET,ŽITNA 1A 10310 IVANIĆ GRAD,0204,ROBA,120687,"
+            "20261209_0522.CSV",
+            # Six parts are enough for the old format, not for the new one
+            "62226620908,SUPERMARKET,SUPER-0204,ROBA,120687,20261209_0522.CSV",
+            # A typed store code without the OIB is not the old format
+            "SUPERMARKET,ŽITNA 1A 10310 IVANIĆ GRAD,SUPER-0204,ROBA,120687,"
+            "20261209_0522.CSV",
+        ],
+    )
+    def test_store_info_invalid_title(self, title):
+        url = f"https://d2depcln7eup0h.cloudfront.net/20261209-{quote(title)}"
+
+        with pytest.raises(ValueError, match="Invalid CSV title format"):
+            KonzumCrawler().parse_store_info(url)
+
     def _crawler(self, pages: dict[int, list[httpx.Response]], attempts: int = 6):
         def handler(request: httpx.Request) -> httpx.Response:
             page = int(request.url.params["page"])
@@ -597,6 +665,24 @@ class TestKonzumSweep:
         assert len(stores) == 1
         assert len(stores[0].items) == 1
         assert crawler.SWEEP_PAUSE in sleeps
+
+    def test_reads_a_semicolon_price_list(self, sleeps):
+        """Since 2026-12-09 the price lists use semicolons."""
+        csv = (
+            "NAZIV PROIZVODA;ŠIFRA PROIZVODA;MARKA PROIZVODA;NETO KOLIČINA;"
+            "JEDINICA MJERE;MALOPRODAJNA CIJENA;POSEBAN OBLIK PRODAJE;"
+            "NAZIV POSEBNOG OBLIKA PRODAJE;CIJENA ZA JEDINICU MJERE;BARKOD;"
+            "EAN BARKOD;BAZNA CIJENA\n"
+            "PECIVO HOT DOG 2/1 280g DON DON;04016315;DON DON;0.28 kg;ko;1.85;NE;;"
+            "6.61;3858885560303;3858885560303;1.65\n"
+        )
+        crawler = self._crawler([httpx.Response(200, text=csv)])
+
+        stores = crawler.get_all_products(datetime.date(2026, 12, 9))
+
+        [product] = stores[0].items
+        assert (product.product_id, product.barcode) == ("04016315", "3858885560303")
+        assert (str(product.price), str(product.anchor_price)) == ("1.85", "1.65")
 
     def test_stops_after_the_last_sweep(self, sleeps):
         crawler = self._crawler(

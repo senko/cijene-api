@@ -119,6 +119,12 @@ class KonzumCrawler(BaseCrawler):
     FILE_DATE_PREFIX = re.compile(r"^\d{8}-")
     """Price list file names start with the date, e.g. "20261127-SUPER,..."."""
 
+    OIB_PATTERN = re.compile(r"\d{11}")
+    """Since 2026-12-09 the file name continues with Konzum's OIB."""
+
+    TYPED_STORE_CODE_PATTERN = re.compile(r"([A-Z]+)-(\d+)")
+    """Since 2026-12-09 the store code starts with the store type, e.g. "SUPER-0204"."""
+
     def fix_product_data(self, data: dict[str, Any]) -> dict[str, Any]:
         new_anchor_price = data.pop("new_anchor_price", None)
         on_special = data.pop("on_special", None)
@@ -188,24 +194,40 @@ class KonzumCrawler(BaseCrawler):
         logger.debug(f"Decoded title: {title}")
 
         parts = [part.strip() for part in title.split(",")]
-        if len(parts) < 6:  # Ensure we have the expected number of parts
+        if len(parts) < 6:
             raise ValueError(f"Invalid CSV title format: {title}")
 
-        # Extract store type. "INTERNET" is the web shop's regional price list
-        # (5 regions since 2026-11-17); other chains call it "webshop".
-        store_type = (parts[0]).lower()
+        # In both formats the store code is the fourth part from the end. The
+        # address before it may contain a comma:
+        #   SUPER,ŽITNA 1A 10310 IVANIĆ GRAD,0204,113814,27.11.2026, 05-23.CSV
+        #   SUPERMARKET,CARLOTTA GRISI 5, SVETI ANTON 52466 NOVIGRAD,3274,1332,19.05.2025, 05-52.CSV
+        # Since 2026-12-09 the names start with the OIB and a store kind, and
+        # the old store type is a prefix of the code. The crawler takes the type
+        # from the prefix, so the stores keep the types they have in the
+        # database (super, mali, maxi, webshop); the store kind is not used:
+        #   62226620908,SUPERMARKET,ŽITNA 1A 10310 IVANIĆ GRAD,SUPER-0204,ROBA,120687,20261209_0522.CSV
+        if self.OIB_PATTERN.fullmatch(parts[0]):
+            m = self.TYPED_STORE_CODE_PATTERN.fullmatch(parts[-4])
+            store_type, store_id = m.groups() if m else ("", "")
+            address = " ".join(parts[2:-4])
+        else:
+            store_type, store_id = parts[0], parts[-4]
+            address = " ".join(parts[1:-4])
+
+        # Store codes are digits in both formats. Anything else means the file
+        # name format changed again.
+        if not (store_id.isdigit() and address):
+            raise ValueError(f"Invalid CSV title format: {title}")
+
+        # "INTERNET" is the web shop's regional price list (5 regions since
+        # 2026-11-17); other chains call it "webshop".
+        store_type = store_type.lower()
         if store_type == "internet":
             store_type = "webshop"
-        store_id = parts[2] if len(parts) == 6 else parts[3]
 
-        # Format:
-        # SUPERMARKET,REPUBLIKE 1 31300 BELI MANASTIR,0904,1629,21.05.2025, 05-22.CSV
-        # SUPERMARKET,CARLOTTA GRISI 5, SVETI ANTON 52466 NOVIGRAD,3274,1332,19.05.2025, 05-52.CSV
-        m = self.ADDRESS_PATTERN.match(
-            parts[1] if len(parts) == 6 else f"{parts[1]} {parts[2]}"
-        )
+        m = self.ADDRESS_PATTERN.match(address)
         if not m:
-            raise ValueError(f"Could not parse address from: {parts[1]}")
+            raise ValueError(f"Could not parse address from: {address}")
 
         # Extract address components
         street_address = m.group(1).strip().title()
@@ -289,7 +311,9 @@ class KonzumCrawler(BaseCrawler):
             ValueError: The file arrived but could not be parsed.
         """
         content = self.fetch_text(csv_url, attempts=self.CSV_ATTEMPTS)
-        return self.parse_csv(content)
+        # Semicolons since 2026-12-09, commas before.
+        header = content.partition("\n")[0]
+        return self.parse_csv(content, delimiter=";" if ";" in header else ",")
 
     def iter_stores(self, date: datetime.date) -> Generator[Store, None, None]:
         """
