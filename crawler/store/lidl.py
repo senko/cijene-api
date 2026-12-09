@@ -118,7 +118,7 @@ class LidlCrawler(BaseCrawler):
         r"(\d+)_+"  # store number (digits)
         r"([\w._\s-]+?)_+"  # address (lazy match, allows spaces, underscores, dots)
         r"(\d{5})_+"  # ZIP code (5 digits)
-        r"([A-ZŠĐČĆŽ_\s-]+?)_"  # city (letters, underscores or spaces, lazy match)
+        r"([A-ZŠĐČĆŽ_.\s-]+?)_"  # city (lazy, allows spaces, _, ., -)
         r".*\.csv",  # the rest
         re.UNICODE | re.IGNORECASE,
     )
