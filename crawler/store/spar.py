@@ -22,9 +22,12 @@ class SparCrawler(BaseCrawler):
 
     CHAIN = "spar"
     BASE_URL = "https://www.spar.hr"
-    # type_city_address_id_brand_..., matched lazily so that the first store ID
-    # ends the address: newer file names repeat the ID after the brand.
-    ADDRESS_PATTERN = re.compile(r"^([a-z]+)_(.+?)_(\d{4,5})_([a-z]+)_", re.IGNORECASE)
+    # [OIB_]type_city_address_id_brand_..., matched lazily so that the first
+    # store ID ends the address: newer file names repeat the ID after the brand.
+    # File names start with the company OIB since 2026-12-10.
+    ADDRESS_PATTERN = re.compile(
+        r"^(?:\d{11}_)?([a-z]+)_(.+?)_(\d{4,5})_([a-z]+)_", re.IGNORECASE
+    )
     CITIES = [
         "varazdin",
         "valpovo",
@@ -179,6 +182,7 @@ class SparCrawler(BaseCrawler):
         Extract store information from CSV filename using regex.
 
         Supported filename patterns:
+            `46108893754_hipermarket_zadar_bleiburskih_zrtava_18_8701_interspar_8701_zd_bleib._roba_0588_20261210_0330.csv`
             `hipermarket_zadar_bleiburskih_zrtava_18_8701_interspar_8701_zd_bleib._0564_20261116_0330.csv`
             `hipermarket_zadar_bleiburskih_zrtava_18_8701_interspar_zadar_0017_20250518_0330.csv`
 
