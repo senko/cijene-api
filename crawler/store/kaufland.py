@@ -118,6 +118,11 @@ class KauflandCrawler(BaseCrawler):
     # Format: Supermarket_Put_Gaceleza_1D_Vodice_6730_15_05_2025_7_30.csv
     ADDRESS_PATTERN = re.compile(r"(Supermarket|Hipermarket)_(.+?)_(\d{4})_")
 
+    # Anchor price with a space instead of "=" before the price,
+    # e.g. "MPC 10.9.2026 24,99€" or "MPC 03.12.2026. 2,49". The price must
+    # have cents, so that a date with a space ("MPC 2.5. 2025") is not a price.
+    ANCHOR_WITHOUT_EQUALS = re.compile(r"(MPC\s*[\d.]+)\s+(\d+[,.]\d{2}\s*€?)")
+
     def get_index(self, date: datetime.date) -> dict[str, str]:
         """
         Get all CSV links from the Kaufland index page.
@@ -276,9 +281,13 @@ class KauflandCrawler(BaseCrawler):
         #   "MPC 05082025=40,21€"      — no dots in date (ddmmYYYY)
         #   "MPC 26.09.205=3,39€"      — truncated year (unparseable, price still captured)
         #   "MPC22.10.2026=209.-€"     — whole euros written as ".-"
+        #   "MPC 10.9.2026 24,99€"     — space instead of "=" (rewritten with "=")
         #   "500 g", "Miss Dream"       — garbage from shifted columns (discarded)
         anchor_price = row.get("Sidrena cijena", "").strip()
         anchor_date = ""
+
+        if match := self.ANCHOR_WITHOUT_EQUALS.fullmatch(anchor_price):
+            anchor_price = "=".join(match.groups())
 
         if anchor_price and anchor_price.startswith("MPC") and "=" in anchor_price:
             # Split into date part and price part on "="
