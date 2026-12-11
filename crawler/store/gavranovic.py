@@ -11,7 +11,21 @@ from .base import BaseCrawler
 
 logger = logging.getLogger(__name__)
 
-CSV_PATTERN = re.compile(r"^([A-Za-z]+_.+)_(\d+)_\d+_(\d{8})_\d{2}_\d{2}_\d{2}\.csv$")
+# (file name pattern, date format). The groups are the store name part, the
+# store ID and the date.
+CSV_PATTERNS = [
+    # Minimarket_A.Cesarca_13a_SISAK_470_21118_10122026_10_27_42.csv
+    (
+        re.compile(r"^([A-Za-z]+_.+)_(\d+)_\d+_(\d{8})_\d{2}_\d{2}_\d{2}\.csv$"),
+        "%d%m%Y",
+    ),
+    # Since 2026-12-11, with the company OIB:
+    # 62423481209_Minimarket_A.Cesarca_13a_SISAK_470_cjenik_robe_21317_20261211_1020.csv
+    (
+        re.compile(r"^\d{11}_([A-Za-z]+_.+)_(\d+)_cjenik_robe_\d+_(\d{8})_\d{4}\.csv$"),
+        "%Y%m%d",
+    ),
+]
 
 
 class GavranovicCrawler(BaseCrawler):
@@ -29,6 +43,11 @@ class GavranovicCrawler(BaseCrawler):
 
     ANCHOR_PRICE_DATE = datetime.date(2026, 9, 10)
 
+    # Since 2026-12-11 the anchor column is "Bazna cijena" (NN 132/2026). Its
+    # values equal the "Sidrena cijena na 10.09.2026" ones of the day before,
+    # but the header states no date, so these rows get no date.
+    BASE_PRICE_COLUMN = "Bazna cijena"
+
     PRICE_MAP = {
         "price": ("Maloprodajna cijena", True),
         "unit_price": ("Cijena za jedinicu mjere", True),
@@ -41,6 +60,7 @@ class GavranovicCrawler(BaseCrawler):
             ["Sidrena cijena na 2.5.2025", "Sidrena cijena na 10.09.2026"],
             False,
         ),
+        "base_price": (BASE_PRICE_COLUMN, False),
     }
 
     FIELD_MAP = {
@@ -61,7 +81,11 @@ class GavranovicCrawler(BaseCrawler):
     REQUIRED_COLUMNS = [
         "Maloprodajna cijena",
         "Cijena za jedinicu mjere",
-        ["Sidrena cijena na 2.5.2025", "Sidrena cijena na 10.09.2026"],
+        [
+            "Sidrena cijena na 2.5.2025",
+            "Sidrena cijena na 10.09.2026",
+            BASE_PRICE_COLUMN,
+        ],
         "Naziv proizvoda",
         "Šifra proizvoda",
         "Marka proizvoda",
@@ -94,7 +118,6 @@ class GavranovicCrawler(BaseCrawler):
         Returns:
             List of (url, store_name_part, store_id) tuples for matching files.
         """
-        date_str = date.strftime("%d%m%Y")
         soup = BeautifulSoup(html, "html.parser")
         results = []
 
@@ -103,17 +126,37 @@ class GavranovicCrawler(BaseCrawler):
             if not isinstance(href, str):
                 continue
 
-            m = CSV_PATTERN.match(href)
-            if not m:
+            parsed = self.parse_file_name(href)
+            if not parsed:
                 continue
 
-            name_part, store_id, file_date = m.groups()
-            if file_date == date_str:
+            name_part, store_id, file_date = parsed
+            if file_date == date:
                 url = f"{self.INDEX_URL}{href}"
                 # Some addresses carry a percent-encoded comma (%2C)
                 results.append((url, unquote(name_part), store_id))
 
         return results
+
+    @staticmethod
+    def parse_file_name(name: str) -> tuple[str, str, datetime.date] | None:
+        """
+        Read a price list file name.
+
+        Returns:
+            (store name part, store ID, date), or None for another file name
+        """
+        for pattern, date_format in CSV_PATTERNS:
+            m = pattern.match(name)
+            if not m:
+                continue
+            name_part, store_id, day = m.groups()
+            try:
+                file_date = datetime.datetime.strptime(day, date_format).date()
+            except ValueError:
+                return None
+            return name_part, store_id, file_date
+        return None
 
     def parse_store_info(self, name_part: str, store_id: str) -> Store:
         """
@@ -212,8 +255,17 @@ class GavranovicCrawler(BaseCrawler):
         return stores
 
     def fix_product_data(self, data: dict) -> dict:
-        """Mirror the promotional price for the NN 101/2026 format."""
+        """
+        Read "Bazna cijena" as the anchor price, without a date, and mirror
+        the promotional price for the NN 101/2026 format.
+        """
+        base_price = data.pop("base_price", None)
         data = super().fix_product_data(data)
+
+        # A base price of 0 means none is published, as for the other prices
+        if data.get("anchor_price") is None and base_price:
+            data["anchor_price"] = base_price
+            data["anchor_price_date"] = None
 
         # Since 2026-09-25 the chain publishes one price column plus the name of
         # the special form of sale, having dropped the separate special price
