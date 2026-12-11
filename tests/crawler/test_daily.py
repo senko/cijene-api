@@ -112,6 +112,16 @@ def test_is_complete(counts: Counts | None, complete: bool):
     assert daily.is_complete("konzum", counts) is complete
 
 
+@pytest.mark.parametrize("stores, complete", [(100, True), (99, True), (98, False)])
+def test_is_complete_needs_99_percent_of_stores(
+    monkeypatch: pytest.MonkeyPatch, stores: int, complete: bool
+):
+    """Stores need 99% of the expected count; products and prices need 95%."""
+    monkeypatch.setattr(daily, "EXPECTED", {"trgovina-krk": (100, 100, 1000)})
+    counts = Counts(stores, 95, 950)
+    assert daily.is_complete("trgovina-krk", counts) is complete
+
+
 @pytest.mark.parametrize(
     "new, current, force, replace",
     [
@@ -148,6 +158,20 @@ def test_run_crawls_only_incomplete_chains(paths: Paths, fake_crawler):
     log = (paths.logs / "spar.log").read_text()
     assert "start spar, date 2026-11-24" in log
     assert "exit 0: 5 stores, 500 products, 500 prices, replaced" in log
+
+
+def test_run_crawls_chain_with_97_percent_of_stores(
+    paths: Paths, fake_crawler, monkeypatch: pytest.MonkeyPatch
+):
+    """Products and prices at 100% do not make up for missing stores."""
+    monkeypatch.setattr(daily, "EXPECTED", {"trgovina-krk": (100, 1000, 1000)})
+    write_chain(paths.data / "trgovina-krk", 97, 1000, 1000)
+    fake_crawler["trgovina-krk"] = (100, 1010)
+
+    attempts = daily.run(paths, ["trgovina-krk"], force=[])
+
+    assert attempts["trgovina-krk"].replaced
+    assert daily.count_rows(paths.data / "trgovina-krk") == Counts(100, 1010, 1010)
 
 
 def test_forced_chain_replaces_smaller_data(paths: Paths, fake_crawler):

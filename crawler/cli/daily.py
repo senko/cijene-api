@@ -37,10 +37,14 @@ from crawler.store.output import copy_archive_info, create_archive
 
 logger = logging.getLogger("crawler.daily")
 
-# A chain is complete when each of its counts is at least this share of the
-# expected count. At 90%, NTL was complete on 2026-12-04 with 309/343 stores,
-# so the later runs did not fetch the 34 files published after 09:00.
+# A chain is complete when its store count is at least STORE_THRESHOLD and its
+# product and price counts at least THRESHOLD of the expected counts. A
+# complete chain is not crawled again that day, unless it is given with
+# --force. Some chains publish their store files in parts, and the missing
+# stores change the product count little, so the store count has the higher
+# threshold.
 THRESHOLD = 0.95
+STORE_THRESHOLD = 0.99
 
 # A crawler process that runs longer than this (in seconds) is killed and its
 # attempt discarded, so one stuck chain does not hold back the ZIP of the other
@@ -51,12 +55,12 @@ CHAIN_TIMEOUT = 3 * 3600
 # chain opens or closes stores. Every chain in CRAWLERS needs an entry.
 EXPECTED: dict[str, tuple[int, int, int]] = {
     "studenac": (1049, 36_946, 3_955_692),
-    "spar": (144, 43_680, 1_939_264),
+    "spar": (142, 43_680, 1_939_264),
     "konzum": (573, 50_210, 5_281_672),
     "plodine": (154, 77_819, 6_196_694),
     "lidl": (116, 13_113, 1_959_102),
     "tommy": (87, 24_853, 1_678_723),
-    "kaufland": (54, 36_885, 1_083_095),
+    "kaufland": (53, 36_885, 1_083_095),
     "eurospin": (45, 4_082, 246_873),
     "dm": (1, 21_829, 21_829),
     "ktc": (35, 46_914, 606_435),
@@ -167,9 +171,11 @@ def count_rows(chain_dir: Path) -> Counts | None:
 def is_complete(chain: str, counts: Counts | None) -> bool:
     if counts is None:
         return False
-    return all(
-        actual >= THRESHOLD * expected
-        for actual, expected in zip(counts, EXPECTED[chain])
+    stores, products, prices = EXPECTED[chain]
+    return (
+        counts.stores >= STORE_THRESHOLD * stores
+        and counts.products >= THRESHOLD * products
+        and counts.prices >= THRESHOLD * prices
     )
 
 
@@ -456,7 +462,8 @@ def format_table(
     widths = {"stores": 16, "products": 20, "prices": 22}
     header = f"{'chain':<18}" + "".join(f"{f:>{w}}" for f, w in widths.items())
     lines = [
-        f"Status for {day:%Y-%m-%d} (complete: each count >= {THRESHOLD:.0%})",
+        f"Status for {day:%Y-%m-%d} (complete: stores >= {STORE_THRESHOLD:.0%},"
+        f" products and prices >= {THRESHOLD:.0%})",
         f"{header}  {'complete':<9}attempt",
     ]
     for chain, s in status.items():
@@ -571,7 +578,11 @@ def main() -> int:
         paths = Paths(root, day, root)
         status = chain_status(paths, all_chains)
         if args.json:
-            data = {"date": f"{day:%Y-%m-%d}", "threshold": THRESHOLD}
+            data = {
+                "date": f"{day:%Y-%m-%d}",
+                "threshold": THRESHOLD,
+                "store_threshold": STORE_THRESHOLD,
+            }
             print(json.dumps(data | {"chains": status}, indent=2))
         else:
             print(format_table(day, status, {}))

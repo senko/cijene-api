@@ -124,9 +124,9 @@ pomoći.
 sve lance istovremeno, svaki lanac u zasebnom procesu. Podaci ostaju u
 `ROOT/data/DATUM/` između pokretanja, pa svako sljedeće pokretanje ponovno
 preuzima samo lance čiji podaci nedostaju ili su nepotpuni. Lanac je potpun kad
-je svaki od brojeva trgovina, proizvoda i cijena barem 95% očekivanog broja iz
-tablice `EXPECTED` u `crawler/cli/daily.py` (tablicu treba ručno ažurirati kad
-lanac otvori ili zatvori trgovine). Novi pokušaj se sprema u
+je broj trgovina barem 99%, a broj proizvoda i broj cijena barem 95% očekivanog
+broja iz tablice `EXPECTED` u `crawler/cli/daily.py` (tablicu treba ručno
+ažurirati kad lanac otvori ili zatvori trgovine). Novi pokušaj se sprema u
 `ROOT/staging/DATUM/` i zamjenjuje postojeće podatke lanca samo ako ima više
 podataka (uspoređuje se broj cijena, pa trgovina, pa proizvoda). Proces koji
 radi dulje od 3 sata se prekida. Kad se podaci promijene, `run` ponovno izradi

@@ -563,7 +563,7 @@ The `BaseCrawler` class provides a helper method, `parse_index_for_zip()`, which
 - If the crawler yielded no stores, it logs `No stores imported for <chain> on <date>` and writes no files.
 - If the writer fails (for example a disk error), `crawl_chain()` removes the part files and re-raises. No CSV files are written for the chain, and `crawler.cli.crawl` exits with code 1.
 
-`crawl()` continues with the next chain in the first three cases. Because of this, `crawler.cli.crawl` exits with code 0 when a crawler fails. Check the error messages in the log, or the row counts (see "Daily Runner"). The daily runner tries a chain again in its next run while a count is below 95% of `EXPECTED`.
+`crawl()` continues with the next chain in the first three cases. Because of this, `crawler.cli.crawl` exits with code 0 when a crawler fails. Check the error messages in the log, or the row counts (see "Daily Runner"). The daily runner tries a chain again in its next run while its store count is below 99%, or its product or price count below 95%, of `EXPECTED`.
 
 ## Data Conventions
 
@@ -819,7 +819,7 @@ The chains run one after another in one process. A failed chain does not stop th
 `crawler.cli.daily` crawls one date with one `crawler.cli.crawl` process per chain, all at the same time. It has three commands: `run`, `status` and `cleanup`.
 
 - The data for a date stays in `<root>/data/<DATE>/` between runs. Each `run` crawls only the chains whose data is missing or incomplete, plus the chains given with `--force`.
-- A chain is complete when its store, product and price counts are each at least 95% (`THRESHOLD`) of its entry in `EXPECTED`.
+- A chain is complete when its store count is at least 99% (`STORE_THRESHOLD`) and its product and price counts are each at least 95% (`THRESHOLD`) of its entry in `EXPECTED`. Some chains publish their store files in parts during the morning, and the missing stores change the product count little, so the store count has the higher threshold.
 - A new attempt replaces the chain's data only if it has more data (prices first, then stores, then products). An attempt with a non-zero exit code is discarded. A process that runs longer than `CHAIN_TIMEOUT` (3 hours) is killed.
 - When the data changed, `run` publishes `<DATE>.zip` (in `<root>` or in `--archive-dir`). It exits with code 1 if no ZIP exists after the run.
 
