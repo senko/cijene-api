@@ -2,6 +2,7 @@ import datetime
 import logging
 import os
 from csv import DictReader
+from typing import Generator
 from urllib.parse import unquote, urljoin
 
 from bs4 import BeautifulSoup
@@ -328,23 +329,22 @@ class VrutakCrawler(BaseCrawler):
         csv_urls = [url for url in urls if url.endswith(".csv")]
         return csv_urls or urls
 
-    def get_all_products(self, date: datetime.date) -> list[Store]:
+    def iter_stores(self, date: datetime.date) -> Generator[Store, None, None]:
         """
-        Main method to fetch and parse all Vrutak store, product, and price info for a given date.
+        Fetch the Vrutak price files for the date and yield their stores.
 
         Args:
             date: The date to search for in the price list.
 
-        Returns:
-            List of Store objects with their products.
+        Yields:
+            Store objects with their products.
         """
         urls = self.get_index_urls_for_date(date)
 
         if not urls:
             logger.warning(f"No Vrutak price files found for date {date.isoformat()}")
-            return []
+            return
 
-        stores = []
         for url in urls:
             try:
                 store = self.parse_store_info(url)
@@ -361,9 +361,7 @@ class VrutakCrawler(BaseCrawler):
                 )
                 continue
 
-            stores.append(store)
-
-        return stores
+            yield store
 
 
 if __name__ == "__main__":
