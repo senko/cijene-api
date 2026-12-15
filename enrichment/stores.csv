@@ -2725,3 +2725,148 @@ id,chain_code,code,type,address,city,zipcode,lat,lon,phone
 ,shell,111035,benzinska_postaja,Avenija Većeslava Holjevca 53,Buzin,10010,45.742611,16.000613,+385991602083
 ,shell,111036,benzinska_postaja,Trajektno pristanište 12,Stari Grad,21460,43.17982547272481,16.579651166131594,+385992229262
 ,shell,111037,benzinska_postaja,Ulica Svetog Leopolda Bogdana Mandića 28,Osijek,31000,45.54889,18.664398,+385996035836
+,boskovic,1,prodavaonica,J. J. Strossmayera 23,Cerna,32272,45.19196057371688,18.68452246846854,+38532400185
+,boskovic,2,prodavaonica,J. J. Strossmayera 2,Šiškovci,32272,45.198643393188206,18.64926336846874,+38532400180
+,boskovic,3,prodavaonica,Krajiška 8,Vinkovci,32100,45.28485854370357,18.810750983815478,+38532400131
+,boskovic,4,prodavaonica,Matije Gupca 82,Babina Greda,32276,45.11898624314354,18.526775654972905,+38532400186
+,boskovic,5,prodavaonica,Školska 31a,Štitar,32274,45.0962709658606,18.639113327986752,+38532400181
+,boskovic,6,prodavaonica,Braće Radića 168,Gradište,32273,45.148186572580165,18.708381983809925,+38532400177
+,boskovic,7,prodavaonica,Kralja Zvonimira 16,Gradište,32273,45.13460398027517,18.70532433963039,+38532400179
+,boskovic,8,prodavaonica,Bana Jelačića 15,Vrbanja,32254,44.98329562148636,18.927924770310636,+38532400176
+,boskovic,9,prodavaonica,Kralja Petra Krešimira IV 50,Otok,32252,45.14199830267077,18.882536726138092,+38532400136
+,boskovic,10,prodavaonica,J. J. Strossmayera 139,Otok,32252,45.14592271300799,18.898371710795153,+38532400125
+,boskovic,11,prodavaonica,Bana Josipa Jelačića 41,Otok,32252,,,+38532400132
+,boskovic,12,prodavaonica,Bana Josipa Šokčevića 62,Privlaka,32251,45.19017397917596,18.843208726140084,+38532400134
+,boskovic,13,prodavaonica,Kralja Tomislava 74,Podgrađe,32245,45.10544755531188,19.029625010793453,+38532400133
+,boskovic,14,prodavaonica,Matije Gupca 93,Đurići,32263,,,
+,boskovic,15,prodavaonica,Kolodvorska bb,Gunja,32260,44.887501891603286,18.825799134642438,+38532400188
+,boskovic,16,prodavaonica,Kneza Ljudevita Posavskog 132,Vrbanja,32254,44.973662079151524,18.92311551078823,+38532400175
+,boskovic,17,prodavaonica,Vinkovačka 33,Rokovci,32271,45.23107299836825,18.743323168470138,+38532400122
+,boskovic,18,prodavaonica,J. J. Strossmayera 78,Bošnjaci,32275,45.05473508058062,18.75074740084077,+38532300408
+,boskovic,19,prodavaonica,Dragonjska 14,Osijek,31000,,,
+,boskovic,21,prodavaonica,Mijata Stojanovića 1,Babina Greda,32276,45.11766803373284,18.534488866614907,+38532400250
+,boskovic,22,prodavaonica,Vladimira Nazora 25,Županja,32270,45.06923436191406,18.694056697299402,+38532400178
+,boskovic,23,prodavaonica,Braće Radića 11,Lipovac,32246,45.05690102808382,19.07296192428413,+38532400123
+,boskovic,24,prodavaonica,Ciglarska 2a,Vinkovci,32100,45.286046179951484,18.776349868472323,+38532400129
+,boskovic,25,prodavaonica,Zrinska 81,Nijemci,32245,45.141428160348674,19.026968453123246,+38532400130
+,boskovic,26,prodavaonica,Trg hrvatskih žrtava 9,Tordinci,32214,45.370516564522255,18.794548426147323,+38532400173
+,boskovic,27,prodavaonica,Toljani 8,Drenovci,32257,44.92082538797542,18.909924181950267,+38532400174
+,boskovic,28,prodavaonica,Gundulićeva 42,Antin,32214,45.38182728840896,18.75057999858179,+38532400183
+,boskovic,29,prodavaonica,Stjepana Radića 3,Cerić,32221,45.311254799093355,18.856723168473263,+38532400128
+,boskovic,30,prodavaonica,Vinogradska 7,Ivankovo,32281,45.294954116833914,18.699044768472653,+38532400127
+,boskovic,31,prodavaonica,Braće Radića 146,Novi Mikanovci,32284,45.28719897913742,18.590312454979735,+38532400124
+,boskovic,32,prodavaonica,Matije Gupca 21,Andrijaševci,32271,45.22527840624878,18.740292939634205,+38532400054
+,boskovic,33,prodavaonica,Alojzija Stepinca 101,Vinkovci,32100,45.28937887579755,18.77003738381565,+38532400158
+,boskovic,34,prodavaonica,Antuna Mihanovića 8,Vinkovci,32100,45.29433729999471,18.804088997308394,+38532334811
+,boskovic,35,prodavaonica,Brune Bušića 4,Vinkovci,32100,45.30390083912582,18.81402201080146,+38532400654
+,boskovic,36,prodavaonica,Vinkovačka 51,Jarmina,32280,45.3134690227111,18.73495522614497,+38532215350
+,boskovic,37,prodavaonica,Stjepana Grubera 36,Županja,32270,45.07110846556784,18.689304724284685,+38532300494
+,boskovic,38,prodavaonica,Beravci 151,Beravci,35221,45.151635717785766,18.43100744640169,+38535492574
+,boskovic,39,prodavaonica,Gorjani 175,Ivankovo,32281,45.28245609698491,18.670412397308038,+38532300496
+,boskovic,40,prodavaonica,Zagrebačka 3,Županja,32270,45.07639408259657,18.696304269746765,+38532300602
+,boskovic,41,prodavaonica,Bana Josipa Jelačića 47,Cerić,32221,45.31333907819043,18.85538375498074,+38532521596
+,boskovic,42,prodavaonica,Školska 3,Semeljci,31402,45.359890605241894,18.544109026146906,+38531283725
+,boskovic,43,prodavaonica,Vladimira Nazora 165,Babina Greda,32276,45.11820881578348,18.55360411079395,+38532551177
+,boskovic,44,prodavaonica,Kralja Petra Krešimira 17,Đakovo,31400,45.31162468229869,18.40340165498077,+38531655261
+,boskovic,45,prodavaonica,J. J. Strossmayera 2,Retkovci,32282,,,+38532550942
+,boskovic,46,prodavaonica,Matije Gupca 33,Soljani,32255,44.948499137874116,18.97081117092437,
+,boskovic,47,prodavaonica,Matije Gupca 3,Stari Mikanovci,32284,,,+38532540565
+,boskovic,48,prodavaonica,Strossmayerova 1,Koritna,31402,45.38408887312341,18.562730197312128,+38531500098
+,boskovic,49,prodavaonica,Doljanska 12,Kešinci,31402,45.35221424533041,18.55539881080341,+38531550851
+,boskovic,50,prodavaonica,Vladimira Nazora 7,Privlaka,32251,45.206313911677945,18.805274126140663,+38532554354
+,boskovic,51,prodavaonica,Ćirila i Metoda 35,Vinkovci,32100,45.280271305163446,18.823694554979383,+38532525478
+,boskovic,52,prodavaonica,Matije Gupca 141,Stari Mikanovci,32284,45.28279505136493,18.542084654979554,+38532560212
+,boskovic,53,prodavaonica,Kolodvorska 5,Novi Jankovci,32241,45.24030551679446,18.895890897306227,+38532560203
+,boskovic,54,prodavaonica,Vinkovačka 32,Rokovci,32271,45.23165078523976,18.74501318196277,+38532443047
+,boskovic,55,prodavaonica,Ljudevita Gaja 12,Sikirevci,35224,45.10717530484583,18.463481139629295,+38535408266
+,boskovic,56,prodavaonica,J. J. Strossmayera 198,Vođinci,32283,45.276387066246954,18.611316554979314,+38532521528
+,boskovic,57,prodavaonica,Stjepana Radića 11,Stari Perkovci,35210,45.21866869208955,18.348691339633817,+38535400023
+,boskovic,58,prodavaonica,Bana Jelačića 24,Marinci,32221,,,+38532383136
+,boskovic,59,prodavaonica,Trg bana Jelačića 5,Ivankovo,32281,45.28804234236717,18.684080354979713,+38532379010
+,boskovic,60,prodavaonica,Hrvatske republike 6a,Antunovac,31216,45.48704717455955,18.671752468480417,+38531271000
+,boskovic,61,prodavaonica,Šandora Petefija 23,Darda,31326,,,+38531299097
+,boskovic,62,prodavaonica,Ulica grada Vukovara 35,Čepin,31431,45.527990230426816,18.563038883825367,+38531271011
+,boskovic,63,prodavaonica,I. G. Kovačića 1b,Osijek,31000,45.55311067739685,18.704656548336075,+38531271013
+,boskovic,64,prodavaonica,Kralja Zvonimira 158,Čepin,31431,45.522344759467956,18.558671341496648,+38531299053
+,boskovic,65,prodavaonica,Sv. Leopolda Mandića 226,Osijek,31000,45.551129159713945,18.666135010811455,+38531299095
+,boskovic,66,prodavaonica,Sv. Ane 73,Tenja,31207,45.497521775262584,18.747808210809303,+38531271008
+,boskovic,67,prodavaonica,Osječka 64,Sarvaš,31000,45.523870556002315,18.841920897317745,+38531299098
+,boskovic,68,prodavaonica,Koranska 20,Tenja,31207,45.51093179291418,18.73228812430247,+38531295153
+,boskovic,69,prodavaonica,Osječka 10,Sarvaš,31000,45.527289431924984,18.834876837795726,+38531299069
+,boskovic,70,prodavaonica,Josipa Kozarca 10,Komletinci,32253,45.15012453566436,18.950015997302582,+38532443942
+,boskovic,71,prodavaonica,Vukovarska 87,Osijek,31000,45.55446887526272,18.71610765499066,+38531290103
+,boskovic,73,prodavaonica,Ljudevita Gaja 2,Bošnjaci,32275,45.05076918707535,18.75610216661232,+38532450756
+,boskovic,74,prodavaonica,Sv. Ane 12,Tenja,31207,45.50222950686266,18.743931610809447,+38531673214
+,boskovic,75,prodavaonica,Usorska 3,Brijest,31000,45.52513896972098,18.67239803964623,+38531582148
+,boskovic,76,prodavaonica,J. J. Strossmayera 56,Vođinci,32283,45.278110659825806,18.625227581964516,+38532564572
+,boskovic,77,prodavaonica,Veliki kraj 139,Županja,32270,45.07229087026924,18.700306254971064,+38532564582
+,boskovic,78,prodavaonica,Vladimira Nazora 1a,Drenovci,32257,44.9354317058618,18.832673797294,+38532521491
+,boskovic,80,prodavaonica,Matije Gupca 67,Đakovo,31400,45.30948272456637,18.418046297309086,+38531205010
+,boskovic,81,prodavaonica,J. J. Strossmayera 48,Podgorač,31433,45.47349487639792,18.183048468479925,+38531270882
+,boskovic,82,prodavaonica,Borisa Kidrića 59o,Jagodnjak,31324,45.70125043159088,18.58996491081762,+38531209087
+,boskovic,83,prodavaonica,S. Kovačevića 45,Bolman,31323,45.72223284316452,18.51683504474334,+38531208007
+,boskovic,84,prodavaonica,Rade Končara 46,Petlovac,31321,45.757604194991714,18.531765297327265,+38531209078
+,boskovic,85,prodavaonica,Petefi Šandora 95,Lug,31328,,,+38531291170
+,boskovic,86,prodavaonica,Šandora Petefija 1,Kopačevo,31327,,,+38531209094
+,boskovic,87,prodavaonica,Glavna 1,Baranjsko Petrovo Selo,31322,45.756051490314675,18.470123365411226,+38531208005
+,boskovic,88,prodavaonica,Graničarska bb,Torjanci,31322,,,+38531749079
+,boskovic,89,prodavaonica,Međimurska 47,Kozarac,31325,45.71857201301957,18.675581939654066,+38531208013
+,boskovic,90,prodavaonica,Srednja 12,Novi Bezdan,31322,45.73805559047697,18.464105628874727,+38531208010
+,boskovic,91,prodavaonica,Sv. Ivana Krstitelja 83a,Darda,31326,45.62695222463914,18.686942439650373,+38531209088
+,boskovic,92,prodavaonica,Kralja Tomislava 49,Mece,31326,45.623258940496804,18.71710235499338,+38531752385
+,boskovic,93,prodavaonica,Braće Radića 27,Jarmina,32280,,,+38532450341
+,boskovic,94,prodavaonica,Bana Jelačića 35/1,Nuštar,32221,,,+38532540305
+,boskovic,95,prodavaonica,Križnog puta 8,Nuštar,32221,,,+38532394050
+,boskovic,96,prodavaonica,Bana Josipa Jelačića 101,Vinkovci,32100,,,+38532367857
+,boskovic,97,prodavaonica,Vladimira Nazora 98,Bošnjaci,32275,,,+38532370666
+,boskovic,98,prodavaonica,Vladimira Nazora 161,Bošnjaci,32275,,,+38532370668
+,boskovic,99,prodavaonica,Vukovarska 18,Mirkovci,32100,,,+38532363081
+,boskovic,100,prodavaonica,Velika Cerna 2,Cerna,32272,,,+38532360814
+,boskovic,101,prodavaonica,Rojčani 63,Ivankovo,32281,,,+38532380883
+,boskovic,102,prodavaonica,Stjepana Radića 81,Gundinci,35222,,,+38532327002
+,boskovic,103,prodavaonica,Vukovarska 259b,Mirkovci,32100,,,
+,boskovic,104,prodavaonica,I. G. Kovačića 82a,Ilok,32236,,,+38532271655
+,boskovic,106,prodavaonica,Dr. Franje Tuđmana 16,Laslovo,31214,,,+38531289857
+,boskovic,107,prodavaonica,Vladimira Nazora 83,Ernestinovo,31215,,,+38531606437
+,boskovic,108,prodavaonica,Delnička 18,Osijek,31000,,,+38531601021
+,boskovic,109,prodavaonica,Krstova 88,Osijek,31000,,,+38531606443
+,boskovic,110,prodavaonica,Josipa Jurja Strossmayera 66,Osijek,31000,,,+38531682067
+,boskovic,111,prodavaonica,Vrtna 2,Briješće,31000,,,+38531280065
+,boskovic,112,prodavaonica,Kralja Zvonimira 30,Čepin,31431,,,+38531682064
+,boskovic,113,prodavaonica,Kralja Tomislava 124,Vladislavci,31404,,,+38531653668
+,boskovic,114,prodavaonica,Osječka 151,Vuka,31403,,,
+,boskovic,115,prodavaonica,Omladinska 42,Viškovci,31401,,,+38531285028
+,boskovic,117,prodavaonica,Pavićeva 118,Đakovo,31400,,,+38531609025
+,boskovic,118,prodavaonica,Vladimira Nazora 21,Selci Đakovački,31415,,,+38531601025
+,boskovic,119,prodavaonica,Bana Josipa Jelačića 211,Vrpolje,35210,,,+38535270055
+,boskovic,120,prodavaonica,Trg Presvetog Trojstva 18,Velika Kopanica,35221,,,+38535429074
+,boskovic,121,prodavaonica,Ante Starčevića 33,Satnica Đakovačka,31421,,,+38531601030
+,boskovic,122,prodavaonica,Biskupa Antuna Mandića 59,Mandićevac,31418,,,+38531609410
+,boskovic,124,prodavaonica,Josipa Jurja Strossmayera 50,Stipanovci,31433,,,+38531609413
+,boskovic,126,prodavaonica,Matije Gupca 61,Martin,31500,,,+38531645426
+,boskovic,127,prodavaonica,Bana Josipa Jelačića 36,Orahovica,33515,,,
+,boskovic,128,prodavaonica,Matije Gupca 8,Punitovci,31424,,,+38531609088
+,boskovic,129,prodavaonica,Đakovačka 53,Ivanovci Đakovački,31400,,,+38531609415
+,boskovic,130,prodavaonica,Kolodvorska 51,Niza,31224,,,
+,boskovic,131,prodavaonica,Kolodvorska 99a,Karanac,31315,,,+38531699838
+,boskovic,132,prodavaonica,Eugena Podubskog 2,Pleternica,34310,,,+38534437069
+,boskovic,133,prodavaonica,Grgin Dol 1,Pleternica,34310,,,+38534243034
+,boskovic,134,prodavaonica,Vukovarska 132d,Eminovci,34308,,,+38534243036
+,boskovic,135,prodavaonica,Vilima Korajca 1,Kaptol,34334,,,
+,boskovic,136,prodavaonica,Vinogradska 1a,Velika,34330,,,+38534243074
+,boskovic,137,prodavaonica,Ante Starčevića 10,Trenkovo,34330,,,+38534437043
+,boskovic,138,prodavaonica,Kralja Tomislava 14,Trenkovo,34330,,,
+,boskovic,139,prodavaonica,Kolodvorska 6,Mihaljevci,34000,,,+38534243076
+,boskovic,140,prodavaonica,Hrvatskih branitelja 3,Požega,34000,,,+38534243077
+,boskovic,141,prodavaonica,Kralja Krešimira 55,Požega,34000,,,+38534243083
+,boskovic,142,prodavaonica,Bana Josipa Jelačića 29,Požega,34000,,,+38534315094
+,boskovic,143,prodavaonica,Zrinska 22,Požega,34000,,,+38534243078
+,boskovic,144,prodavaonica,Pavla Radića 18,Požega,34000,,,+38534243080
+,boskovic,145,prodavaonica,Svetog Roka 38,Požega,34000,,,+385348952030
+,boskovic,146,prodavaonica,Stjepana Radića 52,Brodski Stupnik,35253,,,+385358901963
+,boskovic,147,prodavaonica,Haulikova 2,Nova Gradiška,35400,,,+38535464058
+,boskovic,149,prodavaonica,Blage Zadre 163,Vukovar,32000,,,
+,boskovic,150,prodavaonica,Hrvatskog zrakoplovstva 8,Vukovar,32000,,,+38532385877
+,boskovic,151,prodavaonica,Biškupci 11a,Biškupci,34330,,,+38534243088
+,boskovic,152,prodavaonica,Stjepana Radića 19a,Osijek,31000,,,+38531398033
+,boskovic,153,prodavaonica,Dr. Franje Račkog 26,Županja,32270,,,+38532383932

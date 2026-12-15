@@ -135,7 +135,7 @@ class MyCrawler(BaseCrawler):
 - `get_mapped_store(store_id, name)`: Return a `Store` (without items) with the type and address from the chain's row in `enrichment/stores.csv` (see "Store Details from enrichment/stores.csv").
 - `is_retryable(err)`: Return whether another attempt at a failed request can succeed.
 - `iter_stores(date)`: Main entry point; a generator that yields each `Store` when it is complete. `crawl_chain()` writes each store and drops it, so only about one store is in memory. After a store is yielded, the crawler must not refer to it or to its items. An override must be a generator function (`yield`), because `crawl_chain()` calls `close()` on it. The base method yields from `get_all_products()`.
-- `get_all_products(date)`: Return all stores as a `list[Store]`, for tests and the `__main__` blocks. The base method collects `iter_stores()`. Each crawler overrides one of the two methods: `iter_stores()` (Plodine, Bipa, Studenac, Konzum, Trgovina Krk, Tisak, INA, Petrol, Mueller, Tifon, Shell), or `get_all_products()` for crawlers not converted yet, which keep all stores in memory. New crawlers override `iter_stores()`.
+- `get_all_products(date)`: Return all stores as a `list[Store]`, for tests and the `__main__` blocks. The base method collects `iter_stores()`. Each crawler overrides one of the two methods: `iter_stores()` (Plodine, Bipa, Studenac, Konzum, Trgovina Krk, Tisak, INA, Petrol, Mueller, Tifon, Shell, Bošković), or `get_all_products()` for crawlers not converted yet, which keep all stores in memory. New crawlers override `iter_stores()`.
 - `crawl(date)`: Call `get_all_products()`, log the store and price counts and the elapsed time, and log and re-raise errors. The `__main__` blocks use it; `crawl_chain()` calls `iter_stores()`.
 
 Instance attributes: `self.client` (the `httpx.Client`), `self.blocked` (see `CrawlerBlocked` below) and `self.requests_made` (number of attempts sent, retries included).
@@ -493,7 +493,7 @@ store.items = products
 
 When such a chain opens a store, add a row to `enrichment/stores.csv`. The same file is the input of `service.db.enrich -s`.
 
-**Examples**: Pivac, Bipa, ZooCity, Pet Centar, INA, Petrol, Mueller, Tifon, Shell
+**Examples**: Pivac, Bipa, ZooCity, Pet Centar, INA, Petrol, Mueller, Tifon, Shell, Bošković
 
 ### 2. Price Data Parsing
 

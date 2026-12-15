@@ -21,7 +21,7 @@ Arhiva sadrži podatke za sljedeće trgovačke lance: Konzum, Spar, Studenac, Pl
 Kaufland, Eurospin, dm, KTC, Metro, Trgocentar, Žabac, Vrutak, Ribola, NTL, Roto, Boso,
 Brodokomerc, Lorenco, Trgovina Krk, Jadranka Trgovina, Gavranović, Branka, Djelo Vodice, Bure,
 Dukat, Diskont Stanić, Stridon, Pivac, Bipa, ZooCity, Pet Centar, iNovine, Tisak, INA, Petrol,
-Mueller, Tifon, Shell.
+Mueller, Tifon, Shell, Slavonija Bošković.
 
 ## Formati CSV datoteka
 

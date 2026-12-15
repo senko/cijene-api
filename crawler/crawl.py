@@ -8,6 +8,7 @@ from typing import List
 
 from crawler.store.base import CrawlerBlocked
 from crawler.store.bipa import BipaCrawler
+from crawler.store.boskovic import BoskovicCrawler
 from crawler.store.boso import BosoCrawler
 from crawler.store.branka import BrankaCrawler
 from crawler.store.brodokomerc import BrodokomercCrawler
@@ -92,6 +93,7 @@ CRAWLERS = {
     MuellerCrawler.CHAIN: MuellerCrawler,
     TifonCrawler.CHAIN: TifonCrawler,
     ShellCrawler.CHAIN: ShellCrawler,
+    BoskovicCrawler.CHAIN: BoskovicCrawler,
 }
 
 
