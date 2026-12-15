@@ -50,6 +50,7 @@ Trenutno podržani trgovački lanci:
 * Tifon
 * Shell
 * Slavonija Bošković
+* Robin
 
 Popis trgovačkih lanaca preuzet sa [IamMusavaRibica/cijene.org](https://github.com/IamMusavaRibica/cijene.org) repozitorija
 pod AGPL licencom, od kojeg smo i posudili podršku za neke od podržanih trgovačkih lanaca. Hvala!
@@ -321,7 +322,7 @@ uv run -m service.db.enrich -s enrichment/stores.csv
 ```
 
 Crawleri za Pivac, Bipa, ZooCity, Pet Centar, INA, Petrol, Mueller, Tifon,
-Shell i Slavonija Bošković čitaju tip, adresu, grad i poštanski broj
+Shell, Slavonija Bošković i Robin čitaju tip, adresu, grad i poštanski broj
 trgovine iz `enrichment/stores.csv`, jer cjenici tih lanaca nemaju
 upotrebljivu adresu. Kad takav lanac otvori novu trgovinu, treba je dodati u
 tu datoteku. Do tada crawler zapisuje njezine cijene, ali s praznom adresom,

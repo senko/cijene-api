@@ -33,6 +33,7 @@ from crawler.store.petcentar import PetCentarCrawler
 from crawler.store.pivac import PivacCrawler
 from crawler.store.plodine import PlodineCrawler
 from crawler.store.ribola import RibolaCrawler
+from crawler.store.robin import RobinCrawler
 from crawler.store.roto import RotoCrawler
 from crawler.store.shell import ShellCrawler
 from crawler.store.spar import SparCrawler
@@ -94,6 +95,7 @@ CRAWLERS = {
     TifonCrawler.CHAIN: TifonCrawler,
     ShellCrawler.CHAIN: ShellCrawler,
     BoskovicCrawler.CHAIN: BoskovicCrawler,
+    RobinCrawler.CHAIN: RobinCrawler,
 }
 
 
