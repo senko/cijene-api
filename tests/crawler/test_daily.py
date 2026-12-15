@@ -1,3 +1,5 @@
+import hashlib
+import json
 import os
 import sys
 from datetime import date
@@ -152,7 +154,10 @@ def test_run_crawls_only_incomplete_chains(paths: Paths, fake_crawler):
     assert set(attempts) == {"spar", "lidl"}
     assert all(a.replaced for a in attempts.values())
     assert zip_counts(paths.archive) == {"konzum": 1000, "spar": 500, "lidl": 500}
-    assert [p.name for p in paths.archive_dir.iterdir()] == ["2026-11-24.zip"]
+    assert sorted(p.name for p in paths.archive_dir.iterdir()) == [
+        "2026-11-24.json",
+        "2026-11-24.zip",
+    ]
     assert not (paths.staging / "spar").exists()
 
     log = (paths.logs / "spar.log").read_text()
@@ -345,3 +350,88 @@ def test_cleanup_rejects_negative_keep_days(
 
     assert exc.value.code == 2
     assert current.exists()
+
+
+def read_manifest(paths: Paths) -> dict:
+    return json.loads(paths.archive.with_suffix(".json").read_text())
+
+
+def test_publish_writes_manifest_next_to_zip(paths: Paths):
+    write_chain(paths.data / "konzum", 10, 100, 1000)
+    write_chain(paths.data / "spar", 2, 20, 200)
+    write_chain(paths.data / "unlisted", 1, 1, 1)
+
+    daily.publish(paths)
+
+    manifest = read_manifest(paths)
+    assert manifest["date"] == "2026-11-24"
+    assert manifest["size"] == paths.archive.stat().st_size
+    assert manifest["sha256"] == hashlib.sha256(paths.archive.read_bytes()).hexdigest()
+    assert manifest["chains"]["konzum"] == {
+        "counts": {"stores": 10, "products": 100, "prices": 1000},
+        "complete": True,
+    }
+    assert manifest["chains"]["spar"]["complete"] is False
+    assert manifest["chains"]["unlisted"] == {
+        "counts": {"stores": 1, "products": 1, "prices": 1},
+        "complete": None,
+    }
+    assert manifest["chains"]["lidl"] == {"counts": None, "complete": False}
+
+
+def test_manifest_failure_does_not_stop_publish(
+    paths: Paths, monkeypatch: pytest.MonkeyPatch
+):
+    write_chain(paths.data / "konzum", 10, 100, 1000)
+    daily.publish(paths)
+    assert paths.archive.with_suffix(".json").exists()
+
+    def broken(path: Path) -> str:
+        raise OSError("disk full")
+
+    monkeypatch.setattr(daily, "sha256_of", broken)
+    write_chain(paths.data / "spar", 5, 50, 500)
+    daily.publish(paths)
+
+    assert zip_counts(paths.archive) == {"konzum": 1000, "spar": 500}
+    # The old manifest described the previous ZIP, so it is removed.
+    assert not paths.archive.with_suffix(".json").exists()
+
+
+def test_run_writes_missing_manifest_of_published_zip(paths: Paths):
+    write_chain(paths.data / "konzum", 10, 100, 1000)
+    write_chain(paths.data / "spar", 5, 50, 500)
+    daily.publish(paths)
+    paths.archive.with_suffix(".json").unlink()
+    zip_mtime = paths.archive.stat().st_mtime_ns
+
+    attempts = daily.run(paths, ["konzum", "spar"], force=[])
+
+    assert attempts == {}
+    assert paths.archive.stat().st_mtime_ns == zip_mtime
+    manifest = read_manifest(paths)
+    assert manifest["sha256"] == hashlib.sha256(paths.archive.read_bytes()).hexdigest()
+
+
+def test_run_rewrites_manifest_older_than_zip(paths: Paths):
+    write_chain(paths.data / "konzum", 10, 100, 1000)
+    write_chain(paths.data / "spar", 5, 50, 500)
+    daily.publish(paths)
+    manifest = paths.archive.with_suffix(".json")
+    manifest.write_text(json.dumps({"sha256": "stale"}))
+    set_mtime(manifest, 60)
+
+    daily.run(paths, ["konzum", "spar"], force=[])
+
+    assert read_manifest(paths)["sha256"] != "stale"
+
+
+def test_run_leaves_current_manifest_alone(paths: Paths):
+    write_chain(paths.data / "konzum", 10, 100, 1000)
+    write_chain(paths.data / "spar", 5, 50, 500)
+    daily.publish(paths)
+    mtime = paths.archive.with_suffix(".json").stat().st_mtime_ns
+
+    daily.run(paths, ["konzum", "spar"], force=[])
+
+    assert paths.archive.with_suffix(".json").stat().st_mtime_ns == mtime
