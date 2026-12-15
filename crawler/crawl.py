@@ -37,6 +37,7 @@ from crawler.store.spar import SparCrawler
 from crawler.store.stanic import StanicCrawler
 from crawler.store.stridon import StridonCrawler
 from crawler.store.studenac import StudenacCrawler
+from crawler.store.tifon import TifonCrawler
 from crawler.store.tisak import TisakCrawler
 from crawler.store.ina import InaCrawler
 from crawler.store.petrol import PetrolCrawler
@@ -88,6 +89,7 @@ CRAWLERS = {
     InaCrawler.CHAIN: InaCrawler,
     PetrolCrawler.CHAIN: PetrolCrawler,
     MuellerCrawler.CHAIN: MuellerCrawler,
+    TifonCrawler.CHAIN: TifonCrawler,
 }
 
 

@@ -2634,3 +2634,57 @@ id,chain_code,code,type,address,city,zipcode,lat,lon,phone
 ,petrol,5237,benzinska_postaja,Pustodol Začretski 18I,Pustodol Začretski,49223,46.065495,15.913141,
 ,petrol,5238,benzinska_postaja,Ciglenica Zagorska 60D,Ciglenica Zagorska,49223,46.067673,15.918754,
 ,petrol,5494,benzinska_postaja,Gorice 5E,Dragalić,35428,45.233807,17.293142,
+,tifon,001T,benzinska_postaja,Švaljkovec 7b,Švaljkovec,49223,46.09595,15.9063,+385914641119
+,tifon,002T,benzinska_postaja,Karapandže 35a,Ogulin,47300,45.308367,15.280417,+385914641086
+,tifon,003T,benzinska_postaja,Karapandže 35b,Ogulin,47300,45.309467,15.279217,+385914641369
+,tifon,004T,benzinska_postaja,Glavica Bužonjića 5,Jasenice,23243,44.240817,15.568083,+385914641113
+,tifon,005T,benzinska_postaja,Glavica Bužonjića 4,Jasenice,23243,44.24,15.568833,+385914641112
+,tifon,006T,benzinska_postaja,Prilaz Većeslava Holjevca 1,Karlovac,47000,45.501433,15.545183,+385914641099
+,tifon,007T,benzinska_postaja,Karlovačka 88,Lučko,10250,45.759017,15.901767,+385914641056
+,tifon,008T,benzinska_postaja,Strmečka 16a,Stubičke Toplice,49244,45.974133,15.920817,+385914641383
+,tifon,009T,benzinska_postaja,Zapadna vezna cesta 56,Slavonski Brod,35000,45.170167,17.961383,+385914641047
+,tifon,010T,benzinska_postaja,Slavonska avenija 110,Zagreb,10000,45.80335,16.114417,+385914641124
+,tifon,011T,benzinska_postaja,Pod Javorovom kosom 30,Ravna Gora,51314,45.382167,14.937217,+385914641353
+,tifon,012T,benzinska_postaja,Čabdin 72,Čabdin,10450,45.651867,15.66075,+385914641375
+,tifon,013T,benzinska_postaja,Brezovička 122b,Brezovica,10250,45.718867,15.9011,+385914641417
+,tifon,014T,benzinska_postaja,Škabrlovo 10,Kraljevica,51262,45.256633,14.580983,+385914641373
+,tifon,015T,benzinska_postaja,Škabrlovo 11,Kraljevica,51262,45.256283,14.581183,+385914641372
+,tifon,016T,benzinska_postaja,Vladimira Gortana 100,Nerezine,51554,44.672233,14.396767,+385914641094
+,tifon,017T,benzinska_postaja,Svetog Leopolda Bogdana Mandića 50,Osijek,31000,45.550019,18.667936,+385914641001
+,tifon,018T,benzinska_postaja,Svetonedjeljska 13a,Samobor,10430,45.799317,15.725917,+385914641097
+,tifon,019T,benzinska_postaja,Vladimira Nazora 139b,Ernestinovo,31215,45.445517,18.664717,+385914641120
+,tifon,020T,benzinska_postaja,Baneki 18,Buzin,10010,45.749267,15.991333,+385914641076
+,tifon,021T,benzinska_postaja,Hrvoja Vukčića Hrvatinića 110a,Vinkovci,32100,45.270417,18.807567,+385914641121
+,tifon,022T,benzinska_postaja,Prilaz dr. Franje Tuđmana 5,Zabok,49210,46.013733,15.885283,+385914641381
+,tifon,023T,benzinska_postaja,Martinišće 91a,Martinišće,49210,46.044317,15.855267,+385914641367
+,tifon,024T,benzinska_postaja,Ksavera Šandora Đalskog 12a,Veliko Trgovišće,49214,46.004333,15.848083,+385914641382
+,tifon,025T,benzinska_postaja,Donjozelinska ulica 130,Donja Zelina,10382,45.902483,16.214133,+385914641380
+,tifon,026T,benzinska_postaja,Senjska ulica 120,Karlovac,47000,45.475167,15.542583,+385914641368
+,tifon,027T,benzinska_postaja,Zagrebačka ulica 233,Dugo Selo,10370,45.8097,16.203433,+385914641379
+,tifon,028T,benzinska_postaja,Križevačka cesta 31c,Koprivnica,48000,46.155817,16.807533,+385914641378
+,tifon,029T,benzinska_postaja,Velike Sredice 155a,Bjelovar,43000,45.877233,16.814717,+385914641371
+,tifon,030T,benzinska_postaja,Kralja Petra Krešimira 4a,Našice,31500,45.498267,18.098017,+385914641364
+,tifon,031T,benzinska_postaja,Avenija hrvatskih branitelja 5,Zaprešić,10290,45.843933,15.814717,+385914641140
+,tifon,032T,benzinska_postaja,Petrinjska ulica 15,Sisak,44000,45.452633,16.371083,+385916171266
+,tifon,033T,benzinska_postaja,Vukovarska 49,Osijek,31000,45.554433,18.710883,+385914641054
+,tifon,034T,benzinska_postaja,Janka Leskovara 36/2,Pregrada,49218,46.1521,15.758867,+385914641376
+,tifon,035T,benzinska_postaja,Kolan b.b.,Kolan,23251,44.534367,14.912967,+385914641370
+,tifon,036T,benzinska_postaja,Horvaćanska cesta 71,Zagreb,10000,45.78855,15.92445,+385914641167
+,tifon,037T,benzinska_postaja,Ljubljanska avenija 10,Zagreb,10000,45.797083,15.8659,+385914641141
+,tifon,038T,benzinska_postaja,Žegoti 5/1,Kastav,51215,45.372283,14.357883,+385914641374
+,tifon,039T,benzinska_postaja,Mrzljaki 118,Mrzljaki,47201,45.560417,15.607867,+385916455571
+,tifon,040T,benzinska_postaja,Mrzljaki 116,Mrzljaki,47201,45.55705,15.6071,+385916455572
+,tifon,041T,benzinska_postaja,Ulica 112. brigade 10,Zadar,23000,44.113857,15.23527,+385914641052
+,tifon,042T,benzinska_postaja,Industrijska cesta 49,Požega,34000,45.33821,17.707096,+385914641365
+,tifon,043T,benzinska_postaja,Optujska 96,Varaždin,42000,46.320978,16.30665,+385914641358
+,tifon,044T,benzinska_postaja,Brnaze 471c,Brnaze,21230,43.675088,16.648557,+385914641502
+,tifon,046T,benzinska_postaja,Ulica Zbora narodne garde 5,Split,21000,43.52293,16.485642,+385914641505
+,tifon,047T,benzinska_postaja,Ulica Stjepana Ivičevića 60,Makarska,21300,43.28569,17.03003,+385914641586
+,tifon,048T,benzinska_postaja,Radnička 19B,Donja Gračenica,44318,45.505339669,16.66068962512,+385914641903
+,tifon,049T,benzinska_postaja,Radnička 19A,Donja Gračenica,44318,45.50462008693,16.66318733512,+385914641623
+,tifon,050T,benzinska_postaja,Ulica Tećine 7,Babina Greda,32276,45.10972782927,18.52610206857,+385914641904
+,tifon,051T,benzinska_postaja,Andrije Kačića Miošića 82,Velika Gorica,10410,45.712615,16.059228,+385914641911
+,tifon,052T,benzinska_postaja,Toplička 19,Novi Marof,42220,46.16919342267151,16.34475957351574,+385914641912
+,tifon,053T,benzinska_postaja,Cesta prekomorskih brigada 23,Pula,52100,44.87838,13.865597,+385914641579
+,tifon,054T,benzinska_postaja,Banići 40,Banići,20232,42.79888581888291,17.85136439485921,+385914641919
+,tifon,055T,benzinska_postaja,Zagorska ulica 47,Jakovlje,10297,,,

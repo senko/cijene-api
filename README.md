@@ -47,6 +47,7 @@ Trenutno podržani trgovački lanci:
 * INA
 * Petrol
 * Mueller
+* Tifon
 
 Popis trgovačkih lanaca preuzet sa [IamMusavaRibica/cijene.org](https://github.com/IamMusavaRibica/cijene.org) repozitorija
 pod AGPL licencom, od kojeg smo i posudili podršku za neke od podržanih trgovačkih lanaca. Hvala!
@@ -317,9 +318,9 @@ komandu:
 uv run -m service.db.enrich -s enrichment/stores.csv
 ```
 
-Crawleri za Pivac, Bipa, ZooCity, Pet Centar, INA, Petrol i Mueller čitaju
-tip, adresu, grad i poštanski broj trgovine iz `enrichment/stores.csv`, jer
-cjenici tih lanaca nemaju upotrebljivu adresu. Kad takav lanac otvori novu
+Crawleri za Pivac, Bipa, ZooCity, Pet Centar, INA, Petrol, Mueller i Tifon
+čitaju tip, adresu, grad i poštanski broj trgovine iz `enrichment/stores.csv`,
+jer cjenici tih lanaca nemaju upotrebljivu adresu. Kad takav lanac otvori novu
 trgovinu, treba je dodati u tu datoteku. Do tada crawler zapisuje njezine
 cijene, ali s praznom adresom, i logira upozorenje `Unknown <lanac> store`.
 
