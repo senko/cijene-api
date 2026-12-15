@@ -1,6 +1,6 @@
 import pytest
 
-from common.barcodes import normalize_barcode
+from common.barcodes import is_restricted, normalize_barcode
 
 # (raw, expected) covering every class of input the normalizer handles.
 CASES = [
@@ -58,3 +58,21 @@ def test_blank_passthrough(blank):
 @pytest.mark.parametrize("raw,expected", CASES)
 def test_normalize_is_idempotent(raw, expected):
     assert normalize_barcode(expected) == expected
+
+
+@pytest.mark.parametrize(
+    "barcode,expected",
+    [
+        ("3856003919491", False),  # EAN-13
+        ("54490970", False),  # EAN-8
+        ("0024000011859", False),  # number-system-0 UPC-A, padded
+        ("2000000006062", True),  # in-store EAN-13
+        ("2109800779913", True),  # prefix 21
+        ("20490970", True),  # RCN-8
+        ("05449097", True),  # RCN-8 with leading 0
+        ("0000020490970", True),  # RCN-8, padded
+        ("00000000", True),  # all zeros
+    ],
+)
+def test_is_restricted(barcode, expected):
+    assert is_restricted(barcode) is expected

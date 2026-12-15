@@ -12,19 +12,21 @@ Only *real* EANs are touched: 8+ digit all-numeric strings. Synthetic
 are left alone. GS1 Restricted Circulation Numbers (RCN — region/in-store codes
 that are NOT globally unique GTINs) are also left as-is so they are never merged
 across chains; these are detected on the canonical fixed-length form, not the
-zero-stripped one (see :func:`_is_restricted`).
+zero-stripped one (see :func:`is_restricted`).
 """
 
 from __future__ import annotations
 
 
-def _is_restricted(digits: str) -> bool:
-    """Whether a zero-stripped numeric barcode is a GS1 Restricted Circulation
-    Number (region/in-store code), which must not be merged across chains.
+def is_restricted(barcode: str) -> bool:
+    """Whether an all-digit barcode is not a globally unique GTIN: a GS1
+    Restricted Circulation Number (region/in-store code), or all zeros. Such
+    codes must not be merged across chains.
 
-    RCN prefixes (GS1 General Specifications), checked on the canonical
-    fixed-length GTIN form — NOT the stripped form, because stripping leading
-    zeros can expose an internal digit and misclassify a normal GTIN:
+    Leading zeros are ignored, as in :func:`normalize_barcode`. RCN prefixes
+    (GS1 General Specifications) are checked on the canonical fixed-length
+    GTIN form — NOT the stripped form, because stripping leading zeros can
+    expose an internal digit and misclassify a normal GTIN:
 
     * RCN-8  (GTIN-8) : leading digit ``0`` or ``2`` (ranges 000-099, 200-299).
     * RCN-13 (GTIN-13): prefix ``02``, ``04`` or ``20``-``29``. A UPC-A (GTIN-12)
@@ -36,6 +38,9 @@ def _is_restricted(digits: str) -> bool:
     are NOT restricted and get merged, while a genuine in-store ``20...`` EAN-13
     or random-weight ``2...`` UPC-A is left intact.
     """
+    digits = barcode.lstrip("0")
+    if not digits:
+        return True
     n = len(digits)
     if n <= 8:
         return digits.zfill(8)[0] in ("0", "2")
@@ -53,7 +58,7 @@ def normalize_barcode(barcode: str | None) -> str | None:
     Returns the input unchanged if there is nothing to normalize.
     Leaves untouched: synthetic ``chain:product_id`` codes (contain ``:``),
     non-numeric or <8-digit values, and GS1 Restricted Circulation Numbers
-    (see :func:`_is_restricted`).
+    (see :func:`is_restricted`).
 
     Idempotent: ``normalize_barcode(normalize_barcode(x)) == normalize_barcode(x)``.
     """
@@ -70,11 +75,9 @@ def normalize_barcode(barcode: str | None) -> str | None:
     if not (len(bc) >= 8 and bc.isdigit()):
         return bc
 
-    stripped = bc.lstrip("0")
-
     # Degenerate all-zeros, or a restricted-circulation/in-store code that is not
     # a globally unique GTIN: don't strip.
-    if not stripped or _is_restricted(stripped):
+    if is_restricted(bc):
         return bc
 
-    return stripped
+    return bc.lstrip("0")

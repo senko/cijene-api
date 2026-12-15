@@ -2688,3 +2688,40 @@ id,chain_code,code,type,address,city,zipcode,lat,lon,phone
 ,tifon,053T,benzinska_postaja,Cesta prekomorskih brigada 23,Pula,52100,44.87838,13.865597,+385914641579
 ,tifon,054T,benzinska_postaja,Banići 40,Banići,20232,42.79888581888291,17.85136439485921,+385914641919
 ,tifon,055T,benzinska_postaja,Zagorska ulica 47,Jakovlje,10297,,,
+,shell,111001,benzinska_postaja,Moslavačka ulica 1a,Novoselec,10314,45.662159,16.527962,+385995342296
+,shell,111002,benzinska_postaja,Zagrebačka 15n,Karlovac,47000,45.519823,15.545723,+38547645503
+,shell,111003,benzinska_postaja,Stubička cesta 458,Donja Bistra,10298,45.89821,15.856959,+38513392888
+,shell,111004,benzinska_postaja,Zagrebačka 27,Prigorje Brdovečko,10291,45.877588,15.739693,
+,shell,111005,benzinska_postaja,Selska cesta 19,Sesvetski Kraljevec,10361,45.783811,16.151141,+38512773155
+,shell,111006,benzinska_postaja,Krapinska cesta 1a,Konjščina,49282,46.053171,16.172453,+38549464652
+,shell,111007,benzinska_postaja,4. gardijske brigade 3,Zadar,23000,44.11253513645254,15.256689315361015,+38513877069
+,shell,111008,benzinska_postaja,Matice hrvatske 10,Dugopolje,21204,43.589227,16.577613,+385912022079
+,shell,111009,benzinska_postaja,Vinkovačka cesta 10,Virovitica,33000,45.82564,17.393915,+38533638804
+,shell,111010,benzinska_postaja,Pavla Radića 98,Cabuna,33412,45.74854,17.590629,+38533639026
+,shell,111011,benzinska_postaja,Gospodarska ulica 11,Gornja Vrba,35207,45.175516659595175,18.063379284725176,+38535638553
+,shell,111012,benzinska_postaja,Dugoselska ulica 1,Rugvica,10372,45.766797,16.233895,+385912022098
+,shell,111013,benzinska_postaja,Ulica V 66b,Zemunik Gornji,23222,44.114344,15.407229,+38591202097
+,shell,111014,benzinska_postaja,Put Nina 250,Zadar,23000,44.140499,15.228242,+385992274950
+,shell,111015,benzinska_postaja,Bjelovarska cesta 54,Koprivnica,48000,46.145085,16.83858,+385912022093
+,shell,111016,benzinska_postaja,Avenija grada Vukovara 4,Umag,52470,45.432549,13.530679,+385912022077
+,shell,111017,benzinska_postaja,Ulica Globetka 12,Čakovec,40000,46.395573,16.426605,+385912773383
+,shell,111018,benzinska_postaja,72. bojna Vojne policije 2,Zadar,23000,44.118574,15.271994,+385993599338
+,shell,111019,benzinska_postaja,Biškupije 278,Medulin,52203,44.834197,13.922191,+385912881700
+,shell,111020,benzinska_postaja,Ulica Alfreda Nobela 10/1,Sesvetski Kraljevec,10361,45.79565,16.14744,+385995429231
+,shell,111021,benzinska_postaja,Tršćanska ulica 44,Pula,52100,44.88485,13.850525,+385995294436
+,shell,111022,benzinska_postaja,Cesta pape Ivana Pavla II. 386,Kaštel Štafilić,21216,43.549903,16.304622,+385912022058
+,shell,111023,benzinska_postaja,Zagrebačka ulica 2a,Petrinja,44250,45.440994,16.268247,+385912022190
+,shell,111024,benzinska_postaja,Ulica Mavra Schlengera 25,Gornji Kneginec,42204,46.26522,16.370841,+385993556138
+,shell,111025,benzinska_postaja,Okreti 1A,Sošići,52352,45.113525,13.807369,+385995298215
+,shell,111026,benzinska_postaja,Zagrebačka cesta 162,Sesvete,10360,45.827105,16.081614,+385995298208
+,shell,111027,benzinska_postaja,Cesta za Rovinjsko selo 7c,Rovinj,52210,45.092528374493355,13.67024777726745,+385994003388
+,shell,111028,benzinska_postaja,Ulica V 44,Zemunik Gornji,23222,44.115055,15.406482,+385912022096
+,shell,111029,benzinska_postaja,Šime Kurelića 34,Pazin,52000,45.240555,13.913846,+385995898154
+,shell,111030,benzinska_postaja,Cesta Ivana Pavla II 19b,Kaštel Sućurac,21212,43.550447316661675,16.432895963928225,+385991649362
+,shell,111031,benzinska_postaja,Štefanovec 40,Zagreb,10000,45.859892,16.023791,+385995898156
+,shell,111032,benzinska_postaja,Mokrice 184c,Mokrice,49243,46.00723676176506,15.87663874337768,+385997073126
+,shell,111033,benzinska_postaja,Ulica braće Radić 204,Varaždin,42000,46.295951,16.31098,
+,shell,111034,benzinska_postaja,Zagrebačka ulica 110,Šenkovec,10292,45.88515609875267,15.706181822020737,+385922667608
+,shell,111035,benzinska_postaja,Avenija Većeslava Holjevca 53,Buzin,10010,45.742611,16.000613,+385991602083
+,shell,111036,benzinska_postaja,Trajektno pristanište 12,Stari Grad,21460,43.17982547272481,16.579651166131594,+385992229262
+,shell,111037,benzinska_postaja,Ulica Svetog Leopolda Bogdana Mandića 28,Osijek,31000,45.54889,18.664398,+385996035836
