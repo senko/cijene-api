@@ -96,6 +96,7 @@ EXPECTED: dict[str, tuple[int, int, int]] = {
     "shell": (37, 1_841, 60_134),
     "boskovic": (145, 30_079, 746_652),
     "robin": (59, 31_193, 505_791),
+    "bakmaz": (106, 26_630, 1_624_190),
 }
 
 # Crawler processes run from here, so `-m crawler.cli.crawl` resolves.
