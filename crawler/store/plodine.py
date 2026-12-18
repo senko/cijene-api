@@ -1,7 +1,7 @@
 import datetime
 import logging
 import re
-from typing import Generator, NamedTuple, Optional
+from typing import Generator, NamedTuple
 from zipfile import ZipFile, ZipInfo
 
 from .base import BaseCrawler
@@ -25,6 +25,28 @@ ZIPCODE_FIXES = {
     ("010", "51470"): "52470",  # Umag; wrong since early 2026 (#118)
 }
 
+# (file name pattern, timestamp format), one per file name format. The groups
+# are the store type, street address, zipcode, city, store ID and the
+# publication timestamp. Café files (KAFIC_...) have no zipcode and match none.
+CSV_PATTERNS = [
+    # SUPERMARKET_SJEVERNA_VEZNA_CESTA_31_35000_SLAVONSKI_BROD_022_6_20052025014212.csv
+    (
+        re.compile(
+            r"^(SUPERMARKET|HIPERMARKET)_(.+?)_(\d{5})_(.+)_(\d+)_\d+_(\d{14})\.csv$"
+        ),
+        "%d%m%Y%H%M%S",
+    ),
+    # Since 2026-12-18, with the company OIB:
+    # 92510683607_HIPERMARKET_ANTE_STARCEVICA_21_10290_ZAPRESIC_064_ROBA_582_20261218_0333.csv
+    (
+        re.compile(
+            r"^\d{11}_(SUPERMARKET|HIPERMARKET)_(.+?)_(\d{5})_(.+)_(\d+)"
+            r"_ROBA_\d+_(\d{8}_\d{4})\.csv$"
+        ),
+        "%Y%m%d_%H%M",
+    ),
+]
+
 
 class PlodineCrawler(BaseCrawler):
     """
@@ -44,8 +66,6 @@ class PlodineCrawler(BaseCrawler):
     BASE_URL = "https://www.plodine.hr"
     INDEX_URL = f"{BASE_URL}/info-o-cijenama"
     ZIP_DATE_PATTERN = re.compile(r".*/cjenici/cjenici_(\d{2})_(\d{2})_(\d{4})_.*\.zip")
-    # Publication timestamp (ddmmyyyyHHMMSS) at the end of a CSV filename
-    FILE_TIMESTAMP_PATTERN = re.compile(r"_(\d{14})\.csv$")
     VERIFY_TLS_CERT = False  # Plodine uses a root CA unsupported by httpx on Debian 12
 
     PRICE_MAP = {
@@ -70,7 +90,8 @@ class PlodineCrawler(BaseCrawler):
         "brand": ("Marka proizvoda", False),
         "quantity": ("Neto kolicina", False),
         "unit": ("Jedinica mjere", False),
-        "barcode": ("Barkod", False),
+        # Since 2026-12-18 the EAN is in "EAN barkod", and "Barkod" is empty
+        "barcode": (["EAN barkod", "Barkod"], False),
         "category": ("Kategorija proizvoda", False),
         "special_sale_type": ("Naziv posebnog oblika prodaje", False),
     }
@@ -87,7 +108,7 @@ class PlodineCrawler(BaseCrawler):
         "Sifra proizvoda",
         "Marka proizvoda",
         "Jedinica mjere",
-        "Barkod",
+        ["EAN barkod", "Barkod"],
     ]
 
     OPTIONAL_COLUMNS = [
@@ -108,76 +129,52 @@ class PlodineCrawler(BaseCrawler):
             raise ValueError(f"No price list found for {date}")
         return zip_urls_by_date[date]
 
-    def parse_store_from_filename(self, filename: str) -> Optional[Store]:
+    def parse_filename(self, filename: str) -> tuple[datetime.datetime, Store] | None:
         """
-        Extract store information from CSV filename using regex.
-
-        Example filename format:
-            SUPERMARKET_SJEVERNA_VEZNA_CESTA_31_35000_SLAVONSKI_BROD_022_6_20052025014212.csv
-            SUPERMARKET_ULICA_FRANJE_TUDJMANA_83A_10450_JASTREBARSKO_063_2_16052025020937.csv
+        Read the publication timestamp and the store from a CSV file name.
 
         Args:
-            filename: Name of the CSV file with store information
+            filename: Name of the CSV file, in one of the CSV_PATTERNS formats
 
         Returns:
-            Store object with parsed store information, or None if parsing fails
+            (publication timestamp, store without products), or None for a
+            file name in another format
         """
         logger.debug(f"Parsing store information from filename: {filename}")
 
-        try:
-            pattern = (
-                r"^(SUPERMARKET|HIPERMARKET)_(.+?)_(\d{5})_(.+)_(\d+)_\d+_\d+.*\.csv$"
-            )
-            match = re.match(pattern, filename)
-
+        for pattern, timestamp_format in CSV_PATTERNS:
+            match = pattern.match(filename)
             if not match:
-                logger.warning(f"Failed to match filename pattern: {filename}")
-                return None
+                continue
 
-            store_type, street_address, zipcode, city, store_id = match.groups()
-
-            city = city.replace("_", " ").title()
-            zipcode = ZIPCODE_FIXES.get((store_id, zipcode), zipcode)
-
-            store = Store(
-                chain="plodine",
-                store_id=store_id,
-                name=f"Plodine {city}",
-                store_type=store_type.lower(),
-                city=city,
-                street_address=street_address.replace("_", " ").title(),
-                zipcode=zipcode,
-                items=[],
+            store_type, street_address, zipcode, city, store_id, timestamp = (
+                match.groups()
             )
+            try:
+                published = datetime.datetime.strptime(timestamp, timestamp_format)
+                city = city.replace("_", " ").title()
+                zipcode = ZIPCODE_FIXES.get((store_id, zipcode), zipcode)
+
+                store = Store(
+                    chain="plodine",
+                    store_id=store_id,
+                    name=f"Plodine {city}",
+                    store_type=store_type.lower(),
+                    city=city,
+                    street_address=street_address.replace("_", " ").title(),
+                    zipcode=zipcode,
+                    items=[],
+                )
+            except Exception as e:
+                logger.error(f"Failed to parse store from filename {filename}: {e}")
+                return None
 
             logger.info(
                 f"Parsed store: {store.name} ({store.store_id}), {store.store_type}, {store.city}, {store.street_address}, {store.zipcode}"
             )
-            return store
+            return published, store
 
-        except Exception as e:
-            logger.error(f"Failed to parse store from filename {filename}: {str(e)}")
-            return None
-
-    def parse_file_timestamp(self, filename: str) -> Optional[datetime.datetime]:
-        """
-        Extract the publication timestamp from a CSV filename.
-
-        Example: ..._VISKOVO_001_509_02102026035529.csv -> 2026-10-02 03:55:29
-
-        Args:
-            filename: Name of the CSV file
-
-        Returns:
-            Publication timestamp, or None if the filename doesn't carry one
-        """
-        match = self.FILE_TIMESTAMP_PATTERN.search(filename)
-        if not match:
-            return None
-        try:
-            return datetime.datetime.strptime(match.group(1), "%d%m%Y%H%M%S")
-        except ValueError:
-            return None
+        return None
 
     def iter_stores(self, date: datetime.date) -> Generator[Store, None, None]:
         """
@@ -228,19 +225,15 @@ class PlodineCrawler(BaseCrawler):
 
             logger.debug(f"Processing file: {filename}")
 
-            published = self.parse_file_timestamp(filename)
-            if published is None:
-                logger.warning(f"Skipping CSV {filename}: no timestamp in filename")
+            parsed = self.parse_filename(filename)
+            if parsed is None:
+                logger.warning(f"Skipping CSV {filename}: unexpected file name")
                 continue
+            published, store = parsed
             if published.date() != date:
                 logger.debug(
                     f"Skipping CSV {filename}: published on {published:%Y-%m-%d}"
                 )
-                continue
-
-            store = self.parse_store_from_filename(filename)
-            if not store:
-                logger.warning(f"Skipping CSV {filename} due to store parsing failure")
                 continue
 
             groups.setdefault(store.store_id, []).append(
