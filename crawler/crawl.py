@@ -14,6 +14,7 @@ from crawler.store.boso import BosoCrawler
 from crawler.store.branka import BrankaCrawler
 from crawler.store.brodokomerc import BrodokomercCrawler
 from crawler.store.bure import BureCrawler
+from crawler.store.djelo import DjeloCrawler
 from crawler.store.djelo_vodice import DjeloVodiceCrawler
 from crawler.store.dm import DmCrawler
 from crawler.store.dukat import DukatCrawler
@@ -98,6 +99,7 @@ CRAWLERS = {
     BoskovicCrawler.CHAIN: BoskovicCrawler,
     RobinCrawler.CHAIN: RobinCrawler,
     BakmazCrawler.CHAIN: BakmazCrawler,
+    DjeloCrawler.CHAIN: DjeloCrawler,
 }
 
 

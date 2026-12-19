@@ -127,7 +127,7 @@ class BaseCrawler:
     change: the file is abandoned and an error is logged.
 
     Every crawler declares this, like PRICE_MAP and FIELD_MAP above. Crawlers
-    that parse files with their own code instead of the maps (dm, Djelo Vodice)
+    that parse files with their own code instead of the maps (dm, Djelo)
     call `check_columns` themselves.
 
     This deliberately repeats column names from the maps above, because it

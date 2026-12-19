@@ -84,7 +84,7 @@ class MyCrawler(BaseCrawler):
     ]
 ```
 
-`BaseCrawler.__init__()` reads `PRICE_MAP`, `FIELD_MAP` and `REQUIRED_COLUMNS`, so every crawler must declare them. dm and Djelo Vodice do not use the maps and set them to `{}`.
+`BaseCrawler.__init__()` reads `PRICE_MAP`, `FIELD_MAP` and `REQUIRED_COLUMNS`, so every crawler must declare them. dm and the Djelo crawlers (`BaseDjeloCrawler`) do not use the maps and set them to `{}`.
 
 The maps must produce the keys that `fix_product_data()` and `Product` need: `price` and `unit_price` in `PRICE_MAP`, and `product`, `product_id`, `brand`, `quantity`, `unit`, `barcode` and `category` in `FIELD_MAP`, unless an override fills them in (for example, `LorencoCrawler.fix_product_data()` sets `product_id`, `brand`, `category` and `quantity`).
 
@@ -135,7 +135,7 @@ class MyCrawler(BaseCrawler):
 - `get_mapped_store(store_id, name)`: Return a `Store` (without items) with the type and address from the chain's row in `enrichment/stores.csv` (see "Store Details from enrichment/stores.csv").
 - `is_retryable(err)`: Return whether another attempt at a failed request can succeed.
 - `iter_stores(date)`: Main entry point; a generator that yields each `Store` when it is complete. `crawl_chain()` writes each store and drops it, so only about one store is in memory. After a store is yielded, the crawler must not refer to it or to its items. An override must be a generator function (`yield`), because `crawl_chain()` calls `close()` on it. The base method yields from `get_all_products()`.
-- `get_all_products(date)`: Return all stores as a `list[Store]`, for tests and the `__main__` blocks. The base method collects `iter_stores()`. Each crawler overrides one of the two methods: `iter_stores()` (Plodine, Bipa, Studenac, Konzum, Trgovina Krk, Tisak, INA, Petrol, Mueller, Tifon, Shell, Bošković, Robin, Bakmaz), or `get_all_products()` for crawlers not converted yet, which keep all stores in memory. New crawlers override `iter_stores()`.
+- `get_all_products(date)`: Return all stores as a `list[Store]`, for tests and the `__main__` blocks. The base method collects `iter_stores()`. Each crawler overrides one of the two methods: `iter_stores()` (Plodine, Bipa, Studenac, Konzum, Trgovina Krk, Tisak, INA, Petrol, Mueller, Tifon, Shell, Bošković, Robin, Bakmaz, Djelo, Djelo Vodice), or `get_all_products()` for crawlers not converted yet, which keep all stores in memory. New crawlers override `iter_stores()`.
 - `crawl(date)`: Call `get_all_products()`, log the store and price counts and the elapsed time, and log and re-raise errors. The `__main__` blocks use it; `crawl_chain()` calls `iter_stores()`.
 
 Instance attributes: `self.client` (the `httpx.Client`), `self.blocked` (see `CrawlerBlocked` below) and `self.requests_made` (number of attempts sent, retries included).
@@ -157,7 +157,7 @@ Where the checks run:
 - `parse_csv()` calls `check_columns()` with the CSV header.
 - XML crawlers call `check_xml_columns(product_elems)` once per file, before they parse the products (see `RibolaCrawler.parse_xml()`).
 - XLSX crawlers that pass rows to `parse_csv_row()` (Žabac, Diskont Stanić) call `check_columns()` with the header row.
-- Crawlers that parse files with their own code instead of the maps (dm, Djelo Vodice) call `check_columns()` themselves.
+- Crawlers that parse files with their own code instead of the maps (dm, Djelo, Djelo Vodice) call `check_columns()` themselves.
 
 `BOOL_MAP` values are parsed with `parse_bool()`. The usual field is `available`.
 
@@ -393,7 +393,7 @@ Some stores provide data in Excel format (.xlsx) instead of CSV or XML. The craw
 
 The preferred approach is in `ZabacCrawler.parse_excel()` and `StanicCrawler.parse_excel()`: read the header row, call `check_columns()` with it, convert each row to a `{header: value}` dict, and pass the dict to `parse_csv_row()`. The maps and `fix_product_data()` then apply as for a CSV file.
 
-`DmCrawler` and `DjeloVodiceCrawler` read XLSX files for dates before 17.11.2026 with their own parsers. Both chains publish CSV files since then.
+`DmCrawler` and `BaseDjeloCrawler` (Djelo and Djelo Vodice) read XLSX files for dates before 17.11.2026 with their own parsers. These chains publish CSV files since then.
 
 **Examples**: Žabac, Diskont Stanić
 
@@ -493,7 +493,7 @@ store.items = products
 
 When such a chain opens a store, add a row to `enrichment/stores.csv`. The same file is the input of `service.db.enrich -s`.
 
-**Examples**: Pivac, Bipa, ZooCity, Pet Centar, INA, Petrol, Mueller, Tifon, Shell, Bošković, Robin, Bakmaz
+**Examples**: Pivac, Bipa, ZooCity, Pet Centar, INA, Petrol, Mueller, Tifon, Shell, Bošković, Robin, Bakmaz. Djelo reads its rows with `load_store_map()` in `DjeloCrawler.store_details()`: its file names have an address, so an unknown store keeps the details from the file name instead of empty ones.
 
 ### 2. Price Data Parsing
 
@@ -723,7 +723,6 @@ uv run pytest tests/crawler
 - `tests/crawler/store/test_retry.py` covers retries, pacing and `CrawlerBlocked`.
 - `tests/crawler/store/test_anchor_date.py` covers the anchor price date rules.
 - `tests/crawler/store/test_output.py` and `tests/crawler/store/test_cities.py` cover the CSV output and the city names.
-- `tests/crawler/store/test_djelo_vodice.py` is an example of tests for one crawler: column checks and index parsing without network access.
 
 ### Common Debugging Patterns
 
