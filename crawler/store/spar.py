@@ -2,7 +2,7 @@ import datetime
 import logging
 import re
 from json import loads
-from typing import Any, Optional
+from typing import Any, Generator, Optional
 
 from crawler.store.models import Store
 
@@ -227,16 +227,15 @@ class SparCrawler(BaseCrawler):
         )
         return store
 
-    def get_all_products(self, date: datetime.date) -> list[Store]:
+    def iter_stores(self, date: datetime.date) -> Generator[Store, None, None]:
         """
-        Main method to fetch and parse all products from Spar's price lists.
+        Fetch Spar's price lists for the date and yield their stores.
 
         Args:
             date: The date for which to fetch the price list
 
-        Returns:
-            Tuple with the date and the list of Store objects,
-            each containing its products.
+        Yields:
+            Store objects, each containing its products.
 
         Raises:
             ValueError: If the price list index cannot be fetched or parsed
@@ -245,8 +244,6 @@ class SparCrawler(BaseCrawler):
         csv_files = self.fetch_price_list_index(date)
 
         logger.info(f"Found {len(csv_files)} CSV files in the price list index")
-
-        stores = []
 
         for filename, url in csv_files.items():
             store = self.parse_store_from_filename(filename)
@@ -270,9 +267,7 @@ class SparCrawler(BaseCrawler):
                 logger.error(f"Error processing CSV from {url}: {e}", exc_info=True)
                 continue
 
-            stores.append(store)
-
-        return stores
+            yield store
 
 
 if __name__ == "__main__":
