@@ -17,6 +17,7 @@ Peak memory per chain is reported on Linux and macOS only.
 """
 
 import argparse
+import hashlib
 import json
 import logging
 import os
@@ -264,23 +265,115 @@ def needs_publish(paths: Paths) -> bool:
     return paths.data.stat().st_mtime_ns > paths.archive.stat().st_mtime_ns
 
 
+def sha256_of(path: Path) -> str:
+    digest = hashlib.sha256()
+    with open(path, "rb") as f:
+        for chunk in iter(lambda: f.read(1 << 20), b""):
+            digest.update(chunk)
+    return digest.hexdigest()
+
+
+def manifest_path(paths: Paths) -> Path:
+    return paths.archive.with_suffix(".json")
+
+
+def build_manifest(paths: Paths, archive: Path) -> dict:
+    """
+    Describe `archive`, the ZIP of the data directory.
+
+    It holds the ZIP's size and SHA-256 and each chain's row counts, so a
+    consumer can see what a version contains and whether a chain is complete
+    without downloading the ZIP. A chain in EXPECTED without a directory has
+    null counts and is not complete. `complete` is null for a chain without
+    an entry in EXPECTED.
+    """
+    present = {entry.name for entry in paths.data.iterdir() if entry.is_dir()}
+    chains = {}
+    for chain in sorted(present | set(EXPECTED)):
+        counts = count_rows(paths.data / chain) if chain in present else None
+        chains[chain] = {
+            "counts": counts._asdict() if counts else None,
+            "complete": is_complete(chain, counts) if chain in EXPECTED else None,
+        }
+    return {
+        "date": f"{paths.day:%Y-%m-%d}",
+        "size": archive.stat().st_size,
+        "sha256": sha256_of(archive),
+        "chains": chains,
+    }
+
+
+def stage_manifest(paths: Paths, archive: Path) -> Path | None:
+    """
+    Write the manifest of `archive` to a temp file next to the final one.
+
+    The manifest is extra, so a failure here is logged and returns None; it
+    never stops the ZIP from being published.
+    """
+    target = manifest_path(paths)
+    tmp = target.with_name(f"{target.name}.tmp.{secrets.token_hex(4)}")
+    try:
+        manifest = build_manifest(paths, archive)
+        tmp.write_text(json.dumps(manifest, indent=2) + "\n")
+    except Exception:
+        logger.warning(f"Could not write {target}", exc_info=True)
+        tmp.unlink(missing_ok=True)
+        return None
+    return tmp
+
+
+def manifest_is_stale(paths: Paths) -> bool:
+    """
+    True if the ZIP has no manifest, or its manifest is older than the ZIP.
+
+    This repairs a run that stopped between renaming the ZIP and its manifest
+    into place, and gives a manifest to a ZIP published before manifests existed.
+    """
+    if not paths.archive.exists():
+        return False
+    if not any(entry.is_dir() for entry in paths.data.iterdir()):
+        return False
+    manifest = manifest_path(paths)
+    if not manifest.exists():
+        return True
+    return manifest.stat().st_mtime_ns < paths.archive.stat().st_mtime_ns
+
+
+def refresh_manifest(paths: Paths) -> None:
+    logger.info(f"Writing {manifest_path(paths)}")
+    tmp = stage_manifest(paths, paths.archive)
+    if tmp:
+        os.replace(tmp, manifest_path(paths))
+
+
 def publish(paths: Paths) -> None:
     """
     Build the ZIP next to the target and rename it into place.
 
     The temp name is unique, so two overlapping runs do not write to the same
-    file. The API lists only `*.zip` files, so it does not show the temp file.
+    file. The API lists only `*.zip` files, so it does not show the temp file
+    or the manifest. The manifest is hashed from the temp ZIP and renamed
+    right after it, so it describes the ZIP that goes live.
     """
     logger.info(f"Publishing {paths.archive}")
     paths.archive_dir.mkdir(parents=True, exist_ok=True)
     suffix = secrets.token_hex(4)
     tmp = paths.archive.with_name(f"{paths.archive.name}.tmp.{suffix}")
+    manifest_tmp = None
     copy_archive_info(paths.data)
     try:
         create_archive(paths.data, tmp)
+        manifest_tmp = stage_manifest(paths, tmp)
         os.replace(tmp, paths.archive)
+        if manifest_tmp:
+            os.replace(manifest_tmp, manifest_path(paths))
+        else:
+            # An old manifest would describe the previous ZIP.
+            manifest_path(paths).unlink(missing_ok=True)
     finally:
         tmp.unlink(missing_ok=True)
+        if manifest_tmp:
+            manifest_tmp.unlink(missing_ok=True)
 
 
 def crawler_command(chain: str, day: date, staging_root: Path) -> list[str]:
@@ -426,6 +519,8 @@ def run(paths: Paths, chains: list[str], force: list[str]) -> dict[str, Attempt]
 
     if needs_publish(paths):
         publish(paths)
+    elif manifest_is_stale(paths):
+        refresh_manifest(paths)
 
     return attempts
 
