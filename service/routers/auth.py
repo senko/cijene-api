@@ -71,7 +71,7 @@ async def _lookup_user_by_token(api_key: str) -> User | None:
 
     if len(_auth_cache) > CACHE_MAX_SIZE:
         # Remove all miss entries from cache to prevent memory bloat
-        _to_remove = [k for k, v in _auth_cache.items() if v[0] is not None]
+        _to_remove = [k for k, v in _auth_cache.items() if v[0] is None]
         for k in _to_remove:
             del _auth_cache[k]
     return user
