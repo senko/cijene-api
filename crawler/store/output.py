@@ -274,6 +274,6 @@ def create_archive(path: Path, output: Path):
         path: Path to the directory to archive.
         output: Path to the output ZIP file.
     """
-    with ZipFile(output, "w", compression=ZIP_DEFLATED, compresslevel=9) as zf:
+    with ZipFile(output, "w", compression=ZIP_DEFLATED, compresslevel=7) as zf:
         for file in path.rglob("*"):
             zf.write(file, arcname=file.relative_to(path))
