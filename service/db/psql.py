@@ -753,7 +753,9 @@ class PostgresDatabase(Database):
             rowcount = int(rowcount)
             return rowcount
 
-    async def compute_chain_prices(self, date: date) -> None:
+    async def compute_chain_prices(
+        self, date: date, chain_ids: list[int] | None = None
+    ) -> None:
         async with self._get_conn() as conn:
             await conn.execute(
                 """
@@ -764,35 +766,46 @@ class PostgresDatabase(Database):
                     max_price,
                     avg_price
                 )
-                SELECT
-                    chain_product_id,
-                    price_date,
-                    MIN(
-                        LEAST(
-                            COALESCE(regular_price, special_price),
-                            COALESCE(special_price, regular_price)
-                        )
-                    ) AS min_price,
-                    MAX(
-                        LEAST(
-                            COALESCE(regular_price, special_price),
-                            COALESCE(special_price, regular_price)
-                        )
-                    ) AS max_price,
-                    ROUND(
-                        AVG(
+                SELECT cp.id, $1::date, p.min_price, p.max_price, p.avg_price
+                FROM chain_products cp
+                -- The aggregate in the LATERAL subquery makes the planner look
+                -- up the prices per product, through the index on (price_date,
+                -- chain_product_id). With a plain join it can read all prices
+                -- of the date instead, if it has no statistics for that date.
+                CROSS JOIN LATERAL (
+                    SELECT
+                        COUNT(*) AS price_count,
+                        MIN(
                             LEAST(
                                 COALESCE(regular_price, special_price),
                                 COALESCE(special_price, regular_price)
                             )
-                        ),
-                        2
-                    ) AS avg_price
-                FROM prices
-                -- An unavailable item's price can't be paid, so it isn't
-                -- counted. NULL means the chain doesn't publish availability.
-                WHERE price_date = $1 AND available IS DISTINCT FROM FALSE
-                GROUP BY chain_product_id, price_date
+                        ) AS min_price,
+                        MAX(
+                            LEAST(
+                                COALESCE(regular_price, special_price),
+                                COALESCE(special_price, regular_price)
+                            )
+                        ) AS max_price,
+                        ROUND(
+                            AVG(
+                                LEAST(
+                                    COALESCE(regular_price, special_price),
+                                    COALESCE(special_price, regular_price)
+                                )
+                            ),
+                            2
+                        ) AS avg_price
+                    FROM prices
+                    -- An unavailable item's price can't be paid, so it isn't
+                    -- counted. NULL means the chain doesn't publish availability.
+                    WHERE prices.price_date = $1
+                        AND prices.chain_product_id = cp.id
+                        AND prices.available IS DISTINCT FROM FALSE
+                ) p
+                -- Without GROUP BY, a product with no prices also gives a row
+                WHERE p.price_count > 0
+                    AND ($2::int[] IS NULL OR cp.chain_id = ANY($2))
                 ON CONFLICT (chain_product_id, price_date)
                 DO UPDATE SET
                     min_price = EXCLUDED.min_price,
@@ -801,9 +814,12 @@ class PostgresDatabase(Database):
 
                 """,
                 date,
+                chain_ids,
             )
 
-    async def compute_chain_stats(self, date: date) -> None:
+    async def compute_chain_stats(
+        self, date: date, chain_ids: list[int] | None = None
+    ) -> None:
         async with self._atomic() as conn:
             # Not doing insert in the same query because that caused deadlocks
             # for reasons which I don't understand.
@@ -811,14 +827,25 @@ class PostgresDatabase(Database):
                 """
                 SELECT
                     cp.chain_id,
-                    COUNT(*) AS price_count,
+                    -- Counts all rows, because regular_price is NOT NULL. With
+                    -- COUNT(*) the planner can use an index-only scan on the
+                    -- unique index, which reads all dates of each product.
+                    COUNT(p.regular_price) AS price_count,
                     COUNT(DISTINCT p.store_id) AS store_count
-                FROM prices p
-                JOIN chain_products cp ON cp.id = p.chain_product_id
-                WHERE p.price_date = $1
+                FROM chain_products cp
+                CROSS JOIN LATERAL (
+                    SELECT store_id, regular_price
+                    FROM prices
+                    WHERE prices.price_date = $1 AND prices.chain_product_id = cp.id
+                    -- Keeps the planner from turning the subquery into a plain
+                    -- join, see compute_chain_prices()
+                    OFFSET 0
+                ) p
+                WHERE $2::int[] IS NULL OR cp.chain_id = ANY($2)
                 GROUP BY cp.chain_id
                 """,
                 date,
+                chain_ids,
             )
 
             for record in stats:

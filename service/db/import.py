@@ -267,7 +267,7 @@ async def process_chain(
     price_date: date,
     chain_dir: Path,
     barcodes: dict[str, int],
-) -> None:
+) -> int | None:
     """
     Process a single retail chain and import its data.
 
@@ -282,23 +282,25 @@ async def process_chain(
         chain_dir: Path to the directory containing the chain's CSV files.
         barcodes: Dictionary mapping EAN codes to global product IDs.
 
+    Returns:
+        The database ID of the chain, or None if a CSV file is missing.
     """
     code = chain_dir.name
 
     stores_path = chain_dir / "stores.csv"
     if not stores_path.exists():
         logger.warning(f"No stores.csv found for chain {code}")
-        return
+        return None
 
     products_path = chain_dir / "products.csv"
     if not products_path.exists():
         logger.warning(f"No products.csv found for chain {code}")
-        return
+        return None
 
     prices_path = chain_dir / "prices.csv"
     if not prices_path.exists():
         logger.warning(f"No prices.csv found for chain {code}")
-        return
+        return None
 
     logger.debug(f"Processing chain: {code}")
 
@@ -317,6 +319,7 @@ async def process_chain(
     )
 
     logger.info(f"Imported {n_new_prices} new prices for {code}")
+    return chain_id
 
 
 async def import_archive(
@@ -385,7 +388,7 @@ async def _import(
     Import the chain directories in `path`, then compute the stats.
 
     With `chains`, only those chains are imported, and one without a directory
-    counts as failed. The stats always cover all chains of the date.
+    counts as failed. The stats cover only the imported chains.
 
     A chain that fails is logged and skipped, so that it does not stop the
     other chains and the stats.
@@ -412,23 +415,27 @@ async def _import(
     t0 = time()
 
     barcodes = await db.get_product_barcodes()
+    imported: list[int] = []
     failed = []
     for chain_dir in chain_dirs:
         try:
-            await process_chain(price_date, chain_dir, barcodes)
+            chain_id = await process_chain(price_date, chain_dir, barcodes)
         except Exception:
             logger.exception(f"Failed to import chain {chain_dir.name}")
             failed.append(chain_dir.name)
+        else:
+            if chain_id is not None:
+                imported.append(chain_id)
 
     dt = int(time() - t0)
-    logger.info(f"Imported {len(chain_dirs) - len(failed)} chains in {dt} seconds")
+    logger.info(f"Imported {len(imported)} chains in {dt} seconds")
     if failed:
         logger.error(f"Failed to import {len(failed)} chain(s): {', '.join(failed)}")
 
-    if compute_stats_flag:
-        await compute_stats(price_date)
-    else:
+    if not compute_stats_flag:
         logger.debug(f"Skipping statistics computation for {price_date:%Y-%m-%d}")
+    elif imported:
+        await compute_stats(price_date, imported)
 
     return missing + failed
 

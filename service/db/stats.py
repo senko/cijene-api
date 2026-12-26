@@ -20,12 +20,16 @@ logger = logging.getLogger("stats")
 db = settings.get_db()
 
 
-async def compute_stats(price_date: Union[datetime, str]) -> None:
+async def compute_stats(
+    price_date: Union[datetime, str], chain_ids: list[int] | None = None
+) -> None:
     """
     Compute statistics for the given date.
 
     Args:
         price_date: Either a datetime object or a date string in YYYY-MM-DD format
+        chain_ids: Compute only these chains. None means all chains, an empty
+            list means none.
     """
     if isinstance(price_date, str):
         try:
@@ -34,15 +38,16 @@ async def compute_stats(price_date: Union[datetime, str]) -> None:
             logger.error(f"Invalid date format: {price_date}. Expected YYYY-MM-DD")
             return
 
-    logger.info(f"Computing statistics for {price_date:%Y-%m-%d}")
+    scope = "" if chain_ids is None else f" ({len(chain_ids)} chains)"
+    logger.info(f"Computing statistics for {price_date:%Y-%m-%d}{scope}")
 
     t0 = time()
 
     logger.debug(f"Computing average chain prices for {price_date:%Y-%m-%d}")
-    await db.compute_chain_prices(price_date)
+    await db.compute_chain_prices(price_date, chain_ids)
 
     logger.debug(f"Computing chain stats for {price_date:%Y-%m-%d}")
-    await db.compute_chain_stats(price_date)
+    await db.compute_chain_stats(price_date, chain_ids)
 
     dt = int(time() - t0)
     logger.info(f"Computed statistics for {price_date:%Y-%m-%d} in {dt} seconds")

@@ -229,8 +229,9 @@ uv run -m service.db.import --skip-stats /path/to/csv-folder/
 ```
 
 Moguće je uvesti samo neke lance (npr. nakon naknadnog preuzimanja jednog lanca).
-Statistike se i tada računaju za sve lance. Ako za neki od navedenih lanaca nema
-podataka, naredba završava s kodom 1:
+Statistike se tada računaju samo za te lance; za sve lance pokrenite
+`service.db.stats` (vidi dolje). Ako za neki od navedenih lanaca nema podataka,
+naredba završava s kodom 1:
 
 ```bash
 uv run -m service.db.import -c vrutak,dukat /path/to/csv-folder/

@@ -13,12 +13,17 @@ OLD_HEADER = (
 )
 NEW_HEADER = OLD_HEADER + ",available,special_sale_type,anchor_price_date"
 
+CHAIN_IDS = {"konzum": 1, "spar": 2, "zoocity": 3}
+
 
 class _FakeDatabase:
     def __init__(self):
         self.prices = []
         self.eans = []
         self.chain_products = []
+
+    async def add_chain(self, chain):
+        return CHAIN_IDS[chain.code]
 
     async def add_many_prices(self, prices):
         self.prices.extend(prices)
@@ -117,25 +122,70 @@ def test_product_with_a_too_long_barcode_is_skipped(db, tmp_path):
     assert db.eans == ["3182550728102"]
 
 
-def test_a_failing_chain_does_not_stop_the_import(db, tmp_path, monkeypatch):
-    for code in ("konzum", "zoocity", "spar"):
-        (tmp_path / code).mkdir()
-    imported = []
-    stats = []
+@pytest.fixture
+def stats(monkeypatch):
+    """The arguments of each compute_stats() call."""
+    calls = []
 
+    async def compute_stats(price_date, chain_ids):
+        calls.append((price_date, sorted(chain_ids)))
+
+    monkeypatch.setattr(importer, "compute_stats", compute_stats)
+    return calls
+
+
+def _fake_process_chain(monkeypatch, failing=()):
     async def process_chain(price_date, chain_dir, barcodes):
-        if chain_dir.name == "zoocity":
+        if chain_dir.name in failing:
             raise ValueError("value too long")
-        imported.append(chain_dir.name)
-
-    async def compute_stats(price_date):
-        stats.append(price_date)
+        return CHAIN_IDS[chain_dir.name]
 
     monkeypatch.setattr(importer, "process_chain", process_chain)
-    monkeypatch.setattr(importer, "compute_stats", compute_stats)
+
+
+def _import_chains(tmp_path, **kwargs):
+    for code in CHAIN_IDS:
+        (tmp_path / code).mkdir()
+    return asyncio.run(importer._import(tmp_path, datetime(2026, 11, 26), **kwargs))
+
+
+def test_a_failing_chain_does_not_stop_the_import(db, stats, tmp_path, monkeypatch):
+    _fake_process_chain(monkeypatch, failing=["zoocity"])
+
+    failed = _import_chains(tmp_path)
+
+    assert failed == ["zoocity"]
+    assert stats == [(datetime(2026, 11, 26), [1, 2])]
+
+
+def test_stats_cover_only_the_selected_chains(db, stats, tmp_path, monkeypatch):
+    _fake_process_chain(monkeypatch)
+
+    failed = _import_chains(tmp_path, chains=["spar"])
+
+    assert failed == []
+    assert stats == [(datetime(2026, 11, 26), [2])]
+
+
+def test_no_stats_if_all_chains_fail(db, stats, tmp_path, monkeypatch):
+    _fake_process_chain(monkeypatch, failing=CHAIN_IDS)
+
+    failed = _import_chains(tmp_path)
+
+    assert sorted(failed) == ["konzum", "spar", "zoocity"]
+    assert stats == []
+
+
+def test_a_chain_without_prices_csv_is_not_in_the_stats(db, stats, tmp_path):
+    for code, files in {
+        "konzum": ["stores.csv", "products.csv", "prices.csv"],
+        "spar": ["stores.csv", "products.csv"],
+    }.items():
+        (tmp_path / code).mkdir()
+        for name in files:
+            (tmp_path / code / name).touch()
 
     failed = asyncio.run(importer._import(tmp_path, datetime(2026, 11, 26)))
 
-    assert failed == ["zoocity"]
-    assert sorted(imported) == ["konzum", "spar"]
-    assert stats == [datetime(2026, 11, 26)]
+    assert failed == []
+    assert stats == [(datetime(2026, 11, 26), [CHAIN_IDS["konzum"]])]

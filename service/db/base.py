@@ -327,7 +327,9 @@ class Database(ABC):
         pass
 
     @abstractmethod
-    async def compute_chain_prices(self, date: date) -> None:
+    async def compute_chain_prices(
+        self, date: date, chain_ids: list[int] | None = None
+    ) -> None:
         """
         Compute chain prices for a specific date.
 
@@ -337,16 +339,22 @@ class Database(ABC):
 
         Args:
             date: The date for which to compute prices.
+            chain_ids: Compute only these chains. None means all chains, an
+                empty list means none.
         """
         pass
 
     @abstractmethod
-    async def compute_chain_stats(self, date: date) -> None:
+    async def compute_chain_stats(
+        self, date: date, chain_ids: list[int] | None = None
+    ) -> None:
         """
         Compute chain statistics and populate chain_stats for a given date.
 
         Args:
             date: The date for which to compute stats.
+            chain_ids: Compute only these chains. None means all chains, an
+                empty list means none.
         """
         pass
 
