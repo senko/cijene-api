@@ -633,6 +633,34 @@ class PostgresDatabase(Database):
                 date,
             )
 
+    async def get_product_stores(
+        self, chain_id: int, date: date
+    ) -> dict[int, set[int]]:
+        async with self._get_conn() as conn:
+            rows = await conn.fetch(
+                """
+                SELECT cp.id, p.store_ids
+                FROM chain_products cp
+                -- LATERAL with an aggregate for the same reason as in
+                -- compute_chain_prices()
+                CROSS JOIN LATERAL (
+                    -- The FILTER removes nothing, because regular_price is NOT
+                    -- NULL. Without that column the planner can use an index-only
+                    -- scan on the unique index, which reads all dates of each
+                    -- product.
+                    SELECT
+                        array_agg(store_id) FILTER (WHERE regular_price IS NOT NULL)
+                            AS store_ids
+                    FROM prices
+                    WHERE prices.price_date = $1 AND prices.chain_product_id = cp.id
+                ) p
+                WHERE cp.chain_id = $2 AND p.store_ids IS NOT NULL
+                """,
+                date,
+                chain_id,
+            )
+            return {row["id"]: set(row["store_ids"]) for row in rows}
+
     async def add_many_prices(self, prices: list[Price]) -> int:
         async with self._atomic() as conn:
             await conn.execute(
@@ -752,6 +780,14 @@ class PostgresDatabase(Database):
             _, _, rowcount = result.split(" ")
             rowcount = int(rowcount)
             return rowcount
+
+    async def get_price_counts(self, date: date) -> dict[int, int]:
+        async with self._get_conn() as conn:
+            rows = await conn.fetch(
+                "SELECT chain_id, price_count FROM chain_stats WHERE price_date = $1",
+                date,
+            )
+            return {row["chain_id"]: row["price_count"] for row in rows}
 
     async def compute_chain_prices(
         self, date: date, chain_ids: list[int] | None = None

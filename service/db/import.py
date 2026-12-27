@@ -5,6 +5,7 @@ import logging
 import sys
 import zipfile
 from csv import DictReader
+from dataclasses import dataclass
 from datetime import date, datetime
 from decimal import Decimal
 from pathlib import Path
@@ -23,6 +24,14 @@ db = settings.get_db()
 
 # products.ean is VARCHAR(50)
 MAX_BARCODE_LENGTH = 50
+
+
+@dataclass(frozen=True, slots=True, kw_only=True)
+class ImportedChain:
+    id: int
+    n_new_prices: int
+    # In the database for the date, with the new ones
+    n_prices: int
 
 
 async def read_csv(file_path: Path) -> List[Dict[str, str]]:
@@ -186,9 +195,9 @@ async def process_products(
 async def process_prices(
     price_date: date,
     prices_path: Path,
-    chain_id: int,
     store_map: dict[str, int],
     chain_product_map: dict[str, int],
+    stored: dict[int, set[int]],
 ) -> int:
     """
     Process prices CSV and import to database.
@@ -196,21 +205,17 @@ async def process_prices(
     Args:
         price_date: The date for which the prices are valid.
         prices_path: Path to the prices CSV file.
-        chain_id: ID of the chain to which these prices belong.
         store_map: Dictionary mapping store codes to their database IDs.
         chain_product_map: Dictionary mapping product codes to their database IDs.
+        stored: The prices to skip, because the database already has them:
+            store IDs per chain product ID.
 
     Returns:
         The number of prices successfully inserted into the database.
     """
     logger.debug(f"Reading prices from {prices_path}")
 
-    prices_data = await read_csv(prices_path)
-
-    # Create price objects
     prices_to_create = []
-
-    logger.debug(f"Found {len(prices_data)} price entries, preparing to import")
 
     def clean_price(value: str) -> Decimal | None:
         if value is None:
@@ -227,36 +232,44 @@ async def process_prices(
         value = (value or "").strip()
         return date.fromisoformat(value) if value else None
 
-    for price_row in prices_data:
-        store_id = store_map[price_row["store_id"]]
-        product_id = chain_product_map.get(price_row["product_id"])
-        if product_id is None:
-            # Price for a product that wasn't added, perhaps because the
-            # barcode is invalid
-            logger.warning(
-                f"Skipping price for unknown product {price_row['product_id']}"
-            )
-            continue
+    # Row by row, because a list of all rows needs about 1 GB for a large chain
+    with open(prices_path, "r", encoding="utf-8") as f:
+        for price_row in DictReader(f):
+            store_id = store_map[price_row["store_id"]]
+            product_id = chain_product_map.get(price_row["product_id"])
+            if product_id is None:
+                # Price for a product that wasn't added, perhaps because the
+                # barcode is invalid
+                logger.warning(
+                    f"Skipping price for unknown product {price_row['product_id']}"
+                )
+                continue
 
-        prices_to_create.append(
-            Price(
-                chain_product_id=product_id,
-                store_id=store_id,
-                price_date=price_date,
-                regular_price=Decimal(price_row["price"]),
-                special_price=clean_price(price_row.get("special_price") or ""),
-                unit_price=clean_price(price_row["unit_price"]),
-                best_price_30=clean_price(price_row["best_price_30"]),
-                anchor_price=clean_price(price_row["anchor_price"]),
-                # Added to the archive later, so older archives don't have them
-                available={"1": True, "0": False}.get(
-                    (price_row.get("available") or "").strip()
-                ),
-                special_sale_type=(price_row.get("special_sale_type") or "").strip()
-                or None,
-                anchor_price_date=clean_date(price_row.get("anchor_price_date")),
+            if store_id in stored.get(product_id, ()):
+                continue
+
+            prices_to_create.append(
+                Price(
+                    chain_product_id=product_id,
+                    store_id=store_id,
+                    price_date=price_date,
+                    regular_price=Decimal(price_row["price"]),
+                    special_price=clean_price(price_row.get("special_price") or ""),
+                    unit_price=clean_price(price_row["unit_price"]),
+                    best_price_30=clean_price(price_row["best_price_30"]),
+                    anchor_price=clean_price(price_row["anchor_price"]),
+                    # Added to the archive later, so older archives don't have them
+                    available={"1": True, "0": False}.get(
+                        (price_row.get("available") or "").strip()
+                    ),
+                    special_sale_type=(price_row.get("special_sale_type") or "").strip()
+                    or None,
+                    anchor_price_date=clean_date(price_row.get("anchor_price_date")),
+                )
             )
-        )
+
+    if not prices_to_create:
+        return 0
 
     logger.debug(f"Importing {len(prices_to_create)} prices")
     n_inserted = await db.add_many_prices(prices_to_create)
@@ -267,7 +280,7 @@ async def process_chain(
     price_date: date,
     chain_dir: Path,
     barcodes: dict[str, int],
-) -> int | None:
+) -> ImportedChain | None:
     """
     Process a single retail chain and import its data.
 
@@ -283,7 +296,7 @@ async def process_chain(
         barcodes: Dictionary mapping EAN codes to global product IDs.
 
     Returns:
-        The database ID of the chain, or None if a CSV file is missing.
+        The chain and its price counts, or None if a CSV file is missing.
     """
     code = chain_dir.name
 
@@ -310,16 +323,40 @@ async def process_chain(
     store_map = await process_stores(stores_path, chain_id)
     chain_product_map = await process_products(products_path, chain_id, code, barcodes)
 
+    stored = await db.get_product_stores(chain_id, price_date)
+    n_stored = sum(len(store_ids) for store_ids in stored.values())
     n_new_prices = await process_prices(
         price_date,
         prices_path,
-        chain_id,
         store_map,
         chain_product_map,
+        stored,
     )
 
     logger.info(f"Imported {n_new_prices} new prices for {code}")
-    return chain_id
+    return ImportedChain(
+        id=chain_id,
+        n_new_prices=n_new_prices,
+        n_prices=n_stored + n_new_prices,
+    )
+
+
+async def chains_without_current_stats(
+    imported: list[ImportedChain], price_date: date
+) -> list[int]:
+    """
+    Find the chains that need new stats.
+
+    Returns:
+        IDs of the chains that got new prices, or whose stats don't match the
+        number of their prices in the database.
+    """
+    counts = await db.get_price_counts(price_date)
+    return [
+        chain.id
+        for chain in imported
+        if chain.n_new_prices or chain.n_prices != counts.get(chain.id, 0)
+    ]
 
 
 async def import_archive(
@@ -388,7 +425,8 @@ async def _import(
     Import the chain directories in `path`, then compute the stats.
 
     With `chains`, only those chains are imported, and one without a directory
-    counts as failed. The stats cover only the imported chains.
+    counts as failed. The stats cover only the imported chains that need them
+    (see `chains_without_current_stats`).
 
     A chain that fails is logged and skipped, so that it does not stop the
     other chains and the stats.
@@ -415,17 +453,17 @@ async def _import(
     t0 = time()
 
     barcodes = await db.get_product_barcodes()
-    imported: list[int] = []
+    imported: list[ImportedChain] = []
     failed = []
     for chain_dir in chain_dirs:
         try:
-            chain_id = await process_chain(price_date, chain_dir, barcodes)
+            chain = await process_chain(price_date, chain_dir, barcodes)
         except Exception:
             logger.exception(f"Failed to import chain {chain_dir.name}")
             failed.append(chain_dir.name)
         else:
-            if chain_id is not None:
-                imported.append(chain_id)
+            if chain is not None:
+                imported.append(chain)
 
     dt = int(time() - t0)
     logger.info(f"Imported {len(imported)} chains in {dt} seconds")
@@ -434,8 +472,10 @@ async def _import(
 
     if not compute_stats_flag:
         logger.debug(f"Skipping statistics computation for {price_date:%Y-%m-%d}")
+    elif chain_ids := await chains_without_current_stats(imported, price_date):
+        await compute_stats(price_date, chain_ids)
     elif imported:
-        await compute_stats(price_date, imported)
+        logger.info(f"Statistics for {price_date:%Y-%m-%d} are up to date")
 
     return missing + failed
 

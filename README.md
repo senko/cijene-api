@@ -215,6 +215,10 @@ nekog trgovačkog lanca!). Umjesto foldera može se navesti i ZIP arhiva
 `YYYY-MM-DD.zip` istog sadržaja (npr. dnevna arhiva s cijene.dev), a može se
 navesti i više foldera ili arhiva odjednom.
 
+Ponovni uvoz istog datuma dodaje samo cijene kojih još nema u bazi, a postojeće
+ne mijenja. Statistike se računaju samo za lance koji su dobili nove cijene ili
+čije statistike ne odgovaraju cijenama u bazi.
+
 Ako uvoz jednog lanca ne uspije, greška se logira i uvoz nastavlja s ostalim
 lancima i statistikama, a naredba završava s kodom 1.
 
@@ -229,9 +233,8 @@ uv run -m service.db.import --skip-stats /path/to/csv-folder/
 ```
 
 Moguće je uvesti samo neke lance (npr. nakon naknadnog preuzimanja jednog lanca).
-Statistike se tada računaju samo za te lance; za sve lance pokrenite
-`service.db.stats` (vidi dolje). Ako za neki od navedenih lanaca nema podataka,
-naredba završava s kodom 1:
+Statistike se tada računaju samo za te lance, i to po istom pravilu. Ako za neki
+od navedenih lanaca nema podataka, naredba završava s kodom 1:
 
 ```bash
 uv run -m service.db.import -c vrutak,dukat /path/to/csv-folder/

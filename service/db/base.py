@@ -293,6 +293,24 @@ class Database(ABC):
         pass
 
     @abstractmethod
+    async def get_product_stores(
+        self, chain_id: int, date: date
+    ) -> dict[int, set[int]]:
+        """
+        Get the stores that have a price for each product of a chain.
+
+        Args:
+            chain_id: The ID of the chain.
+            date: The date of the prices.
+
+        Returns:
+            A dictionary mapping chain product IDs to the IDs of the stores
+            that have a price for the date. Products with no prices for the
+            date are not included.
+        """
+        pass
+
+    @abstractmethod
     async def add_many_prices(self, prices: list[Price]) -> int:
         """
         Add multiple prices in a batch operation.
@@ -323,6 +341,20 @@ class Database(ABC):
 
         Returns:
             The number of chain products newly added.
+        """
+        pass
+
+    @abstractmethod
+    async def get_price_counts(self, date: date) -> dict[int, int]:
+        """
+        Get the number of prices per chain from the stored chain stats.
+
+        Args:
+            date: The date of the stats.
+
+        Returns:
+            A dictionary mapping chain IDs to price counts. Chains with no
+            stats for the date are not included.
         """
         pass
 
