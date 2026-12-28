@@ -63,7 +63,9 @@ RETURNS text
 LANGUAGE sql
 IMMUTABLE PARALLEL SAFE STRICT
 AS $function$
-    SELECT unaccent('unaccent', $1)
+    -- Schema-qualified: since PostgreSQL 17, CREATE INDEX, ANALYZE and REINDEX
+    -- run with a search_path that does not include "public"
+    SELECT public.unaccent('public.unaccent'::regdictionary, $1)
 $function$;
 ALTER TABLE stores
 ADD COLUMN IF NOT EXISTS earth_point earth GENERATED ALWAYS AS (ll_to_earth (lat, lon)) STORED;
