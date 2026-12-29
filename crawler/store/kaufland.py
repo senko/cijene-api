@@ -1,7 +1,7 @@
 import datetime
 import logging
 import re
-from typing import List
+from typing import Generator, List
 from json import loads
 
 from bs4 import BeautifulSoup
@@ -311,18 +311,17 @@ class KauflandCrawler(BaseCrawler):
 
         return product
 
-    def get_all_products(self, date: datetime.date) -> list[Store]:
+    def iter_stores(self, date: datetime.date) -> Generator[Store, None, None]:
         """
-        Main method to fetch and parse all store, product and price info.
+        Fetch the price lists for the date and yield their stores.
 
         Args:
             date: The date to search for in the price list.
 
-        Returns:
-            List of Store objects with their products.
+        Yields:
+            Store objects with their products.
         """
         csv_links = self.get_index(date)
-        stores = []
         store_ids = set()
 
         for title, url in csv_links.items():
@@ -342,10 +341,8 @@ class KauflandCrawler(BaseCrawler):
                 continue
 
             store.items = products
-            stores.append(store)
             store_ids.add(store.store_id)
-
-        return stores
+            yield store
 
 
 if __name__ == "__main__":
